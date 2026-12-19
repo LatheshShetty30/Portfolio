@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Echo Deep case study — Lathesh Shetty</title>
-<meta name="claude:search" content="A portfolio case study for Echo Deep, a sonar stealth game for Android built in Unity 6. It walks through the development cycle from browser prototype to Google Play build, with gameplay video clips, the trailer, screenshots, animated portraits of every enemy, a difficulty chart, a sonar ping on every button, seekers wandering in the background, and a full inventory of the procedural assets. Dark underwater look with glowing cyan contours, like a game devlog or project post-mortem.">
+<meta name="claude:search" content="A portfolio case study for Echo Deep, a sonar stealth game for Android built in Unity 6. It opens with a playable five-depth demo you can swim through with keyboard, mouse or touch, then walks through the development cycle from browser prototype to Google Play build, with gameplay video clips, the trailer, screenshots, animated portraits of every enemy, a difficulty chart, a sonar ping on every click, seekers wandering in the background, and a full inventory of the procedural assets. Dark underwater look with glowing cyan contours, like a game devlog or project post-mortem.">
 <meta name="description" content="Echo Deep, a sonar stealth game for Android built in Unity 6: from browser prototype to a 100-level Google Play build, with every asset generated in code.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Echo Deep case study — Lathesh Shetty">
@@ -57,6 +57,35 @@ nav a:hover,nav a:focus-visible{color:var(--sonar);background:#0b1d22;outline:no
 .screen{border-radius:22px;padding:10px;background:linear-gradient(160deg,#1a2a30,#081116);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #1d3a41,0 0 60px rgba(95,243,232,.08)}
 .screen video{border-radius:14px;width:100%;aspect-ratio:16/9;background:#000}
 .cap{font-size:14px;color:var(--dim);margin-top:10px}
+
+/* demo */
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--sonar);border-radius:10px;background:rgba(95,243,232,.12);color:var(--sonar);text-decoration:none}
+.cta:hover{background:rgba(95,243,232,.22)}
+.demo{position:relative;margin-top:24px;aspect-ratio:16/9;max-height:82vh;border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #1d3a41,0 0 60px rgba(95,243,232,.08)}
+.demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
+.demo.on iframe{display:block}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:24px;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;cursor:pointer;color:var(--ink);
+  background:radial-gradient(circle at 50% 50%,rgba(95,243,232,.10),transparent 55%),repeating-radial-gradient(circle at 50% 50%,transparent 0 46px,rgba(95,243,232,.08) 47px 48px),var(--bg)}
+.poster::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--sonar);opacity:0;animation:sweep 3s ease-out infinite;pointer-events:none}
+@keyframes sweep{0%{transform:scale(1);opacity:.8}100%{transform:scale(22);opacity:0}}
+.poster:hover{border:0}
+.poster b{font-size:clamp(36px,6vw,64px);line-height:1;color:var(--sonar);text-shadow:0 0 24px rgba(95,243,232,.45)}
+.poster span{font-size:17px;padding:12px 22px;border:1px solid var(--sonar);border-radius:12px;background:rgba(95,243,232,.14);color:var(--sonar)}
+.poster:hover span{background:rgba(95,243,232,.26)}
+.poster small{font-size:14px;color:var(--dim)}
+.demo.on .poster{display:none}
+.close{position:absolute;z-index:2;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:none;background:rgba(6,14,24,.88)}
+.demo.theater{position:fixed;inset:0;z-index:30;margin:0;aspect-ratio:auto;max-height:none;border-radius:0;box-shadow:none}
+.demo.theater .close{display:block}
+.dbar{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-top:14px}
+.dbar dl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:14px;color:var(--dim)}
+.dbar dt{display:inline;color:var(--pearl)}
+.dbar dd{display:inline;margin:0 0 0 6px}
+.dbar>div{display:flex;gap:10px}
+.dbar button[hidden]{display:none}
+@media(max-width:600px){.demo{aspect-ratio:4/5}}
+@media(pointer:coarse){.demo.on:not(.theater) iframe{display:none}.demo.on:not(.theater) .poster{display:grid}}
+@media(prefers-reduced-motion:reduce){.poster::after{animation:none}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -199,6 +228,7 @@ footer .contact-row .links{display:flex;flex-wrap:wrap;gap:8px 20px}
       <h1>Echo Deep</h1>
       <p class="lede">A stealth game played by sound. You are a diver in a pitch-black cave: every sonar ping lights up the walls for a moment, and every lurker in the dark hears it too.</p>
       <p class="muted">I took it from a single-file browser prototype to a 100-level Android game in Unity 6, with ads, a Remove Ads purchase, a trailer and store listing. There isn't a single hand-made art or audio file in the project.</p>
+      <p><a class="cta" href="#demo">Play the demo in your browser</a></p>
       <div class="facts">
         <div><b>Role</b><span>Solo: design, direction, production, QA</span></div>
         <div><b>Studio</b><span>Low Tide Studio (hexzaw)</span></div>
@@ -214,8 +244,23 @@ footer .contact-row .links{display:flex;flex-wrap:wrap;gap:8px 20px}
 </header>
 
 <nav aria-label="Sections"><div class="scroll">
-  <a href="#overview">Overview</a><a href="#clips">Video clips</a><a href="#cycle">Development cycle</a><a href="#systems">Systems</a><a href="#assets">Assets</a><a href="#gallery">Screens</a><a href="#business">Monetization</a><a href="#quality">Testing</a><a href="#learned">Takeaways</a>
+  <a href="#demo">Play the demo</a><a href="#overview">Overview</a><a href="#clips">Video clips</a><a href="#cycle">Development cycle</a><a href="#systems">Systems</a><a href="#assets">Assets</a><a href="#gallery">Screens</a><a href="#business">Monetization</a><a href="#quality">Testing</a><a href="#learned">Takeaways</a>
 </div></nav>
+
+<section class="band alt" id="demo">
+  <div class="in">
+    <h2>Play the demo</h2>
+    <p class="lede">Five depths of the browser prototype the Android game was ported from, set to the numbers the shipped game uses after playtesting: a 14-tile ping and bites that cost 20 air. Turn the sound on.</p>
+    <div class="demo" id="stage">
+      <button class="poster" id="playDemo" type="button"><b>Echo Deep</b><span id="playLabel">Play the demo</span><small>Keyboard and mouse, or touch</small></button>
+      <button class="close" id="closeDemo" type="button">Close</button>
+    </div>
+    <div class="dbar">
+      <dl><div><dt>WASD or arrows</dt><dd>swim</dd></div><div><dt>Shift</dt><dd>boost</dd></div><div><dt>Space or click</dt><dd>ping</dd></div><div><dt>P or Esc</dt><dd>pause</dd></div><div><dt>Phone</dt><dd>drag on the left, buttons on the right</dd></div></dl>
+      <div><button id="fullDemo" type="button" hidden>Full screen</button><button id="resetDemo" type="button" hidden>Restart</button></div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="overview">
   <div class="in">
@@ -526,6 +571,29 @@ const ro=new ResizeObserver(draw);ro.observe(svg);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else if(!v.dataset.user)v.pause()}),{threshold:.35});
 document.querySelectorAll('video[data-auto]').forEach(v=>{io.observe(v);v.addEventListener('volumechange',()=>{if(!v.muted)v.dataset.user=1})});
 
+/* playable demo: demo.html (the prototype, five depths) in a sandboxed frame, loaded on first click */
+const stage=document.getElementById('stage'),fullB=document.getElementById('fullDemo'),resetB=document.getElementById('resetDemo');
+const coarse=matchMedia('(pointer:coarse)');
+let frm=null;
+const theater=on=>{
+  stage.classList.toggle('theater',on);document.documentElement.style.overflow=on?'hidden':'';
+  if(on){try{const r=stage.requestFullscreen?.();r?.catch?.(()=>{})}catch(e){}}
+  else if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(e){}}
+  if(on||!coarse.matches)frm?.focus();else document.getElementById('playDemo').focus({preventScroll:true});   /* hidden on a phone: move focus out so the game pauses */
+};
+const load=()=>{
+  frm=document.createElement('iframe');frm.src='demo.html';frm.title='Echo Deep playable demo';frm.setAttribute('sandbox','allow-scripts');
+  frm.addEventListener('load',()=>frm.focus());
+  stage.prepend(frm);stage.classList.add('on');fullB.hidden=resetB.hidden=false;
+  document.getElementById('playLabel').textContent='Resume the demo';
+};
+document.getElementById('playDemo').addEventListener('click',()=>{if(!frm)load();if(coarse.matches||innerWidth<700)theater(true);else frm.focus()});
+fullB.addEventListener('click',()=>theater(true));
+document.getElementById('closeDemo').addEventListener('click',()=>theater(false));
+resetB.addEventListener('click',()=>{if(frm){frm.src='demo.html';frm.focus()}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&stage.classList.contains('theater'))theater(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('theater'))theater(false)});
+
 /* sonar ping on every button and link: the game's ring and sound (prototype ping() and sfx('ping')) */
 const pc=document.getElementById('pingfx'),px=pc.getContext('2d'),rings=[];
 const TS=36,RMAX=14,DUR=1.1;              /* reach: the game's 14-tile ping at 36 px a tile, capped to the screen; seconds per ring */
@@ -578,13 +646,11 @@ const btick=now=>{const t=now/1000,dt=Math.min(.05,blast?t-blast:0),d=devicePixe
 addEventListener('resize',()=>{bfit();if(still)btick(performance.now())});
 bfit();spawn();requestAnimationFrame(btick);
 addEventListener('resize',fit);fit();
-document.addEventListener('click',e=>{
-  const el=e.target.closest('button,a');if(!el)return;
-  pingSound();
-  hearPing(e.clientX||el.getBoundingClientRect().left+el.offsetWidth/2,e.clientY||el.getBoundingClientRect().top+el.offsetHeight/2);
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.addEventListener('click',e=>{   /* any click or tap on the page pings */
   let x=e.clientX,y=e.clientY;
-  if(!e.detail||(!x&&!y)){const b=el.getBoundingClientRect();x=b.left+b.width/2;y=b.top+b.height/2}
+  if(!e.detail&&!x&&!y){const b=e.target.getBoundingClientRect();x=b.left+b.width/2;y=b.top+b.height/2}   /* keyboard: ping from the control */
+  pingSound();hearPing(x,y);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const t0=performance.now();rings.push({x,y,t:t0,s:1},{x,y,t:t0+320,s:.45},{x,y,t:t0+620,s:.22});  /* main ring plus two echoes, timed with the three tones */
   if(!running){running=true;requestAnimationFrame(tick)}
 });
