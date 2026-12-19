@@ -1,0 +1,181 @@
+/* Shared styles for every page: tokens, base, header, buttons, contact footer. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #FFFFFF;
+  --ink: #0F1B2D;        /* headings, strong rules */
+  --body: #34404F;       /* paragraph text */
+  --muted: #536173;      /* labels, meta */
+  --accent: #2F4BFF;     /* accent text */
+  --brand: #2F4BFF;      /* filled button, contact band */
+  --rule: #D9DEE5;
+  --rule-soft: #E8ECF1;
+  --control: #BCC5D0;    /* outlined button border */
+  --band: #F1F3FF;       /* tinted strips */
+  --still: #E9ECFF;      /* picture slots */
+  --live: #12A150;
+  --on-brand: #FFFFFF;
+  --on-brand-soft: #E6E9FF;
+  --on-brand-rule: #6378FF;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --gutter: 40px;
+}
+
+/* Dark palette. The theme button sets data-theme on <html>; without script the system setting decides. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A0D14;
+  --ink: #F2F4FA;
+  --body: #C3C9D6;
+  --muted: #8E97A8;
+  --accent: #8494FF;
+  --rule: #1F2531;
+  --rule-soft: #1A1F2A;
+  --control: #363E4D;
+  --band: #121621;
+  --still: #161B27;
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0A0D14;
+    --ink: #F2F4FA;
+    --body: #C3C9D6;
+    --muted: #8E97A8;
+    --accent: #8494FF;
+    --rule: #1F2531;
+    --rule-soft: #1A1F2A;
+    --control: #363E4D;
+    --band: #121621;
+    --still: #161B27;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+img, video { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[id] { scroll-margin-top: 24px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.mono { font-family: var(--mono); }
+.accent { color: var(--accent); }
+.m-only { display: none; }
+.label { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.section-title { font-size: 36px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+
+/* ── Header ── */
+.site-header { border-bottom: 1px solid var(--rule); position: relative; }
+.site-header .wrap {
+  padding-top: 22px; padding-bottom: 22px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; }
+.brand-name { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.brand-tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.brand:hover .brand-name { color: var(--accent); }
+
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; }
+.nav a[aria-current="page"] { color: var(--accent); }
+.btn-outline-ink { padding: 10px 16px; border: 1px solid var(--ink); border-radius: 4px; font-weight: 500; }
+
+.menu-btn {
+  display: none;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--control); border-radius: 4px;
+  background: transparent; color: var(--ink);
+  align-items: center; justify-content: center; cursor: pointer;
+}
+
+/* ── Theme button ── */
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--control); border-radius: 4px;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+:root:not([data-theme]) .theme-btn { display: none; } /* no script, no switching */
+.site-header .nav { margin-left: auto; }
+
+/* ── Buttons ── */
+.btn { padding: 14px 22px; border-radius: 4px; font-weight: 500; text-align: center; }
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-primary:hover { color: var(--on-brand); filter: brightness(1.1); }
+.btn-outline { border: 1px solid var(--control); }
+
+/* ── Contact footer ── */
+.contact { background: var(--brand); color: var(--on-brand); }
+.contact .wrap { padding-top: 112px; padding-bottom: 56px; }
+.contact a, .contact a:hover { color: var(--on-brand); }
+.contact-kicker { font-family: var(--mono); font-size: 13px; color: var(--on-brand-soft); margin-bottom: 24px; }
+.contact h2 {
+  font-size: clamp(34px, 4.4vw, 60px); line-height: 1.08;
+  font-weight: 500; letter-spacing: -0.025em; max-width: 860px;
+}
+.contact-email {
+  display: inline-block; margin-top: 40px;
+  font-size: clamp(20px, 2.4vw, 30px);
+  border-bottom: 2px solid var(--on-brand); padding-bottom: 4px;
+}
+.contact-email:hover { opacity: 0.85; }
+.contact-foot {
+  margin-top: 88px; padding-top: 24px; border-top: 1px solid var(--on-brand-rule);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;
+  font-size: 14px; color: var(--on-brand-soft);
+}
+.contact-links { display: flex; flex-wrap: wrap; gap: 28px; }
+.contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── Mobile ── */
+@media (max-width: 720px) {
+  :root { --gutter: 20px; }
+  .d-only { display: none; }
+  .m-only { display: revert; }
+  .label { font-size: 11px; margin-bottom: 4px; }
+  .section-title { font-size: 30px; }
+
+  .site-header .wrap { height: 64px; padding-top: 0; padding-bottom: 0; flex-wrap: nowrap; }
+  .brand-name { font-size: 16px; }
+  .menu-btn { display: inline-flex; order: 2; }
+  .brand { margin-right: auto; }
+  .nav {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 10;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px var(--gutter) 20px;
+    background: var(--bg); border-bottom: 1px solid var(--rule);
+    font-size: 17px;
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
+  .nav .btn-outline-ink { margin-top: 16px; padding: 14px 20px; text-align: center; border-bottom: 1px solid var(--ink); }
+
+  .btn { padding: 14px 20px; }
+
+  .contact .wrap { padding-top: 72px; padding-bottom: 40px; }
+  .contact-kicker { font-size: 12px; margin-bottom: 20px; }
+  .contact h2 { font-size: 32px; line-height: 1.12; letter-spacing: -0.02em; }
+  .contact-email { margin-top: 28px; font-size: 19px; padding-bottom: 3px; }
+  .contact-foot { margin-top: 56px; padding-top: 20px; flex-direction: column; gap: 16px; }
+  .contact-links { gap: 8px 24px; }
+  .contact-links a { padding: 10px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

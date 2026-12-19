@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Deep case study — Lathesh Shetty</title>
+<meta name="claude:search" content="A portfolio case study for Echo Deep, a sonar stealth game for Android built in Unity 6. It walks through the development cycle from browser prototype to Google Play build, with gameplay video clips, the trailer, screenshots, animated portraits of every enemy, a difficulty chart, a sonar ping on every button, seekers wandering in the background, and a full inventory of the procedural assets. Dark underwater look with glowing cyan contours, like a game devlog or project post-mortem.">
+<meta name="description" content="Echo Deep, a sonar stealth game for Android built in Unity 6: from browser prototype to a 100-level Google Play build, with every asset generated in code.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Echo Deep case study — Lathesh Shetty">
+<meta property="og:description" content="A stealth game played by sound. From browser prototype to a 100-level Android game in Unity 6.">
+<meta property="og:url" content="https://latheshshetty30.github.io/Portfolio/echo-deep/">
+<meta property="og:image" content="https://latheshshetty30.github.io/Portfolio/echo-deep/media/feature.jpg">
+<meta name="theme-color" content="#03060c">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03060c;--deep:#071019;--line:#12313a;--sonar:#5ff3e8;--ink:#d9f4f1;--dim:#8fb3b0;--pearl:#ffd9a0;--air:#8affc1;--danger:#ff3b5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Syne Mono",ui-monospace,Consolas,monospace;overflow-x:clip}
+b,strong{font-weight:400}
+svg text{font-family:"Syne Mono",ui-monospace,monospace}
+h1,h2,h3{font-family:"Syne Mono",ui-monospace,monospace;font-weight:400;line-height:1.05;margin:0 0 .5em;color:var(--sonar)}
+h1{font-size:clamp(44px,7vw,84px);letter-spacing:.02em}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px;color:var(--ink)}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--sonar)}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:rgba(7,16,25,.72)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink);font-weight:400}
+.muted{color:var(--dim)}
+.small{font-size:14px;color:var(--dim)}
+pre,.scroll{overflow-x:auto}
+code{font-family:"Syne Mono",monospace;color:var(--pearl);overflow-wrap:anywhere}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(3,6,12,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--dim);font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{color:var(--sonar);background:#0b1d22;outline:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(32px,5vw,72px)}
+.hero::before{content:"";position:absolute;inset:auto -20vw -60vw auto;width:120vw;aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 58px,rgba(95,243,232,.07) 59px 60px);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.tag{font-family:"Syne Mono",monospace;color:var(--pearl);font-size:15px;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:28px;font-size:14px}
+.facts b{display:block;font-weight:400;color:var(--ink);font-size:15px}
+.facts span{color:var(--dim)}
+.screen{border-radius:22px;padding:10px;background:linear-gradient(160deg,#1a2a30,#081116);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #1d3a41,0 0 60px rgba(95,243,232,.08)}
+.screen video{border-radius:14px;width:100%;aspect-ratio:16/9;background:#000}
+.cap{font-size:14px;color:var(--dim);margin-top:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stats div{background:var(--bg);padding:22px 20px}
+.stats b{display:block;font-family:"Syne Mono",monospace;font-size:clamp(34px,4vw,48px);color:var(--sonar);line-height:1;font-weight:400}
+.stats span{font-size:14px;color:var(--dim)}
+
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:28px 0 8px;counter-reset:s}
+.loop div{border-top:2px solid var(--line);padding-top:14px}
+.loop div:first-child{border-color:var(--sonar)}
+.loop b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.loop span{font-size:15px;color:var(--dim)}
+
+/* clips */
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:28px}
+.clip video{width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#000}
+.clip h3{margin:12px 0 4px;font-size:19px}
+.clip p{font-size:15px;color:var(--dim);margin:0}
+
+/* timeline */
+.tl{list-style:none;margin:32px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--sonar),var(--line) 60%,var(--pearl))}
+.tl li{position:relative;padding:0 0 30px 40px}
+.tl li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--sonar);box-shadow:0 0 12px rgba(95,243,232,.5)}
+.tl li.rel::before{border-color:var(--pearl);box-shadow:0 0 12px rgba(255,217,160,.5)}
+.tl .when{font-family:"Syne Mono",monospace;color:var(--pearl);font-size:14px}
+.tl h3{margin:4px 0 6px}
+.tl p{color:var(--dim);font-size:15px;margin:0 0 6px}
+.tl ul{margin:0;padding-left:18px;color:var(--dim);font-size:15px}
+.tl ul li{padding:0 0 2px;list-style:disc}
+.tl ul li::before{display:none}
+.commits{display:grid;gap:8px;margin-top:22px;max-width:560px}
+.commits div{display:grid;grid-template-columns:92px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px;color:var(--dim)}
+.commits i{display:block;height:12px;border-radius:6px;background:var(--sonar)}
+.commits em{font-style:normal;color:var(--ink);text-align:right}
+
+/* chart */
+.chart{margin-top:26px;border:1px solid var(--line);border-radius:16px;padding:18px 14px 8px;background:var(--bg)}
+#curve{width:100%;height:300px;display:block}
+
+/* zones */
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-top:24px}
+.zone{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.zone i{width:14px;height:14px;border-radius:50%;grid-row:span 2;box-shadow:0 0 12px currentColor}
+.zone b{font-weight:400;font-size:15px}
+.zone span{font-size:13px;color:var(--dim)}
+
+/* seekers */
+.seekers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:24px}
+.sk{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.sk canvas{display:block;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at 50% 55%,#0b1820,#03060c 70%)}
+.sk>div{padding:12px 14px 14px;border-top:1px solid #0e2026;flex:1}
+.sk h4{margin:0;font:400 20px/1.1 "Syne Mono",monospace}
+.sk .z{font-size:13px;color:var(--dim);margin:2px 0 8px}
+.sk p{font-size:14px;color:var(--ink);margin:0 0 10px}
+.sk .st{display:flex;gap:6px;flex-wrap:wrap}
+.sk .st span{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:400;color:var(--dim);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid #0e2026;vertical-align:top}
+td:first-child{color:var(--ink);font-weight:400}
+td code{font-size:14px}
+.tw{margin-top:22px}
+
+/* assets */
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.card h3{font-size:18px;margin-bottom:6px;color:var(--sonar)}
+.card p{font-size:15px;color:var(--dim);margin:0 0 8px}
+.card .f{font-size:13px;color:var(--pearl);font-family:"Syne Mono",monospace;overflow-wrap:anywhere}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sw{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px}
+.sw i{width:28px;height:28px;border-radius:50%;border:1px solid #ffffff22}
+.sw code{color:var(--dim);font-size:13px}
+.brand{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px;align-items:stretch}
+.brand figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;display:flex;flex-direction:column}
+.brand figure img,.brand figure video{width:100%;flex:1;object-fit:cover}
+.brand figcaption{font-size:13px;color:var(--dim);padding:10px 12px;background:var(--bg)}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:22px;scrollbar-color:var(--line) transparent}
+.gal figure{flex:0 0 min(82%,560px);margin:0;scroll-snap-align:start}
+.gal img{border-radius:12px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}
+.gal figcaption{font-size:14px;color:var(--dim);margin-top:8px}
+.gbar{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+button{font:inherit;color:var(--sonar);background:#0a1a1f;border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--sonar)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sonar);outline-offset:2px}
+
+/* two col */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rules{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.rules li{padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:15px}
+.rules b{color:var(--sonar);font-weight:400}
+.tests{display:grid;gap:7px;margin-top:20px}
+.tests div{display:grid;grid-template-columns:150px minmax(0,1fr) 26px;gap:10px;align-items:center;font-size:14px;color:var(--dim)}
+.tests i{display:block;height:10px;border-radius:5px;background:var(--air);opacity:.85}
+.tests em{font-style:normal;color:var(--ink);text-align:right}
+.fb{display:grid;gap:10px;margin-top:20px}
+.fb div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:15px}
+.fb s{color:var(--danger);text-decoration-thickness:1px}
+.fb b{color:var(--air);font-weight:400}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{width:44px;height:44px;border-radius:10px}
+
+/* portfolio links */
+.topbar{border-bottom:1px solid var(--line);padding-inline:max(5vw,16px);position:relative;z-index:1}
+.topbar .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;min-height:56px;font-size:14px}
+.topbar a{color:var(--dim);text-decoration:none;padding:10px 0;display:inline-flex;align-items:center;min-height:44px}
+.topbar a:hover,.topbar a:focus-visible{color:var(--sonar)}
+.topbar .home{font-family:"Syne Mono",monospace;font-size:15px;color:var(--ink)}
+.topbar .links{display:flex;gap:20px}
+footer .contact-row{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+footer .contact-row a{text-decoration:none}
+footer .contact-row a:hover{text-decoration:underline;text-underline-offset:4px}
+footer .contact-row .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.brand{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brand figure:first-child{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim);font-weight:400}.stack td:empty{display:none}.tests div{grid-template-columns:118px minmax(0,1fr) 24px}.fb div{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="topbar" role="navigation" aria-label="Portfolio"><div class="in">
+  <a href="../" class="home">← Lathesh Shetty</a>
+  <div class="links"><a href="../#work">Selected work</a><a href="#contact">Contact</a></div>
+</div></div>
+
+<header class="band hero">
+  <div class="in hgrid">
+    <div>
+      <div class="tag">Case study · Mobile game · 2026</div>
+      <h1>Echo Deep</h1>
+      <p class="lede">A stealth game played by sound. You are a diver in a pitch-black cave: every sonar ping lights up the walls for a moment, and every lurker in the dark hears it too.</p>
+      <p class="muted">I took it from a single-file browser prototype to a 100-level Android game in Unity 6, with ads, a Remove Ads purchase, a trailer and store listing. There isn't a single hand-made art or audio file in the project.</p>
+      <div class="facts">
+        <div><b>Role</b><span>Solo: design, direction, production, QA</span></div>
+        <div><b>Studio</b><span>Low Tide Studio (hexzaw)</span></div>
+        <div><b>Platform</b><span>Android, Google Play closed testing</span></div>
+        <div><b>Stack</b><span>Unity 6 · C# · URP 2D · Claude Code</span></div>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <div class="screen"><video id="hero" src="media/trailer.mp4" poster="media/trailer.jpg" muted loop playsinline autoplay controls preload="metadata"></video></div>
+      <figcaption class="cap">The 38-second launch trailer. It's rendered from code by a Python script that draws the game the way the game draws itself. Turn the sound on to hear the synthesized audio.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#overview">Overview</a><a href="#clips">Video clips</a><a href="#cycle">Development cycle</a><a href="#systems">Systems</a><a href="#assets">Assets</a><a href="#gallery">Screens</a><a href="#business">Monetization</a><a href="#quality">Testing</a><a href="#learned">Takeaways</a>
+</div></nav>
+
+<section class="band" id="overview">
+  <div class="in">
+    <div class="stats">
+      <div><b>100</b><span>levels in 10 themed zones</span></div>
+      <div><b>10</b><span>seeker kinds with their own abilities</span></div>
+      <div><b>0</b><span>hand-made art or audio files</span></div>
+      <div><b>123</b><span>automated EditMode tests</span></div>
+      <div><b>47</b><span>commits, prototype to v1.1.0</span></div>
+    </div>
+    <div class="two" style="margin-top:clamp(36px,5vw,64px)">
+      <div>
+        <h2>Sound is both how you see and how you get caught</h2>
+        <p>The game is built on one tension. You have to ping to see where you're going, but each ping tells every lurker where you are. The echo also shows the past: a lurker appears where it was when the sound reached it, not where it is now.</p>
+        <p>Air keeps draining the whole time, so you can't just wait in the dark. Each run turns into a quick series of choices about when to make noise.</p>
+      </div>
+      <div>
+        <h3>The core loop</h3>
+        <div class="loop">
+          <div><b>Ping</b><span>A ring sweeps out 14 tiles and lights the walls, which then fade. Walls you've pinged stay faintly visible, so you build up a map.</span></div>
+          <div><b>Hide</b><span>Lurkers swim to the sound. Boosting is fast but noisy, and a lurker right next to you notices you even if you're silent.</span></div>
+          <div><b>Collect</b><span>Every pearl unlocks the hatch. Vents refill air and each pearl gives a small top-up.</span></div>
+          <div><b>Descend</b><span>Reach the hatch to clear the level. Stars reward finishing with spare air and using fewer pings.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="clips">
+  <div class="in">
+    <h2>Gameplay clips</h2>
+    <p class="lede">Short loops cut from the trailer. They play muted; use the controls for sound.</p>
+    <div class="clips" id="cliplist"></div>
+  </div>
+</section>
+
+<section class="band" id="cycle">
+  <div class="in">
+    <h2>Development cycle</h2>
+    <p class="lede">Prototype first, then small milestones, each one compiled, tested and committed before the next. The first playable Android build came on day one, and a feature update followed closed-testing feedback.</p>
+    <div class="two">
+      <ol class="tl" id="timeline"></ol>
+      <div style="position:sticky;top:90px">
+        <h3>How it was built</h3>
+        <p class="muted">I designed the game, played every build and decided what changed. The code was written by an AI coding agent (Claude Code) working under a rules file I wrote. The rules were:</p>
+        <ul class="rules">
+          <li><b>The prototype is the source of truth.</b> Every system was ported from the browser version and kept its tuning numbers.</li>
+          <li><b>No manual Editor work.</b> Scenes, fonts, icon, level data and build settings all come from <code>Echo Deep/…</code> menu scripts.</li>
+          <li><b>Rules in plain C#.</b> Cave generation, lurker AI, air and scoring have no MonoBehaviour, so they can be unit-tested.</li>
+          <li><b>Compile and test after every change</b> in Unity batch mode, then commit.</li>
+        </ul>
+        <h3 style="margin-top:28px">Commits by day</h3>
+        <div class="commits" id="commits"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="systems">
+  <div class="in">
+    <h2>Each zone starts gentler than the last one ended</h2>
+    <p class="lede">All 100 levels come from one difficulty curve. Difficulty climbs through a zone, then drops back a little when the next zone begins, so every new seeker or mechanic first appears in an easier level.</p>
+    <div class="chart"><svg id="curve" role="img" aria-label="Difficulty per level for levels 1 to 100, a sawtooth that rises within each zone"></svg></div>
+    <p class="small" style="margin-top:10px"><code>d = 0.85 × zone / 9 + 0.25 × position / 9</code>. Cave size grows from 40×28 to 92×62 tiles, pearls from 3 to 7, lurkers from 1 to 9, and vents get scarcer deeper down.</p>
+
+    <div class="agrid">
+      <div class="card"><h3>Seeded caves</h3><p>A cellular-automaton generator ported from the prototype fills every open region except the largest, so nothing spawns somewhere sealed off. The same level number always builds the same cave. Tests check that every pearl and the hatch can be reached in all 100 levels.</p><p class="f">Cave/CaveGenerator.cs · Core/SeededRandom.cs</p></div>
+      <div class="card"><h3>Star targets measured on the real cave</h3><p>The generator plans a route through every pearl to the hatch. The air target and ping budget come from that route's length. If a perfect run would use more than 70% of the tank, the cave shrinks by 8% and is rebuilt.</p><p class="f">Levels/RoutePlanner.cs · StarRules.cs</p></div>
+      <div class="card"><h3>Hearing and the echo</h3><p>Lurkers hear a ping from 15 tiles away, a boost from 6.5, and notice a silent diver within 2.6. Each lurker is drawn where it was when the sound reached it, so what you see is always slightly out of date.</p><p class="f">Lurkers/Hearing.cs · LurkerBrain.cs · FlowField.cs</p></div>
+      <div class="card"><h3>Deterministic simulation</h3><p>The whole dive runs as a plain C# simulation that sends out events (ping, bite, pearl). Rendering, audio and haptics only listen to it, so a soak test can play thousands of ticks with no scene loaded.</p><p class="f">Core/DiveSimulation.cs · SimEvent.cs</p></div>
+    </div>
+
+    <h3 style="margin-top:44px">Ten zones, each with its own colour and music</h3>
+    <div class="zones" id="zones"></div>
+
+    <h3 style="margin-top:44px">Seekers</h3>
+    <p class="muted">Each zone from 2 to 9 adds a new kind of seeker, and each one changes how you have to play. They're drawn here by a JavaScript port of the game's own drawing code, animated as in the in-game Seekers gallery, which fills in as you get bitten.</p>
+    <div class="seekers" id="seekers"></div>
+  </div>
+</section>
+
+<section class="band" id="assets">
+  <div class="in">
+    <h2>Every asset is generated in code</h2>
+    <p class="lede">The project ships no image, model or sound files of its own. Visuals are meshes and shaders, audio is synthesized at runtime, and the marketing art is rendered by scripts. The only downloaded files are two Google Fonts.</p>
+    <div class="swatches" id="swatches"></div>
+    <div class="agrid" id="assetlist"></div>
+
+    <h3 style="margin-top:44px">Brand and store art, rendered by script</h3>
+    <div class="brand">
+      <figure><img src="media/feature.jpg" alt="Echo Deep feature graphic: title, tagline 'Hunt by sound. Hide in the dark.', diver inside sonar rings" loading="lazy"><figcaption>Play Store feature graphic, 1024×500</figcaption></figure>
+      <figure><img src="media/icon.png" alt="App icon: orange diver inside cyan sonar rings" loading="lazy" style="object-fit:contain;background:#03060c"><figcaption>App icon, 512 px plus adaptive layers</figcaption></figure>
+      <figure><video src="media/studio-logo.mp4" poster="media/studio-logo.jpg" muted loop playsinline controls preload="none" data-auto></video><figcaption>Studio logo reveal, also the splash screen</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:44px">Third-party packages</h3>
+    <div class="tw"><table class="stack"><thead><tr><th>Package</th><th>Version</th><th>Used for</th></tr></thead><tbody id="pkgs"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="gallery">
+  <div class="in">
+    <h2>Screens</h2>
+    <p class="lede">Every menu is built in code from one small UI kit, sized for touch, and uses the same dark panels as the HUD.</p>
+    <div class="gbar"><button id="gprev" aria-label="Previous screenshot">‹</button><button id="gnext" aria-label="Next screenshot">›</button></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Screenshots"></div>
+  </div>
+</section>
+
+<section class="band" id="business">
+  <div class="in two">
+    <div>
+      <h2>Ads that never land in the middle of a level</h2>
+      <p>All monetization goes through one <code>IMonetizationService</code> interface. A null version that does nothing keeps the game fully playable in the Editor, in tests and offline.</p>
+      <ul class="rules">
+        <li><b>Interstitials</b> (Unity LevelPlay): none in levels 1 to 3, only between levels, and at least 75 seconds apart.</li>
+        <li><b>Rewarded ad</b> only when the player asks for it: "Refill air" on the out-of-air screen.</li>
+        <li><b>Remove Ads</b>: a one-time purchase through Google Play Billing. It turns off interstitials, keeps the optional rewarded ad, and ownership is checked again at every launch.</li>
+        <li><b>Consent</b>: Google UMP asks for GDPR consent before any ad loads. A privacy policy is linked in Settings.</li>
+        <li><b>Config</b>: ad unit IDs and the product ID live in one ScriptableObject, never in code.</li>
+      </ul>
+    </div>
+    <figure style="margin:0">
+      <img src="media/ui-outofair.jpg" alt="Out of air screen with Refill air (watch ad), Levels and Retry buttons" loading="lazy" style="border-radius:14px;border:1px solid var(--line)">
+      <figcaption class="cap">Out of air: the only place a rewarded ad is offered, and the player chooses to watch it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="quality">
+  <div class="in two">
+    <div>
+      <h2>123 tests run after every change</h2>
+      <p>Each change was compiled and tested in Unity batch mode before it was committed. The tests cover the rules that are easy to break without noticing: whether levels can be finished, air math, hearing, ad pacing, save migration and the touch layout.</p>
+      <div class="tests" id="tests"></div>
+      <p class="small" style="margin-top:14px">EditMode test methods per file. A Play-mode smoke test also boots each scene and saves screenshots.</p>
+    </div>
+    <div>
+      <h3>What changed in version 1.1.0</h3>
+      <p class="muted">Testers played the first Play Store build. The bite and ping changes came straight from their reports; the rest of 1.1.0 was built in the same update.</p>
+      <div class="fb" id="feedback"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="learned">
+  <div class="in">
+    <h2>Takeaways</h2>
+    <div class="next">
+      <div class="card"><h3>Prototype the feel before the engine</h3><p>A 922-line HTML prototype settled the rules and every tuning number before any Unity work. Bots played over 100 generated levels in it to prove they could be finished. Porting it was translation work, not design work.</p></div>
+      <div class="card"><h3>Make every setup step a script</h3><p>Because scenes, fonts, the icon, level data and signing are all generated by menu commands, the project can be rebuilt from a clean checkout, and an AI agent could work on it without anyone clicking through the Editor.</p></div>
+      <div class="card"><h3>Let playtesters set the numbers</h3><p>The prototype was tuned in a desktop browser. On phones, testers found bites too harsh and the ping too short, and both numbers changed in 1.1.0. Real hands on real devices found what bots and unit tests couldn't.</p></div>
+      <div class="card"><h3>What's next</h3><p>Building the zone mechanics that are already designed and flagged in the level data (currents, decoy pebbles, collapsing tunnels, dry vents, pressure, crystals), plus a hand-made finale map for each zone.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="in">
+    <div style="display:flex;gap:14px;align-items:center"><img src="media/icon.png" alt=""><div><b style="color:var(--ink)">Echo Deep</b><br>A game by hexzaw, Low Tide Studio. QA by JellyCatSandwich.</div></div>
+    <div>Unity 6 · Android · Version 1.1.0 (build 6)</div>
+  </div>
+  <div class="in contact-row">
+    <div>Case study by <b style="color:var(--ink)">Lathesh Shetty</b> · <a href="mailto:lathesh.s.shetty@gmail.com">lathesh.s.shetty@gmail.com</a></div>
+    <div class="links"><a href="https://linkedin.com/in/lathesh-shetty-819ab6138" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/LatheshShetty30" target="_blank" rel="noopener">GitHub</a><a href="../#work">← All work</a></div>
+  </div>
+</footer>
+
+<canvas id="seekbg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1"></canvas>
+<canvas id="pingfx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20"></canvas>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const clips=[
+  ['clip-sonar','Ping to see','A ping sweeps out and lights the cave, then the dark closes back in. Walls you have pinged stay as a faint map you build up as you go.'],
+  ['clip-lurkers','They hear you too','The lurker swims to where the ping came from. The echo shows it where it was when the sound arrived, so you are always reacting to old information.'],
+  ['clip-air','Air and the hatch','The air bar drains all the time and the screen turns red when it runs low. Reach the open hatch to dive one level deeper.'],
+  ['clip-zones','100 levels, 10 zones','Caves get bigger and busier with each zone. Every zone has its own accent colour, theme tune and kind of seeker.']
+];
+document.getElementById('cliplist').innerHTML=clips.map(([f,t,d])=>`<figure class="clip" style="margin:0"><video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline controls preload="none" data-auto aria-label="${esc(t)}"></video><h3>${esc(t)}</h3><p>${esc(d)}</p></figure>`).join('');
+
+const tl=[
+  ['Before Unity','Browser prototype',"A single HTML file to find the game's feel, rules and visual style.",['Cave generation, sonar, lurkers, air, pearls, hatch','Headless bots played 100+ generated levels; every pearl and hatch was reachable','Became the source of truth for every later tuning number']],
+  ['29 Oct · setup','Project foundation','Unity 6 LTS with URP 2D, assembly definitions for runtime, editor and tests, and the first Editor menus.',['Echo Deep/Configure Project and Echo Deep/Build Scenes','A rules file for the AI agent: Android only, procedural assets only, test everything']],
+  ['29 Oct · core','Porting the game','The prototype rules were rewritten as a deterministic C# simulation, then given a renderer, HUD, touch and keyboard input, and synthesized sound.',['Cave contours from generated meshes and a custom shader','Ping, echo, heartbeat, chimes and bite synthesized in code']],
+  ['29 Oct · content','100 levels and progression','A level design doc (10 zones, mechanics, star rules), then a generator that builds all 100 levels from the difficulty curve and measures star targets on each cave.',['SaveService for stars, best air, unlocks, settings and Remove Ads','Level select, tutorial steps, haptics, settings, how-to-play']],
+  ['29 Oct · business','Ads, purchase and compliance','LevelPlay 9.6.0 and Unity IAP 5.4.4 behind one interface, with GDPR consent through Google UMP, a privacy policy and the package name.',['Ad pacing rules covered by tests','Real ad units swapped in from config']],
+  ['29 Oct · release','Store-ready build','App icon and store art rendered by script, a signing key kept outside the project, and a build script that makes a signed APK for testing and an AAB for release.',['Screenshot capture mode for store images','Pause screen, background music, phone testing guide']],
+  ['30–31 Oct','Trailer and studio identity','A Python and Cairo trailer generator that redraws the game frame by frame, in landscape, vertical and square, with synthesized audio. A sun-and-tide studio logo reveal also became the splash screen.',['Release builds 4 and 5','QA credit for the closed-testing tester (JellyCatSandwich)'],1],
+  ['1–2 Dec','Version 1.1.0','Feedback from closed testing shaped a feature update.',['Shockwave ability, softer bites, longer ping','A colour and theme tune for each zone; 8 new seeker kinds with speed tiers and jams','Movable, resizable touch buttons and a Seekers gallery'],1]
+];
+document.getElementById('timeline').innerHTML=tl.map(([w,h,p,l,r])=>`<li class="${r?'rel':''}"><div class="when">${esc(w)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
+
+const cm=[['29 Oct',33],['30 Oct',1],['31 Oct',4],['1 Dec',4],['2 Dec',5]];
+document.getElementById('commits').innerHTML=cm.map(([d,n])=>`<div><span>${d}</span><i style="width:${Math.max(3,n/33*100)}%"></i><em>${n}</em></div>`).join('');
+
+const zones=[['The Shallows','#5ff3e8','Basics · Lurker'],['Kelp Throat','#b6ff5f','Currents · Eel'],['Echo Halls','#b48cff','Decoys · Screecher'],['Lantern Reef','#5fb4ff','Lamp · Watcher'],['Brittle Deep','#e6ecf5','Collapse · Shellback'],['Dry Vents','#ff9150','Limited vents · Leech'],['Pressure Line','#7a7dff','Pressure · Angler'],['Hunters','#ff5fd0','Sharp ears · Hunter'],['Crystal Caves','#9fe8ff','Re-echo · Phantom'],['The Maw','#ff6a4d','Everything · The Listener']];
+document.getElementById('zones').innerHTML=zones.map(([n,c,s],i)=>`<div class="zone"><i style="color:${c};background:${c}"></i><b>${esc(n)}</b><span>Levels ${i*10+1}–${i*10+10} · ${esc(s)}</span></div>`).join('');
+
+const seekers=[['Lurker','1','Normal','Swims to every sound','20'],['Eel','2','Fast','Electric bite jams your Shock for 8 s; hears only two thirds as far','15'],['Screecher','3','Normal','Shrieks half a second after a sound, sending seekers within 8 tiles to it','20'],['Watcher','4','Drifts, then charges','Deaf, but spots you from 4.5 tiles and jams your Shock while charging','20'],['Shellback','5','Slow','Armoured: a shock does half as much to it; searches 1.5× as long','25'],['Leech','6','Fast','Bite jams your Boost for 6 s, then it comes back','10'],['Angler','7','Still, lunges','Its lure is always visible; lunges from 3.5 tiles','20'],['Hunter','8','Quick','Hears 1.34× as far and searches twice as long','20'],['Phantom','9','Normal','Never shows in ping echoes; jams your Boost when close','20'],['The Listener','Levels 95, 100','Very slow','Boss that hears every ping anywhere in the cave','25']];
+/* seeker portraits: a port of Assets/Scripts/Sonar/SeekerArt.cs (colours, draw scales and framing from LurkerKind.cs and SeekerPortraits.cs) */
+const art=[['#ff3b5c',1,-2.3,1.1,4.2],['#ff8a3d',1,-3.9,.8,3],['#ff6fae',1,-1.9,3.4,4.2],['#ffc83d',1,-2.2,1.1,3],['#ff5a36',1.1,-1.3,1.8,3],['#ff2f7a',.75,-2.1,.65,2.4],['#ff3b5c',1.15,-2.1,2.4,4],['#ff2a2a',1,-2.5,1.6,4.8],['#e8d8ff',1,-3.3,1.1,5.6],['#ff3b5c',1.9,-2.5,1.15,4.8]];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+document.getElementById('seekers').innerHTML=seekers.map(([n,z,sp,ab,bi],i)=>`<article class="sk"><canvas data-k="${i}" role="img" aria-label="${esc(n)}, as drawn in the game"></canvas><div><h4 style="color:${art[i][0]}">${esc(n)}</h4><div class="z">${/^\d/.test(z)?'Zone '+esc(z)+' · '+esc(zones[+z-1][0]):esc(z)}</div><p>${esc(ab)}</p><div class="st"><span>${esc(sp)}</span><span>Bite ${esc(bi)} air</span></div></div></article>`).join('');
+
+const drawSeeker=(x,k,t,wg)=>{
+  const [hc,ds]=art[k],[R,G,B]=hex(hc),r=.42*ds,cs=1,sn=0,face=0;
+  const K=a=>`rgba(${R},${G},${B},${Math.max(0,Math.min(1,a))})`,D=a=>`rgba(${R*.31|0},${G*.31|0},${B*.31|0},${Math.max(0,Math.min(1,a))})`;
+  const P=(lx,ly)=>[lx*cs-ly*sn,lx*sn+ly*cs];
+  const lw=.05,wig=wg===undefined?t*2.2+k*1.7:wg,S=Math.sin;
+  const fc=(p,rr,c)=>{x.beginPath();x.arc(p[0],p[1],rr,0,7);x.fillStyle=c;x.fill()};
+  const sc=(p,rr,w,c)=>{x.beginPath();x.arc(p[0],p[1],rr,0,7);x.lineWidth=w;x.strokeStyle=c;x.stroke()};
+  const fe=(rx,ry,c)=>{x.beginPath();x.ellipse(0,0,rx,ry,face,0,7);x.fillStyle=c;x.fill()};
+  const se=(rx,ry,w,c)=>{x.beginPath();x.ellipse(0,0,rx,ry,face,0,7);x.lineWidth=w;x.strokeStyle=c;x.stroke()};
+  const ln=(p,q,w,c)=>{x.beginPath();x.moveTo(...p);x.lineTo(...q);x.lineWidth=w;x.strokeStyle=c;x.stroke()};
+  const qc=(p,m,q,w,c)=>{x.beginPath();x.moveTo(...p);x.quadraticCurveTo(...m,...q);x.lineWidth=w;x.strokeStyle=c;x.stroke()};
+  const tri=(a,b,c,col)=>{x.beginPath();x.moveTo(...a);x.lineTo(...b);x.lineTo(...c);x.closePath();x.fillStyle=col;x.fill()};
+  const arc=(p,rr,a0,a1,w,c)=>{x.beginPath();x.arc(p[0],p[1],rr,a0,a1);x.lineWidth=w;x.strokeStyle=c;x.stroke()};
+  const jelly=(al,w,n,len,hollow)=>{
+    for(let j=0;j<n;j++){const a=Math.PI+(j-(n-1)/2)*(1.4/Math.max(1,n-1)),ca=Math.cos(a),sa=Math.sin(a);
+      qc(P(ca*r*.6,sa*r*.6),P(ca*r*len*.68,sa*r*len*.68+S(wig+j)*r*.4),P(ca*r*len,sa*r*len+S(wig*1.3+j)*r*.6),w,K(.85*al))}
+    if(!hollow)fe(r*1.1,r*.85,D(.95*al));se(r*1.1,r*.85,w,K(.9*al));
+    for(const e of[P(r*.55,-r*.3),P(r*.55,r*.3)])hollow?sc(e,r*.17,w,K(al)):fc(e,r*.17,K(al));
+  };
+  x.lineCap='round';x.lineJoin='round';
+  switch(k){
+    case 1:{let pv=[0,0];for(let i=1;i<=7;i++){const u=i/7,p=P(-i*r*.55,S(wig*1.2-i*.9)*r*.45*u),w=r*.7+(r*.12-r*.7)*u;ln(pv,p,w,K(.85));ln(pv,p,w*.45,D(.9));pv=p}
+      fe(r*.75,r*.42,D(.95));se(r*.75,r*.42,lw,K(.95));fc(P(r*.4,-r*.16),r*.1,K(1));fc(P(r*.4,r*.16),r*.1,K(1));break}
+    case 2:{jelly(1,lw,4,1.8);arc(P(r*.75,0),r*.35,face-1.2,face+1.2,lw,K(1));
+      if(t%3<1.2)for(let j=1;j<=3;j++)arc([0,0],r*(.7+.45*j+.3*((t*3)%1))+r,face-.6,face+.6,lw,K(1-j*.25));break}
+    case 3:{for(let j=0;j<3;j++){const sd=(j-1)*r*.5;qc(P(-r*.8,sd),P(-r*1.5,sd+S(wig+j)*r*.35),P(-r*2.1,sd+S(wig*1.2+j)*r*.5),lw,K(.7))}
+      fc([0,0],r*1.05,D(.95));sc([0,0],r*1.05,lw,K(.95));fc(P(r*.35,0),r*.5,K(1));fc(P(r*.5,0),r*.2,'rgba(10,6,4,1)');break}
+    case 4:{const l=K(.9);for(let j=0;j<3;j++){const lx=(j-1)*r*.55,kk=S(wig*1.5+j)*r*.15;ln(P(lx,-r*.8),P(lx+kk,-r*1.3),lw,l);ln(P(lx,r*.8),P(lx-kk,r*1.3),lw,l)}
+      for(const s of[-1,1]){const rt=P(r*.9,s*r*.55);tri(P(r*1.75,s*r*.75),P(r*1.1,s*r*.95),rt,l);tri(P(r*1.6,s*r*.35),rt,P(r*1.1,s*r*.3),l)}
+      fe(r*1.25,r*.95,D(.95));se(r*1.25,r*.95,lw*1.4,l);for(let j=-1;j<=1;j++)ln(P(j*r*.45,-r*.7),P(j*r*.45,r*.7),lw,K(.6));
+      fc(P(r*1.05,-r*.25),r*.12,K(1));fc(P(r*1.05,r*.25),r*.12,K(1));break}
+    case 5:{for(let i=3;i>=0;i--){const p=P(-i*r*.6,S(wig*1.6-i*1.1)*r*.3),rr=r*(.62-.1*i);fc(p,rr,D(.95));sc(p,rr,lw,K(.9))}sc(P(r*.35,0),r*.2,lw,K(1));break}
+    case 6:{const l=K(.9);qc(P(-r,0),P(-r*1.6,S(wig)*r*.5),P(-r*2,S(wig*1.3)*r*.7),lw*1.5,l);fe(r*1.15,r*.95,D(.95));se(r*1.15,r*.95,lw,l);
+      for(let j=0;j<5;j++){const ty=(j-2)*r*.28;tri(P(r*1.05,ty-r*.1),P(r*1.05,ty+r*.1),P(r*.7,ty),'rgba(240,230,220,.85)')}
+      fc(P(r*.45,-r*.45),r*.15,K(1));const lu=P(r*1.9,-r*1.3);qc(P(r*.4,-r*.8),P(r,-r*1.8),lu,lw,K(.7));
+      const pu=.65+.35*S(t*2.3),g=x.createRadialGradient(lu[0],lu[1],0,lu[0],lu[1],.7);g.addColorStop(0,`rgba(215,255,170,${.35*pu})`);g.addColorStop(1,'rgba(215,255,170,0)');
+      x.fillStyle=g;x.beginPath();x.arc(lu[0],lu[1],.7,0,7);x.fill();fc(lu,.09,`rgba(235,255,210,${.9*pu})`);break}
+    case 7:{jelly(1,lw,7,2.4);for(let j=0;j<6;j++){const a=-1.6+j*.64;tri(P(Math.cos(a)*r*1.55,Math.sin(a)*r*1.25),P(Math.cos(a-.22)*r*.95,Math.sin(a-.22)*r*.75),P(Math.cos(a+.22)*r*.95,Math.sin(a+.22)*r*.75),K(.9))}break}
+    case 8:jelly(.55+.45*S(t*9+wig),lw,3,3.2,true);break;
+    case 9:{jelly(1,lw*1.5,9,2.4);arc(P(0,-r*.9),r*.45,face-2.6,face-.5,lw,K(.8));arc(P(0,r*.9),r*.45,face+.5,face+2.6,lw,K(.8));break}
+    default:jelly(1,lw,5,2.2);
+  }
+};
+const cvs=[...document.querySelectorAll('.sk canvas')],vis=new Set();
+const frame=now=>{const t=now/1000;for(const c of cvs){if(!vis.has(c))continue;const k=+c.dataset.k,w=c.width,h=c.height,x=c.getContext('2d'),[,ds,a0,a1,vh]=art[k],r=.42*ds,s=Math.min(w*.86/((a1-a0)*r),h*.9/(vh*r));
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.setTransform(s,0,0,s,w/2-(a0+a1)/2*r*s,h/2);drawSeeker(x,k,t)}};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const loop=now=>{frame(now);if(!still)requestAnimationFrame(loop)};
+const sro=new ResizeObserver(es=>{for(const e of es){const c=e.target,d=devicePixelRatio||1;c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d)}frame(performance.now())});
+const sio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));frame(performance.now())});
+cvs.forEach(c=>{sro.observe(c);sio.observe(c)});
+requestAnimationFrame(loop);
+
+const sw=[['Abyss','#03060c'],['Sonar','#5ff3e8'],['Text','#d9f4f1'],['Pearl','#ffd9a0'],['Air','#8affc1'],['Danger','#ff3b5c']];
+document.getElementById('swatches').innerHTML=sw.map(([n,c])=>`<div class="sw"><i style="background:${c}"></i>${n} <code>${c}</code></div>`).join('');
+
+const assets=[
+  ['Cave and world visuals','Glowing contours come from generated meshes and a custom URP contour shader. The diver, seekers, pearls and vents are batched procedural shapes.','CaveContour.shader · VertexColorUnlit.shader · ShapeBatch.cs'],
+  ['Sonar rings and echoes','Rings, fading wall memory, the lamp glow and echo ghosts are all drawn every frame from the simulation state.','Sonar/ · 5 scripts'],
+  ['Sound effects','A small runtime synthesizer makes the ping, echo, heartbeat, pearl chimes, bite and UI clicks from oscillators and envelopes.','Audio/Synth.cs · SoundBank.cs'],
+  ['Music','Ten zone themes share the same synthesized instruments, each with its own key, chords, bells and texture.','Audio/MusicSynth.cs · MusicTheme.cs'],
+  ['Fonts','Syne Mono for display text and Sora for body text, from Google Fonts. These are the only external files, and an Editor script turns them into TextMeshPro assets.','Editor/FontImporter.cs'],
+  ['App icon and store art','An Editor script renders the 1024 px icon, the adaptive icon layers, the 512 px Play icon and the feature graphic. Store screenshots come from a capture mode in the game.','Editor/IconRenderer.cs'],
+  ['Trailer and studio logo','A Python script (pycairo, numpy, ffmpeg) redraws the game and the logo reveal frame by frame, in three aspect ratios with synthesized audio.','Tools/Trailer/make_trailer.py · 1,453 lines'],
+  ['Scenes and level data','The Boot, Menu and Game scenes, the 100-level catalog and the build settings are all generated. Set-piece levels are ASCII maps.','SceneBuilder.cs · LevelGenerator.cs · level-010.txt']
+];
+document.getElementById('assetlist').innerHTML=assets.map(([h,p,f])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="f">${esc(f)}</div></div>`).join('');
+
+const pkgs=[['Unity 6 LTS','6000.6.7f1','Engine, IL2CPP ARM64, AAB output'],['Universal Render Pipeline','2D Renderer','Rendering and custom shaders'],['Input System','Unity registry','Touch controls, keyboard for Editor testing'],['TextMeshPro','Unity registry','Text, from generated font assets'],['Unity LevelPlay','9.6.0','Interstitial and rewarded ads'],['Unity IAP','5.4.4','Remove Ads through Google Play Billing'],['Google UMP','via AdMob','GDPR consent before ads']];
+document.getElementById('pkgs').innerHTML=pkgs.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const gal=[['screenshot-2-sonar','In a level: the ping ring, the lamp around the diver, a lurker caught by the echo, and the Ping and Boost buttons'],['ui-title','Title screen'],['screenshot-3-levels','Level select: one page per zone, with stars per level and in total'],['ui-pause','Pause: the star requirements for this level and how you are doing so far'],['screenshot-4-clear','Level clear: stars, with the air and ping numbers that earned them'],['ui-settings','Settings: sound, music, vibration, controls, Remove Ads, restore, privacy, credits'],['ui-outofair','Out of air'],['ui-splash','Studio splash, mid-reveal']];
+const g=document.getElementById('gal');
+g.innerHTML=gal.map(([f,c])=>`<figure><img src="media/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f?f.offsetWidth+16:400),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.getElementById('gprev').addEventListener('click',()=>step(-1));
+document.getElementById('gnext').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+const tests=[['Seekers',18],['Touch controls',11],['Monetization',10],['Settings & hints',8],['Seekers gallery',8],['Air',7],['Studio logo',6],['Sonar',6],['Shockwave',6],['Level curve',6],['Save service',5],['Hearing',5],['Cave generation',5],['Zone themes',4],['Cave lighting',4],['Set pieces & stars',3],['Level flow',3],['Build checks',3],['Soak simulation',2],['Music themes',2],['Smoke',1]];
+document.getElementById('tests').innerHTML=tests.map(([n,v])=>`<div><span>${n}</span><i style="width:${v/18*100}%"></i><em>${v}</em></div>`).join('');
+
+const fb=[['Lurker bite (tester feedback)','<s>30</s> → <b>20 air</b>'],['Sonar range (tester feedback)','<s>11</s> → <b>14 tiles</b>'],['Shockwave','<b>New</b>: costs 30 air, throws back nearby seekers'],['Touch buttons','<b>Movable</b>, 70–150% size slider'],['Zones','<b>Own colour, theme tune and seeker</b>'],['Music volume','<s>0.32</s> → <b>0.55</b> master gain']];
+document.getElementById('feedback').innerHTML=fb.map(([a,b])=>`<div><span class="muted">${a}</span><span>${b}</span></div>`).join('');
+
+/* difficulty chart */
+const svg=document.getElementById('curve');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,l=34,r=8,t=14,b=46,iw=W-l-r,ih=H-t-b,max=1.15;
+  const bw=iw/100,y=v=>t+ih-v/max*ih;let s='';
+  [0,.5,1].forEach(v=>{s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#12313a"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" fill="#8fb3b0" font-size="12">${v}</text>`});
+  for(let L=1;L<=100;L++){const z=Math.floor((L-1)/10),p=(L-1)%10,d=.85*z/9+.25*p/9,x=l+(L-1)*bw,h=Math.max(1.5,d/max*ih);
+    s+=`<rect x="${x+bw*.15}" y="${t+ih-h}" width="${Math.max(1,bw*.7)}" height="${h}" rx="1" fill="${zones[z][1]}" opacity="${p===0?1:.72}"><title>Level ${L}: difficulty ${d.toFixed(2)}</title></rect>`}
+  zones.forEach(([n],i)=>{const x=l+i*10*bw+5*bw;if(iw/10>58||i%3===0)s+=`<text x="${x}" y="${H-b+18}" text-anchor="middle" fill="#8fb3b0" font-size="12">${i*10+1}–${i*10+10}</text>`;if(iw/10>90)s+=`<text x="${x}" y="${H-b+34}" text-anchor="middle" fill="${zones[i][1]}" font-size="12">${esc(n)}</text>`});
+  if(iw>420)s+=`<text x="${l+10*bw+4}" y="${y(.4)}" fill="#d9f4f1" font-size="13">← each zone opens easier</text>`;
+  svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* play clips only while on screen */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else if(!v.dataset.user)v.pause()}),{threshold:.35});
+document.querySelectorAll('video[data-auto]').forEach(v=>{io.observe(v);v.addEventListener('volumechange',()=>{if(!v.muted)v.dataset.user=1})});
+
+/* sonar ping on every button and link: the game's ring and sound (prototype ping() and sfx('ping')) */
+const pc=document.getElementById('pingfx'),px=pc.getContext('2d'),rings=[];
+const TS=36,RMAX=14,DUR=1.1;              /* reach: the game's 14-tile ping at 36 px a tile, capped to the screen; seconds per ring */
+let actx=null,master=null,running=false;
+const tone=(f1,f2,dur,type,vol,delay=0)=>{const t=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();
+  o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)};
+const pingSound=()=>{try{
+  if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();master=actx.createGain();master.gain.value=.6;master.connect(actx.destination)}
+  if(actx.state==='suspended')actx.resume();
+  tone(1500,1100,.7,'sine',.22);tone(1500,1100,.6,'sine',.07,.32);tone(1500,1100,.5,'sine',.03,.62);
+}catch(e){}};
+const fit=()=>{const d=devicePixelRatio||1;pc.width=Math.round(innerWidth*d);pc.height=Math.round(innerHeight*d)};
+const tick=now=>{const d=devicePixelRatio||1;px.setTransform(d,0,0,d,0,0);px.clearRect(0,0,innerWidth,innerHeight);
+  const reach=Math.min(Math.max(innerWidth,innerHeight)*.45,RMAX*TS);
+  for(let i=rings.length-1;i>=0;i--){const g=rings[i],age=(now-g.t)/1000;if(age<0)continue;
+    const k=age/DUR;if(k>1){rings.splice(i,1);continue}
+    const r=reach*(1-(1-k)**2),a=g.s*(1-k);       /* eases out like a sound front slowing as it spreads */
+    px.beginPath();px.arc(g.x,g.y,Math.max(1,r),0,Math.PI*2);
+    px.strokeStyle=`rgba(95,243,232,${.18*a})`;px.lineWidth=14;px.stroke();   /* soft glow */
+    px.strokeStyle=`rgba(95,243,232,${.95*a})`;px.lineWidth=2.5;px.stroke();  /* bright edge */
+    if(g.s===1&&k<.25){px.beginPath();px.arc(g.x,g.y,10*(1-k*4)+2,0,Math.PI*2);px.fillStyle=`rgba(217,244,241,${.8*(1-k*4)})`;px.fill()}}
+  if(rings.length)requestAnimationFrame(tick);else running=false};
+/* seekers wandering behind the page; they swim to every ping they hear, as in the game (deaf kinds ignore it) */
+const bc=document.getElementById('seekbg'),bx=bc.getContext('2d'),R=Math.random;
+const tier=[1,1.4,1,.5,.7,1.2,.35,1.15,1,.5];          /* relative speeds from LurkerKind.cs */
+const deaf=k=>k===3||k===6;
+const roam=[];
+const spawn=()=>{roam.length=0;const n=innerWidth<700?4:7;
+  for(let i=0;i<n;i++){const k=i===0?0:Math.floor(R()*9);
+    roam.push({k,x:R()*innerWidth,y:R()*innerHeight,h:R()*Math.PI*2,turn:0,hunt:0,tx:0,ty:0,wig:R()*9,sz:54+R()*28})}};
+const bfit=()=>{const d=devicePixelRatio||1;bc.width=Math.round(innerWidth*d);bc.height=Math.round(innerHeight*d)};
+const hearPing=(x,y)=>{for(const m of roam)if(!deaf(m.k)&&Math.hypot(m.x-x,m.y-y)<15*TS){m.hunt=3.5;m.tx=x;m.ty=y}};
+let blast=0;
+const btick=now=>{const t=now/1000,dt=Math.min(.05,blast?t-blast:0),d=devicePixelRatio||1,W=innerWidth,H=innerHeight;blast=t;
+  bx.setTransform(1,0,0,1,0,0);bx.clearRect(0,0,bc.width,bc.height);
+  for(const m of roam){
+    if(m.hunt>0){m.hunt-=dt;let a=Math.atan2(m.ty-m.y,m.tx-m.x)-m.h;a=Math.atan2(Math.sin(a),Math.cos(a));m.h+=Math.max(-3*dt,Math.min(3*dt,a));
+      if(Math.hypot(m.tx-m.x,m.ty-m.y)<20)m.hunt=0}
+    else{m.turn+=(R()-.5)*2.4*dt;m.turn*=.98;m.h+=m.turn*dt}
+    const v=(m.hunt>0?95:26)*tier[m.k];
+    m.x+=Math.cos(m.h)*v*dt;m.y+=Math.sin(m.h)*v*dt;m.wig+=dt*(m.hunt>0?5:2.2);
+    const pad=90;if(m.x<-pad)m.x=W+pad;if(m.x>W+pad)m.x=-pad;if(m.y<-pad)m.y=H+pad;if(m.y>H+pad)m.y=-pad;
+    const sc=m.sz/(.42*art[m.k][1]*2.4)*art[m.k][1]*.9;
+    bx.setTransform(d,0,0,d,0,0);bx.translate(m.x,m.y);bx.rotate(m.h);bx.scale(sc,sc);
+    bx.globalAlpha=m.hunt>0?.55:.28;drawSeeker(bx,m.k,t,m.wig)}
+  bx.globalAlpha=1;
+  if(!still)requestAnimationFrame(btick)};
+addEventListener('resize',()=>{bfit();if(still)btick(performance.now())});
+bfit();spawn();requestAnimationFrame(btick);
+addEventListener('resize',fit);fit();
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,a');if(!el)return;
+  pingSound();
+  hearPing(e.clientX||el.getBoundingClientRect().left+el.offsetWidth/2,e.clientY||el.getBoundingClientRect().top+el.offsetHeight/2);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let x=e.clientX,y=e.clientY;
+  if(!e.detail||(!x&&!y)){const b=el.getBoundingClientRect();x=b.left+b.width/2;y=b.top+b.height/2}
+  const t0=performance.now();rings.push({x,y,t:t0,s:1},{x,y,t:t0+320,s:.45},{x,y,t:t0+620,s:.22});  /* main ring plus two echoes, timed with the three tones */
+  if(!running){running=true;requestAnimationFrame(tick)}
+});
+}
+</script>
+</body>
+</html>
