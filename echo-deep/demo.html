@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Deep demo</title>
+<meta name="claude:search" content="A playable browser demo of Echo Deep, a sonar stealth game: swim a pitch-black cave, ping to light the walls, collect pearls and reach the hatch while lurkers hunt the sound. Five depths, keyboard, mouse or touch controls, glowing cyan contours on black.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne+Mono&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-bleed black canvas, thin instrument readouts in the corners, one centered card for menus. Single abyssal look by design. */
+:root {
+  --abyss: #03060c;
+  --panel: rgba(6, 14, 24, 0.88);
+  --line: rgba(95, 243, 232, 0.22);
+  --sonar: #5ff3e8;
+  --text: #d9f4f1;
+  --muted: #8db3b4;
+  --pearl: #ffd9a0;
+  --air: #8affc1;
+  --danger: #ff3b5c;
+  --display: 'Syne Mono', 'Courier New', ui-monospace, monospace;
+  --body: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--abyss); color: var(--text); font-family: var(--body); }
+body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.hud {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5; pointer-events: none;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.readout { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.label { font-family: var(--display); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.depth { font-family: var(--display); font-size: 26px; color: var(--sonar); line-height: 1; font-variant-numeric: tabular-nums; }
+.pearls { display: flex; gap: 6px; flex-wrap: wrap; }
+.pearls i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255,217,160,.5); box-sizing: border-box; }
+.pearls i.got { background: var(--pearl); border-color: var(--pearl); box-shadow: 0 0 8px rgba(255,217,160,.7); }
+.air { align-items: flex-end; }
+.airbar { width: min(180px, 38vw); height: 10px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: rgba(138,255,193,.06); }
+.airbar div { height: 100%; width: 100%; background: var(--air); border-radius: 999px; transition: background .2s; }
+.airbar.low div { background: var(--danger); }
+.hud-btn { pointer-events: auto; appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; width: 36px; height: 32px; font: 700 13px var(--body); cursor: pointer; margin-top: 4px; }
+
+.hint {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5;
+  font-family: var(--display); font-size: 12px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; pointer-events: none; white-space: nowrap;
+}
+.toast {
+  position: fixed; left: 50%; top: 24%; transform: translateX(-50%); z-index: 6; pointer-events: none;
+  font-family: var(--display); font-size: 15px; letter-spacing: .08em; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; opacity: 0; transition: opacity .2s; white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+.banner {
+  position: fixed; inset: 0; z-index: 7; display: grid; place-items: center; pointer-events: none;
+  font-family: var(--display); font-size: clamp(34px, 9vw, 64px); color: var(--sonar); letter-spacing: .1em; opacity: 0; transition: opacity .5s;
+  text-shadow: 0 0 24px rgba(95,243,232,.5);
+}
+.banner.show { opacity: 1; }
+
+.touch { position: fixed; z-index: 5; display: none; gap: 12px; align-items: flex-end;
+  right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+@media (pointer: coarse) { .touch { display: flex; } .hint { display: none; } }
+.tbtn { appearance: none; border: 1.5px solid var(--line); background: var(--panel); color: var(--text); border-radius: 50%;
+  font-family: var(--display); letter-spacing: .1em; text-transform: uppercase; touch-action: none; position: relative; }
+.tbtn.boost { width: 64px; height: 64px; font-size: 11px; }
+.tbtn.ping { width: 86px; height: 86px; font-size: 14px; color: var(--sonar); border-color: rgba(95,243,232,.55); }
+.tbtn.held { background: rgba(95,243,232,.18); }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(3, 6, 12, .55);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.panel { width: min(440px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 18px; padding: 26px 24px 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 0 60px rgba(95,243,232,.08); }
+.title { font-family: var(--display); font-size: clamp(44px, 13vw, 64px); line-height: .9; margin: 0; color: var(--sonar); letter-spacing: .04em; text-shadow: 0 0 22px rgba(95,243,232,.45); }
+.lead { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text); }
+.rules { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.rules b { color: var(--text); font-weight: 600; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; font-size: 14px; margin: 0; }
+.keys dt { display: flex; gap: 4px; flex-wrap: wrap; } .keys dd { margin: 0; color: var(--muted); }
+kbd { font-family: var(--display); font-size: 12px; min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; display: inline-grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 6px; color: var(--sonar); background: rgba(95,243,232,.06); }
+.btn { appearance: none; border: 1px solid var(--sonar); background: rgba(95,243,232,.14); color: var(--sonar); border-radius: 12px; padding: 14px;
+  font-family: var(--display); font-size: 18px; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+.btn:hover { background: rgba(95,243,232,.24); }
+.btn:focus-visible, .hud-btn:focus-visible { outline: 2px solid var(--pearl); outline-offset: 3px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.stats div { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stats .v { font-family: var(--display); font-size: 24px; color: var(--sonar); font-variant-numeric: tabular-nums; }
+.note { margin: 0; font-size: 12px; color: var(--muted); }
+.bad { color: var(--danger) !important; text-shadow: 0 0 22px rgba(255,59,92,.45) !important; }
+@media (prefers-reduced-motion: reduce) { .toast, .banner { transition: none; } }
+</style>
+</head>
+<body>
+
+<canvas id="c" aria-label="Echo Deep game view"></canvas>
+
+<div class="hud">
+  <div class="readout">
+    <span class="label">Depth</span>
+    <span class="depth" id="depth">1</span>
+    <div class="pearls" id="pearls" aria-label="Pearls"></div>
+  </div>
+  <div class="readout air">
+    <span class="label">Air</span>
+    <div class="airbar" id="airbar"><div id="airfill"></div></div>
+    <button class="hud-btn" id="pauseBtn" type="button" aria-label="Pause">II</button>
+  </div>
+</div>
+<div class="hint" id="hint">WASD move · Shift boost · Space or click to ping</div>
+<div class="toast" id="toast"></div>
+<div class="banner" id="banner">Depth 1</div>
+<div class="touch" id="touch">
+  <button class="tbtn boost" id="boostBtn" type="button">Boost</button>
+  <button class="tbtn ping" id="pingBtn" type="button">Ping</button>
+</div>
+
+<div class="overlay" id="menu">
+  <div class="panel">
+    <h1 class="title">Echo<br>Deep</h1>
+    <p class="lead">It is pitch black down here. Your sonar paints the cave for a moment, then the dark closes back in. Everything that lives here hears the ping too.</p>
+    <ul class="rules">
+      <li><b>Find the pearls</b> on each level, then reach the hatch to dive deeper.</li>
+      <li><b>Echoes show the past.</b> A lurker in the echo is where it was when the sound hit it, not where it is now.</li>
+      <li><b>Lurkers swim to every sound.</b> Ping, then move away from that spot. Boosting is loud too.</li>
+      <li><b>Watch your air.</b> Green vents refill it. A bite costs a fifth of your tank.</li>
+    </ul>
+    <dl class="keys">
+      <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Swim (arrow keys work too)</dd>
+      <dt><kbd>Shift</kbd></dt><dd>Boost: fast, noisy, uses more air</dd>
+      <dt><kbd>Space</kbd></dt><dd>Sonar ping (or click)</dd>
+    </dl>
+    <p class="note">On a phone: drag on the left side to swim and use the buttons on the right.</p>
+    <p class="note">Demo: five depths of the browser prototype the Android game was built from, with the shipped game's ping range and bite.</p>
+    <button class="btn" id="startBtn" type="button">Dive</button>
+    <p class="note" id="bestNote">Deepest dive: none yet</p>
+  </div>
+</div>
+
+<div class="overlay" id="pauseOv" hidden>
+  <div class="panel">
+    <h2 class="title" style="font-size:40px">Holding<br>breath</h2>
+    <p class="lead">The game is paused. Air is not draining.</p>
+    <button class="btn" id="resumeBtn" type="button">Resume</button>
+  </div>
+</div>
+
+<div class="overlay" id="done" hidden>
+  <div class="panel">
+    <h2 class="title" style="font-size:44px">Demo<br>complete</h2>
+    <p class="lead">You reached depth 5. The full game goes on for 100 levels across 10 zones, each with its own kind of seeker.</p>
+    <div class="stats">
+      <div><span class="label">Depth</span><span class="v" id="dDepth">5</span></div>
+      <div><span class="label">Pearls</span><span class="v" id="dPearls">0</span></div>
+      <div><span class="label">Air left</span><span class="v" id="dAir">0</span></div>
+    </div>
+    <button class="btn" id="keepBtn" type="button">Keep diving</button>
+    <button class="btn" id="restartBtn" type="button" style="border-color:var(--line);background:transparent;color:var(--text)">Start over</button>
+  </div>
+</div>
+
+<div class="overlay" id="over" hidden>
+  <div class="panel">
+    <h2 class="title bad" id="overTitle" style="font-size:44px">Out of air</h2>
+    <p class="lead" id="overText">The dark keeps another diver.</p>
+    <div class="stats">
+      <div><span class="label">Depth</span><span class="v" id="sDepth">1</span></div>
+      <div><span class="label">Pearls</span><span class="v" id="sPearls">0</span></div>
+      <div><span class="label">Best</span><span class="v" id="sBest">1</span></div>
+    </div>
+    <button class="btn" id="againBtn" type="button">Dive again</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ============ tuning ============
+  var PING_SPEED = 17, PING_R = 14, PING_CD = 1.1, RAYS = 540;
+  var HEAR_PING = 15, HEAR_BOOST = 6.5;
+  var DIVER_R = 0.3, LURK_R = 0.42;
+  var SWIM = 3.1, BOOST = 5.2, DRAG = 3.5;
+  var AIR_MAX = 100, AIR_DRAIN = 1.15, AIR_BOOST = 2.6, BITE = 20;
+  var DEMO_DEPTHS = 5;  // the demo ends after this depth unless the player keeps diving
+
+  // ============ helpers ============
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ri(n) { return Math.floor(Math.random() * n); }
+
+  // ============ world ============
+  var GW = 0, GH = 0, grid, revealT, firstSeen, floorT, rayDist = new Float32Array(RAYS);
+  var diver, lurkers, pearls, vents, exitH, echoes, pings, bubbles, level, totalPearls, now = 0;
+  var diverField = null, diverFieldT = 0, state = 'menu', endless = false;
+  var best = loadBest();
+
+  function loadBest() { try { return parseInt(localStorage.getItem('echodeep-demo-best') || '0', 10) || 0; } catch (e) { return 0; } }
+  function saveBest(v) { try { localStorage.setItem('echodeep-demo-best', String(v)); } catch (e) {} }
+
+  function isWall(x, y) { return x < 0 || y < 0 || x >= GW || y >= GH || grid[y * GW + x] === 1; }
+  function isWallF(x, y) { return isWall(Math.floor(x), Math.floor(y)); }
+
+  function genCave(w, h) {
+    for (var attempt = 0; attempt < 40; attempt++) {
+      var g = new Uint8Array(w * h), x, y, i;
+      for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+        g[y * w + x] = (x < 2 || y < 2 || x >= w - 2 || y >= h - 2) ? 1 : (Math.random() < 0.45 ? 1 : 0);
+      }
+      for (var it = 0; it < 5; it++) {
+        var n2 = new Uint8Array(w * h);
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          if (x === 0 || y === 0 || x === w - 1 || y === h - 1) { n2[y * w + x] = 1; continue; }
+          var c = 0;
+          for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+            if (dx || dy) c += g[(y + dy) * w + x + dx];
+          }
+          n2[y * w + x] = c >= 5 ? 1 : c <= 3 ? 0 : g[y * w + x];
+        }
+        g = n2;
+      }
+      // keep the largest connected open region
+      var lab = new Int32Array(w * h).fill(-1), bestLab = -1, bestSize = 0, labN = 0, q = new Int32Array(w * h);
+      for (i = 0; i < w * h; i++) {
+        if (g[i] || lab[i] >= 0) continue;
+        var head = 0, tail = 0, size = 0;
+        q[tail++] = i; lab[i] = labN;
+        while (head < tail) {
+          var p = q[head++]; size++;
+          var px = p % w, py = (p - px) / w;
+          var nb = [p - 1, p + 1, p - w, p + w], ok = [px > 0, px < w - 1, py > 0, py < h - 1];
+          for (var k = 0; k < 4; k++) if (ok[k] && !g[nb[k]] && lab[nb[k]] < 0) { lab[nb[k]] = labN; q[tail++] = nb[k]; }
+        }
+        if (size > bestSize) { bestSize = size; bestLab = labN; }
+        labN++;
+      }
+      for (i = 0; i < w * h; i++) if (!g[i] && lab[i] !== bestLab) g[i] = 1;
+      if (bestSize / (w * h) > 0.36) return g;
+    }
+    // fallback: open box (should never be needed)
+    var gb = new Uint8Array(w * h);
+    for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) gb[yy * w + xx] = (xx < 2 || yy < 2 || xx >= w - 2 || yy >= h - 2) ? 1 : 0;
+    return gb;
+  }
+
+  function bfs(cx, cy) {
+    var f = new Int32Array(GW * GH).fill(-1);
+    if (isWall(cx, cy)) return f;
+    var q = new Int32Array(GW * GH), head = 0, tail = 0, s = cy * GW + cx;
+    f[s] = 0; q[tail++] = s;
+    while (head < tail) {
+      var p = q[head++], px = p % GW, py = (p - px) / GW, d = f[p] + 1;
+      if (px > 0 && !grid[p - 1] && f[p - 1] < 0) { f[p - 1] = d; q[tail++] = p - 1; }
+      if (px < GW - 1 && !grid[p + 1] && f[p + 1] < 0) { f[p + 1] = d; q[tail++] = p + 1; }
+      if (py > 0 && !grid[p - GW] && f[p - GW] < 0) { f[p - GW] = d; q[tail++] = p - GW; }
+      if (py < GH - 1 && !grid[p + GW] && f[p + GW] < 0) { f[p + GW] = d; q[tail++] = p + GW; }
+    }
+    return f;
+  }
+  function openness(i) {
+    var x = i % GW, y = (i - x) / GW, c = 0;
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) if (!isWall(x + dx, y + dy)) c++;
+    return c;
+  }
+
+  function buildLevel(lv) {
+    GW = Math.min(92, 46 + lv * 6);
+    GH = Math.min(62, 32 + lv * 4);
+    grid = genCave(GW, GH);
+    revealT = new Float32Array(GW * GH).fill(-1e9);
+    firstSeen = new Float32Array(GW * GH).fill(1e9);
+    floorT = new Float32Array(GW * GH).fill(1e9);
+    var floors = [], i;
+    for (i = 0; i < GW * GH; i++) if (!grid[i] && openness(i) >= 8) floors.push(i);
+    if (!floors.length) for (i = 0; i < GW * GH; i++) if (!grid[i]) floors.push(i);
+    var start = floors[ri(floors.length)];
+    var sx = start % GW, sy = (start - sx) / GW;
+    var fd = bfs(sx, sy);
+    var far = start, fdMax = 0;
+    floors.forEach(function (c) { if (fd[c] > fdMax) { fdMax = fd[c]; far = c; } });
+
+    function pickCells(n, minStart, minGap, avoid) {
+      var out = [], tries = 0, cand = floors.filter(function (c) { return fd[c] >= minStart; });
+      if (cand.length < n) cand = floors.filter(function (c) { return fd[c] >= 4; });
+      while (out.length < n && tries < 4000) {
+        tries++;
+        var c = cand[ri(cand.length)], cx = c % GW, cy = (c - cx) / GW, ok = true, gap = tries > 2000 ? minGap * 0.4 : minGap;
+        for (var j = 0; j < out.length && ok; j++) { var o = out[j]; if (Math.hypot(o.x - cx, o.y - cy) < gap) ok = false; }
+        for (j = 0; j < avoid.length && ok; j++) { var a = avoid[j]; if (Math.hypot(a.x - cx - 0.5, a.y - cy - 0.5) < 3) ok = false; }
+        if (ok) out.push({ x: cx, y: cy });
+      }
+      return out.map(function (p) { return { x: p.x + 0.5, y: p.y + 0.5 }; });
+    }
+    var ex = far % GW, ey = (far - ex) / GW;
+    exitH = { x: ex + 0.5, y: ey + 0.5, seen: 1e9 };
+    var need = Math.min(7, 3 + lv);
+    pearls = pickCells(need, 7, 7, [exitH]).map(function (p) { return { x: p.x, y: p.y, got: false, seen: 1e9, bob: Math.random() * 6 }; });
+    vents = pickCells(2 + Math.floor(lv / 2), 9, 10, [exitH].concat(pearls)).map(function (p) { return { x: p.x, y: p.y, seen: 1e9 }; });
+    var nL = Math.min(9, 1 + lv);
+    lurkers = pickCells(nL, 18, 6, []).map(function (p) {
+      return { x: p.x, y: p.y, px: p.x, py: p.y, vx: 0, vy: 0, state: 'idle', timer: rand(0.5, 2), field: null, tx: p.x, ty: p.y, face: 0, wig: Math.random() * 6 };
+    });
+    diver = { x: sx + 0.5, y: sy + 0.5, vx: 0, vy: 0, face: -Math.PI / 2, air: AIR_MAX, pingCd: 0, invuln: 0, noiseT: 0, hurt: 0 };
+    echoes = []; pings = []; bubbles = [];
+    diverField = null; diverFieldT = 0;
+    renderPearls();
+  }
+
+  // ============ sonar ============
+  function ping() {
+    if (state !== 'play' || diver.pingCd > 0) return;
+    diver.pingCd = PING_CD;
+    var px = diver.x, py = diver.y, t0 = now;
+    pings.push({ x: px, y: py, t: t0 });
+    sfx('ping');
+    for (var i = 0; i < RAYS; i++) {
+      var a = i / RAYS * Math.PI * 2, dx = Math.cos(a), dy = Math.sin(a), lastCell = -1, hitD = PING_R;
+      for (var d = 0.05; d <= PING_R; d += 0.07) {
+        var cx = Math.floor(px + dx * d), cy = Math.floor(py + dy * d);
+        if (cx < 0 || cy < 0 || cx >= GW || cy >= GH) { hitD = d; break; }
+        var idx = cy * GW + cx;
+        if (idx === lastCell) continue;
+        lastCell = idx;
+        var at = t0 + d / PING_SPEED;
+        if (grid[idx]) {
+          revealT[idx] = at;
+          if (at < firstSeen[idx]) firstSeen[idx] = at;
+          hitD = d;
+          break;
+        } else if (at < floorT[idx]) floorT[idx] = at;
+      }
+      rayDist[i] = hitD;
+    }
+    function visible(x, y) {
+      var dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
+      if (d > PING_R) return -1;
+      var a = Math.atan2(dy, dx); if (a < 0) a += Math.PI * 2;
+      var k = Math.round(a / (Math.PI * 2) * RAYS) % RAYS;
+      var r = Math.max(rayDist[k], rayDist[(k + 1) % RAYS], rayDist[(k + RAYS - 1) % RAYS]);
+      return r >= d - 0.45 ? d : -1;
+    }
+    pearls.forEach(function (p) { if (!p.got) { var d = visible(p.x, p.y); if (d >= 0) p.seen = Math.min(p.seen, t0 + d / PING_SPEED); } });
+    vents.forEach(function (v) { var d = visible(v.x, v.y); if (d >= 0) v.seen = Math.min(v.seen, t0 + d / PING_SPEED); });
+    var de = visible(exitH.x, exitH.y); if (de >= 0) exitH.seen = Math.min(exitH.seen, t0 + de / PING_SPEED);
+    lurkers.forEach(function (L) {
+      var d = visible(L.x, L.y);
+      if (d >= 0) echoes.push({ x: L.x, y: L.y, face: L.face, t: t0 + d / PING_SPEED });
+    });
+    makeNoise(px, py, HEAR_PING);
+  }
+
+  function makeNoise(x, y, radius) {
+    var heard = lurkers.filter(function (L) { return L.state !== 'stunned' && L.state !== 'chase' && !(L.calm > 3) && Math.hypot(L.x - x, L.y - y) <= radius; });
+    if (!heard.length) return;
+    var f = bfs(Math.floor(x), Math.floor(y));
+    heard.forEach(function (L) { L.state = 'hunt'; L.field = f; L.tx = x; L.ty = y; L.timer = 0; });
+  }
+
+  function lineClear(ax, ay, bx, by) {
+    var d = Math.hypot(bx - ax, by - ay), n = Math.ceil(d / 0.2);
+    for (var i = 1; i < n; i++) { var t = i / n; if (isWallF(ax + (bx - ax) * t, ay + (by - ay) * t)) return false; }
+    return true;
+  }
+
+  // ============ movement ============
+  function collide(e, r) {
+    for (var it = 0; it < 3; it++) {
+      var x0 = Math.floor(e.x - r), x1 = Math.floor(e.x + r), y0 = Math.floor(e.y - r), y1 = Math.floor(e.y + r), moved = false;
+      for (var ty = y0; ty <= y1; ty++) for (var tx = x0; tx <= x1; tx++) {
+        if (!isWall(tx, ty)) continue;
+        var nx = clamp(e.x, tx, tx + 1), ny = clamp(e.y, ty, ty + 1), dx = e.x - nx, dy = e.y - ny, d2 = dx * dx + dy * dy;
+        if (d2 >= r * r) continue;
+        if (d2 < 1e-9) { e.x = e.px; e.y = e.py; e.vx = 0; e.vy = 0; return; }
+        var d = Math.sqrt(d2), push = r - d, ux = dx / d, uy = dy / d;
+        e.x += ux * push; e.y += uy * push;
+        var vn = e.vx * ux + e.vy * uy;
+        if (vn < 0) { e.vx -= vn * ux; e.vy -= vn * uy; }
+        moved = true;
+      }
+      if (!moved) return;
+    }
+  }
+
+  function followField(L, f, speed, dt) {
+    var cx = Math.floor(L.x), cy = Math.floor(L.y), here = f[cy * GW + cx];
+    var gx, gy;
+    if (here < 0) return false;
+    if (here <= 1) { gx = L.tx; gy = L.ty; }
+    else {
+      var best = here, bx = cx, by = cy, opts = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (var k = 0; k < 4; k++) {
+        var nx = cx + opts[k][0], ny = cy + opts[k][1];
+        if (isWall(nx, ny)) continue;
+        var v = f[ny * GW + nx];
+        if (v >= 0 && v < best) { best = v; bx = nx; by = ny; }
+      }
+      gx = bx + 0.5; gy = by + 0.5;
+    }
+    var dx = gx - L.x, dy = gy - L.y, d = Math.hypot(dx, dy);
+    if (d < 0.08) return here <= 1;
+    var want = speed;
+    L.vx += (dx / d * want - L.vx) * Math.min(1, dt * 6);
+    L.vy += (dy / d * want - L.vy) * Math.min(1, dt * 6);
+    return false;
+  }
+
+  function pickWander(L) {
+    for (var t = 0; t < 30; t++) {
+      var x = Math.floor(L.x + rand(-9, 9)), y = Math.floor(L.y + rand(-9, 9));
+      if (!isWall(x, y)) {
+        var f = bfs(x, y);
+        if (f[Math.floor(L.y) * GW + Math.floor(L.x)] >= 0) { L.field = f; L.tx = x + 0.5; L.ty = y + 0.5; return true; }
+      }
+    }
+    return false;
+  }
+
+  function updateLurkers(dt) {
+    var needDiverField = false, i, L;
+    for (i = 0; i < lurkers.length; i++) if (lurkers[i].state === 'chase') needDiverField = true;
+    if (needDiverField) {
+      diverFieldT -= dt;
+      if (!diverField || diverFieldT <= 0) { diverField = bfs(Math.floor(diver.x), Math.floor(diver.y)); diverFieldT = 0.3; }
+    }
+    var speedUp = Math.min(0.9, level * 0.08);
+    for (i = 0; i < lurkers.length; i++) {
+      L = lurkers[i];
+      L.px = L.x; L.py = L.y; L.wig += dt * (L.state === 'idle' ? 2 : 7);
+      var dd = Math.hypot(diver.x - L.x, diver.y - L.y);
+      if (L.calm > 0) L.calm -= dt;
+      if (L.state !== 'stunned' && L.state !== 'chase' && !(L.calm > 0) && dd < 2.6 && lineClear(L.x, L.y, diver.x, diver.y)) {
+        L.state = 'chase'; diverField = bfs(Math.floor(diver.x), Math.floor(diver.y)); diverFieldT = 0.3;
+        sfx('growl');
+      }
+      switch (L.state) {
+        case 'idle':
+          L.vx *= 0.9; L.vy *= 0.9;
+          L.timer -= dt;
+          if (L.timer <= 0) { if (pickWander(L)) L.state = 'wander'; else L.timer = 1; }
+          break;
+        case 'wander':
+          if (!L.field || followField(L, L.field, 1.3, dt)) { L.state = 'idle'; L.timer = rand(1, 3); }
+          break;
+        case 'hunt':
+          if (!L.field || followField(L, L.field, 3.2 + speedUp, dt)) { L.state = 'search'; L.timer = rand(2, 3.5); L.field = null; }
+          break;
+        case 'search':
+          L.timer -= dt;
+          L.vx += Math.cos(L.wig * 0.7) * dt * 3; L.vy += Math.sin(L.wig * 0.9) * dt * 3;
+          L.vx *= 0.94; L.vy *= 0.94;
+          if (L.timer <= 0) { L.state = 'idle'; L.timer = rand(1, 2); }
+          break;
+        case 'chase':
+          L.tx = diver.x; L.ty = diver.y;
+          if (dd > 7.5 || !diverField) { L.state = 'search'; L.timer = 3; break; }
+          followField(L, diverField, 3.0 + speedUp, dt);
+          break;
+        case 'stunned':
+          L.timer -= dt;
+          L.vx *= 0.92; L.vy *= 0.92;
+          if (L.timer <= 0) { if (pickWander(L)) L.state = 'wander'; else { L.state = 'idle'; L.timer = rand(0.5, 1.5); } }
+          break;
+      }
+      L.x += L.vx * dt; L.y += L.vy * dt;
+      collide(L, LURK_R);
+      if (Math.abs(L.vx) + Math.abs(L.vy) > 0.2) L.face = Math.atan2(L.vy, L.vx);
+
+      // bite
+      if (L.state !== 'stunned' && diver.invuln <= 0 && Math.hypot(diver.x - L.x, diver.y - L.y) < DIVER_R + LURK_R + 0.05) {
+        diver.air -= BITE;
+        diver.invuln = 2; diver.hurt = 0.5;
+        var kx = diver.x - L.x, ky = diver.y - L.y, kd = Math.hypot(kx, ky) || 1;
+        diver.vx = kx / kd * 7; diver.vy = ky / kd * 7;
+        L.state = 'stunned'; L.timer = 2.2; L.calm = 7; L.vx = -kx / kd * 2; L.vy = -ky / kd * 2;
+        sfx('bite');
+        toast('Bitten! Air -' + BITE);
+      }
+    }
+    // keep lurkers from stacking
+    for (i = 0; i < lurkers.length; i++) for (var j = i + 1; j < lurkers.length; j++) {
+      var a = lurkers[i], b = lurkers[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d > 0.001 && d < LURK_R * 2) { var p = (LURK_R * 2 - d) / 2; a.x -= dx / d * p; a.y -= dy / d * p; b.x += dx / d * p; b.y += dy / d * p; collide(a, LURK_R); collide(b, LURK_R); }
+    }
+  }
+
+  // ============ input ============
+  var keys = {}, joy = { active: false, id: -1, ox: 0, oy: 0, dx: 0, dy: 0 }, boostHeld = false;
+  function inputVec() {
+    var x = 0, y = 0;
+    if (keys.ArrowLeft || keys.a || keys.A) x -= 1;
+    if (keys.ArrowRight || keys.d || keys.D) x += 1;
+    if (keys.ArrowUp || keys.w || keys.W) y -= 1;
+    if (keys.ArrowDown || keys.s || keys.S) y += 1;
+    if (joy.active) { x += joy.dx; y += joy.dy; }
+    var l = Math.hypot(x, y);
+    if (l > 1) { x /= l; y /= l; }
+    return { x: x, y: y };
+  }
+
+  function updateDiver(dt) {
+    var v = inputVec(), boosting = (keys.Shift || boostHeld) && (v.x || v.y);
+    var top = boosting ? BOOST : SWIM, acc = top * DRAG;
+    diver.px = diver.x; diver.py = diver.y;
+    diver.vx += v.x * acc * dt; diver.vy += v.y * acc * dt;
+    var damp = Math.exp(-DRAG * dt);
+    diver.vx *= damp; diver.vy *= damp;
+    diver.x += diver.vx * dt; diver.y += diver.vy * dt;
+    collide(diver, DIVER_R);
+    if (v.x || v.y) diver.face = Math.atan2(v.y, v.x);
+    if (diver.pingCd > 0) diver.pingCd -= dt;
+    if (diver.invuln > 0) diver.invuln -= dt;
+    if (diver.hurt > 0) diver.hurt -= dt;
+    diver.air -= (boosting ? AIR_BOOST : AIR_DRAIN) * dt;
+    if (boosting) {
+      diver.noiseT -= dt;
+      if (diver.noiseT <= 0) { diver.noiseT = 0.45; makeNoise(diver.x, diver.y, HEAR_BOOST); }
+      if (Math.random() < dt * 25) bubbles.push({ x: diver.x - Math.cos(diver.face) * 0.3, y: diver.y - Math.sin(diver.face) * 0.3, vy: -rand(0.6, 1.2), vx: rand(-0.3, 0.3), t: 0, life: rand(0.6, 1.1), s: rand(0.04, 0.09) });
+    } else if (Math.random() < dt * 2.5) {
+      bubbles.push({ x: diver.x, y: diver.y - 0.2, vy: -rand(0.5, 0.9), vx: rand(-0.15, 0.15), t: 0, life: rand(0.8, 1.4), s: rand(0.03, 0.06) });
+    }
+    // vents
+    for (var i = 0; i < vents.length; i++) {
+      var vt = vents[i];
+      if (Math.hypot(vt.x - diver.x, vt.y - diver.y) < 1.3) {
+        if (diver.air < AIR_MAX - 0.5 && Math.random() < dt * 4) sfx('fill');
+        diver.air = Math.min(AIR_MAX, diver.air + 24 * dt);
+        if (vt.seen > now) vt.seen = now;
+      }
+      if (Math.random() < dt * 3) bubbles.push({ x: vt.x + rand(-0.3, 0.3), y: vt.y, vy: -rand(0.8, 1.5), vx: rand(-0.2, 0.2), t: 0, life: rand(1, 1.8), s: rand(0.04, 0.1), vent: vt });
+    }
+    // pearls
+    var left = 0;
+    for (i = 0; i < pearls.length; i++) {
+      var p = pearls[i];
+      if (p.got) continue;
+      if (Math.hypot(p.x - diver.x, p.y - diver.y) < 0.75) {
+        p.got = true; totalPearls++;
+        diver.air = Math.min(AIR_MAX, diver.air + 8);
+        sfx('pearl');
+        renderPearls();
+        var rem = pearls.filter(function (q) { return !q.got; }).length;
+        toast(rem ? rem + (rem === 1 ? ' pearl' : ' pearls') + ' left' : 'Hatch unlocked. Find it.');
+      } else left++;
+    }
+    // exit
+    if (Math.hypot(exitH.x - diver.x, exitH.y - diver.y) < 0.9) {
+      if (exitH.seen > now) exitH.seen = now;
+      if (left === 0) { nextLevel(); return; }
+      else if (!diver.exitWarned) { diver.exitWarned = true; toast('Hatch is sealed: ' + left + ' more ' + (left === 1 ? 'pearl' : 'pearls')); }
+    } else diver.exitWarned = false;
+    if (diver.air <= 0) { diver.air = 0; gameOver(); }
+  }
+
+  // ============ flow ============
+  var bannerEl = document.getElementById('banner');
+  function showBanner(t) {
+    bannerEl.textContent = t;
+    bannerEl.classList.add('show');
+    setTimeout(function () { bannerEl.classList.remove('show'); }, 1300);
+  }
+  function startGame() {
+    ensureAudio();
+    level = 1; totalPearls = 0; endless = false;
+    buildLevel(level);
+    state = 'play';
+    document.getElementById('menu').hidden = true;
+    document.getElementById('over').hidden = true;
+    document.getElementById('done').hidden = true;
+    showBanner('Depth 1');
+    lastT = performance.now();
+  }
+  function nextLevel() {
+    if (level >= DEMO_DEPTHS && !endless) { demoDone(); return; }
+    level++;
+    sfx('hatch');
+    var keepAir = Math.min(AIR_MAX, diver.air + 30);
+    buildLevel(level);
+    diver.air = keepAir;
+    showBanner('Depth ' + level);
+  }
+  function demoDone() {
+    state = 'done';
+    sfx('hatch');
+    if (level > best) { best = level; saveBest(best); }
+    document.getElementById('dDepth').textContent = level;
+    document.getElementById('dPearls').textContent = totalPearls;
+    document.getElementById('dAir').textContent = Math.round(diver.air);
+    document.getElementById('done').hidden = false;
+    document.getElementById('keepBtn').focus({ preventScroll: true });
+    keys = {}; boostHeld = false; joy.active = false;
+    setBestNote();
+  }
+  function keepDiving() {
+    if (state !== 'done') return;
+    endless = true; state = 'play';
+    document.getElementById('done').hidden = true;
+    lastT = performance.now();
+    nextLevel();
+  }
+  function gameOver() {
+    state = 'over';
+    sfx('over');
+    var isBest = level > best;
+    if (isBest) { best = level; saveBest(best); }
+    document.getElementById('sDepth').textContent = level;
+    document.getElementById('sPearls').textContent = totalPearls;
+    document.getElementById('sBest').textContent = best;
+    document.getElementById('overText').textContent = isBest ? 'Deepest dive yet. The dark keeps another diver.' : 'The dark keeps another diver.';
+    setTimeout(function () {
+      document.getElementById('over').hidden = false;
+      document.getElementById('againBtn').focus({ preventScroll: true });
+    }, 900);
+    setBestNote();
+  }
+  function pause() { if (state !== 'play') return; state = 'paused'; document.getElementById('pauseOv').hidden = false; keys = {}; boostHeld = false; joy.active = false; }
+  function resume() { if (state !== 'paused') return; state = 'play'; document.getElementById('pauseOv').hidden = true; lastT = performance.now(); }
+  function setBestNote() { document.getElementById('bestNote').textContent = best ? 'Deepest dive: depth ' + best : 'Deepest dive: none yet'; }
+  setBestNote();
+
+  // ============ HUD ============
+  var toastEl = document.getElementById('toast'), toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+  }
+  function renderPearls() {
+    var html = '';
+    pearls.forEach(function (p) { html += '<i' + (p.got ? ' class="got"' : '') + '></i>'; });
+    document.getElementById('pearls').innerHTML = html;
+    document.getElementById('depth').textContent = level;
+  }
+  var airFill = document.getElementById('airfill'), airBar = document.getElementById('airbar'), lastAir = -1;
+  function updateHUD() {
+    var a = Math.round(diver.air);
+    if (a === lastAir) return;
+    lastAir = a;
+    airFill.style.width = (a / AIR_MAX * 100) + '%';
+    airBar.classList.toggle('low', a < 30);
+  }
+
+  // ============ sound ============
+  var actx = null, master = null, beatT = 0;
+  function ensureAudio() {
+    if (!actx) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) { actx = new AC(); master = actx.createGain(); master.gain.value = 0.6; master.connect(actx.destination); }
+      } catch (e) { actx = null; }
+    }
+    if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+  }
+  function tone(f1, f2, dur, type, vol, delay) {
+    if (!actx) return;
+    try {
+      var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+    } catch (e) {}
+  }
+  function sfx(n) {
+    if (n === 'ping') { tone(1500, 1100, 0.7, 'sine', 0.22); tone(1500, 1100, 0.6, 'sine', 0.07, 0.32); tone(1500, 1100, 0.5, 'sine', 0.03, 0.62); }
+    else if (n === 'pearl') { tone(880, 880, 0.25, 'triangle', 0.15); tone(1320, 1320, 0.35, 'triangle', 0.12, 0.09); tone(1760, 1760, 0.45, 'sine', 0.08, 0.18); }
+    else if (n === 'bite') { tone(160, 50, 0.4, 'sawtooth', 0.3); tone(90, 40, 0.5, 'square', 0.15, 0.05); }
+    else if (n === 'growl') tone(70, 45, 0.6, 'sawtooth', 0.12);
+    else if (n === 'beat') { tone(62, 40, 0.18, 'sine', 0.35); tone(58, 38, 0.18, 'sine', 0.25, 0.16); }
+    else if (n === 'fill') tone(300, 520, 0.12, 'sine', 0.04);
+    else if (n === 'hatch') { tone(220, 440, 0.6, 'triangle', 0.15); tone(330, 660, 0.7, 'triangle', 0.1, 0.15); }
+    else if (n === 'over') tone(220, 55, 1.4, 'sine', 0.25);
+  }
+
+  // ============ rendering ============
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  var VW = 0, VH = 0, TS = 24, dpr = 1, cam = { x: 0, y: 0 };
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    VW = window.innerWidth; VH = window.innerHeight;
+    canvas.width = Math.round(VW * dpr); canvas.height = Math.round(VH * dpr);
+    TS = Math.max(16, Math.min(VW, VH) / 24);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function sx(x) { return (x - cam.x) * TS + VW / 2; }
+  function sy(y) { return (y - cam.y) * TS + VH / 2; }
+
+  function drawLurker(x, y, face, alpha, wig, sizeK) {
+    var r = LURK_R * TS * (sizeK || 1);
+    ctx.save();
+    ctx.translate(sx(x), sy(y)); ctx.rotate(face);
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = 'rgba(255, 59, 92, 0.85)'; ctx.lineWidth = Math.max(1, TS * 0.05);
+    for (var k = 0; k < 5; k++) {
+      var a = Math.PI + (k - 2) * 0.35;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * 0.6, Math.sin(a) * r * 0.6);
+      ctx.quadraticCurveTo(Math.cos(a) * r * 1.5, Math.sin(a) * r * 1.5 + Math.sin(wig + k) * r * 0.4, Math.cos(a) * r * 2.2, Math.sin(a) * r * 2.2 + Math.sin(wig * 1.3 + k) * r * 0.6);
+      ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(80, 10, 26, 0.95)';
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.1, r * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 59, 92, 0.9)'; ctx.stroke();
+    ctx.fillStyle = '#ff3b5c';
+    ctx.beginPath(); ctx.arc(r * 0.55, -r * 0.3, r * 0.17, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(r * 0.55, r * 0.3, r * 0.17, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#03060c';
+    ctx.fillRect(0, 0, VW, VH);
+    if (!grid || state === 'menu') { drawMenuBackdrop(); return; }
+
+    var x0 = Math.max(0, Math.floor(cam.x - VW / 2 / TS) - 1), x1 = Math.min(GW - 1, Math.ceil(cam.x + VW / 2 / TS) + 1);
+    var y0 = Math.max(0, Math.floor(cam.y - VH / 2 / TS) - 1), y1 = Math.min(GH - 1, Math.ceil(cam.y + VH / 2 / TS) + 1);
+    var x, y, i, idx;
+
+    // floor speckle from sonar
+    for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) {
+      idx = y * GW + x;
+      if (grid[idx]) continue;
+      var ft = floorT[idx];
+      if (ft > now) continue;
+      ctx.fillStyle = 'rgba(95, 243, 232, 0.07)';
+      ctx.fillRect(sx(x + 0.5) - 1, sy(y + 0.5) - 1, 2, 2);
+    }
+    // walls: lamp + echo flash + memory
+    for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) {
+      idx = y * GW + x;
+      if (!grid[idx]) continue;
+      var b = 0;
+      var dl = Math.hypot(x + 0.5 - diver.x, y + 0.5 - diver.y);
+      if (dl < 2.8) b = Math.max(b, (1 - dl / 2.8) * 0.55);
+      if (firstSeen[idx] <= now) b = Math.max(b, 0.11);
+      var rt = now - revealT[idx];
+      if (rt >= 0 && rt < 2.6) b = Math.max(b, 0.11 + 0.89 * Math.pow(1 - rt / 2.6, 1.6));
+      if (b <= 0.01) continue;
+      // only draw edges that face open water, for a contour look
+      var edge = !isWall(x - 1, y) || !isWall(x + 1, y) || !isWall(x, y - 1) || !isWall(x, y + 1);
+      if (!edge) { if (b > 0.3) { ctx.fillStyle = 'rgba(95, 243, 232,' + (b * 0.12) + ')'; ctx.fillRect(sx(x), sy(y), TS + 0.5, TS + 0.5); } continue; }
+      ctx.fillStyle = 'rgba(95, 243, 232,' + (b * 0.28) + ')';
+      ctx.fillRect(sx(x), sy(y), TS + 0.5, TS + 0.5);
+      ctx.fillStyle = 'rgba(160, 255, 248,' + b + ')';
+      var t = Math.max(1, TS * 0.09);
+      if (!isWall(x - 1, y)) ctx.fillRect(sx(x), sy(y), t, TS);
+      if (!isWall(x + 1, y)) ctx.fillRect(sx(x + 1) - t, sy(y), t, TS);
+      if (!isWall(x, y - 1)) ctx.fillRect(sx(x), sy(y), TS, t);
+      if (!isWall(x, y + 1)) ctx.fillRect(sx(x), sy(y + 1) - t, TS, t);
+    }
+
+    // vents
+    vents.forEach(function (v) {
+      var near = Math.hypot(v.x - diver.x, v.y - diver.y) < 3.5;
+      if (v.seen > now && !near) return;
+      var X = sx(v.x), Y = sy(v.y);
+      ctx.strokeStyle = 'rgba(138, 255, 193, 0.8)'; ctx.lineWidth = Math.max(1, TS * 0.07);
+      ctx.beginPath(); ctx.arc(X, Y, TS * 0.42, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(X, Y, TS * (0.6 + 0.15 * Math.sin(now * 3)), 0, Math.PI * 2); ctx.globalAlpha = 0.35; ctx.stroke(); ctx.globalAlpha = 1;
+    });
+    // bubbles
+    bubbles.forEach(function (bb) {
+      if (bb.vent && bb.vent.seen > now && Math.hypot(bb.x - diver.x, bb.y - diver.y) > 3.5) return;
+      ctx.strokeStyle = bb.vent ? 'rgba(138,255,193,' + (0.6 * (1 - bb.t / bb.life)) + ')' : 'rgba(210,240,255,' + (0.5 * (1 - bb.t / bb.life)) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(sx(bb.x), sy(bb.y), Math.max(1.2, bb.s * TS), 0, Math.PI * 2); ctx.stroke();
+    });
+    // exit hatch
+    var open = pearls.every(function (p) { return p.got; });
+    var exNear = Math.hypot(exitH.x - diver.x, exitH.y - diver.y) < 3;
+    if (exitH.seen <= now || exNear) {
+      var EX = sx(exitH.x), EY = sy(exitH.y), er = TS * 0.55;
+      ctx.lineWidth = Math.max(1.5, TS * 0.08);
+      ctx.strokeStyle = open ? 'rgba(255, 217, 160, 0.95)' : 'rgba(141, 179, 180, 0.7)';
+      ctx.beginPath(); ctx.arc(EX, EY, er, 0, Math.PI * 2); ctx.stroke();
+      for (i = 0; i < 4; i++) { var a = i * Math.PI / 2 + (open ? now : 0); ctx.beginPath(); ctx.moveTo(EX + Math.cos(a) * er * 0.3, EY + Math.sin(a) * er * 0.3); ctx.lineTo(EX + Math.cos(a) * er, EY + Math.sin(a) * er); ctx.stroke(); }
+      if (open) { ctx.globalAlpha = 0.3 + 0.2 * Math.sin(now * 4); ctx.beginPath(); ctx.arc(EX, EY, er * 1.6, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
+    }
+    // pearls
+    pearls.forEach(function (p) {
+      if (p.got) return;
+      var d = Math.hypot(p.x - diver.x, p.y - diver.y);
+      var glint = d < 4 ? (1 - d / 4) : 0;
+      if (p.seen > now && glint <= 0) return;
+      var a = Math.max(p.seen <= now ? 0.75 : 0, glint);
+      var X = sx(p.x), Y = sy(p.y + Math.sin(now * 2 + p.bob) * 0.05);
+      var g = ctx.createRadialGradient(X, Y, 0, X, Y, TS * 0.9);
+      g.addColorStop(0, 'rgba(255, 217, 160,' + (0.45 * a) + ')'); g.addColorStop(1, 'rgba(255, 217, 160, 0)');
+      ctx.fillStyle = g; ctx.fillRect(X - TS, Y - TS, TS * 2, TS * 2);
+      ctx.fillStyle = 'rgba(255, 236, 210,' + a + ')';
+      ctx.beginPath(); ctx.arc(X, Y, TS * 0.2, 0, Math.PI * 2); ctx.fill();
+    });
+    // echoes of lurkers (where they were)
+    echoes.forEach(function (e) {
+      var age = now - e.t;
+      if (age < 0) return;
+      drawLurker(e.x, e.y, e.face, Math.max(0, 1 - age / 1.8) * 0.9, 0, 1);
+    });
+    // lurkers you can actually see (very close, in your lamp)
+    lurkers.forEach(function (L) {
+      var d = Math.hypot(L.x - diver.x, L.y - diver.y);
+      if (d < 2.1 && lineClear(diver.x, diver.y, L.x, L.y)) drawLurker(L.x, L.y, L.face, Math.min(1, (2.1 - d) / 0.8), L.wig, 1);
+    });
+    // ping rings
+    pings.forEach(function (p) {
+      var r = (now - p.t) * PING_SPEED;
+      if (r > PING_R) return;
+      ctx.strokeStyle = 'rgba(95, 243, 232,' + (0.5 * (1 - r / PING_R)) + ')';
+      ctx.lineWidth = Math.max(1, TS * 0.06);
+      ctx.beginPath(); ctx.arc(sx(p.x), sy(p.y), r * TS, 0, Math.PI * 2); ctx.stroke();
+    });
+    // diver
+    var DX = sx(diver.x), DY = sy(diver.y);
+    var lamp = ctx.createRadialGradient(DX, DY, 0, DX, DY, TS * 2.8);
+    lamp.addColorStop(0, 'rgba(255, 210, 150, 0.16)'); lamp.addColorStop(1, 'rgba(255, 210, 150, 0)');
+    ctx.fillStyle = lamp; ctx.fillRect(DX - TS * 3, DY - TS * 3, TS * 6, TS * 6);
+    if (!(diver.invuln > 0 && Math.floor(now * 12) % 2)) {
+      ctx.save(); ctx.translate(DX, DY); ctx.rotate(diver.face);
+      var R = DIVER_R * TS;
+      ctx.fillStyle = '#f2b24c';
+      ctx.beginPath(); ctx.ellipse(0, 0, R * 1.35, R * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1b2a3a'; ctx.beginPath(); ctx.ellipse(R * 0.55, 0, R * 0.45, R * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#9fe9ff'; ctx.beginPath(); ctx.ellipse(R * 0.65, 0, R * 0.25, R * 0.32, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#c07a22'; ctx.fillRect(-R * 1.25, -R * 0.55, R * 0.7, R * 1.1);
+      ctx.strokeStyle = '#f2b24c'; ctx.lineWidth = Math.max(1, R * 0.25);
+      ctx.beginPath(); ctx.moveTo(-R * 1.3, -R * 0.4); ctx.lineTo(-R * 2.0, -R * 0.75 + Math.sin(now * 9) * R * 0.2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-R * 1.3, R * 0.4); ctx.lineTo(-R * 2.0, R * 0.75 - Math.sin(now * 9) * R * 0.2); ctx.stroke();
+      ctx.restore();
+    }
+    // ping cooldown arc
+    if (diver.pingCd > 0) {
+      ctx.strokeStyle = 'rgba(95, 243, 232, 0.5)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(DX, DY, TS * 0.75, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - diver.pingCd / PING_CD)); ctx.stroke();
+    }
+    // hatch direction marker once unlocked and known
+    if (open && exitH.seen <= now) {
+      var ex = sx(exitH.x), ey = sy(exitH.y), m = 36;
+      if (ex < m || ex > VW - m || ey < m + 40 || ey > VH - m) {
+        var ang = Math.atan2(ey - DY, ex - DX);
+        var px = clamp(DX + Math.cos(ang) * 1000, m, VW - m), py = clamp(DY + Math.sin(ang) * 1000, m + 40, VH - m);
+        var tx = (VW / 2 - m) / Math.max(0.001, Math.abs(Math.cos(ang))), ty = (VH / 2 - m - 20) / Math.max(0.001, Math.abs(Math.sin(ang)));
+        var tt = Math.min(tx, ty);
+        px = clamp(VW / 2 + Math.cos(ang) * tt, m, VW - m); py = clamp(VH / 2 + Math.sin(ang) * tt + 20, m + 40, VH - m);
+        ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
+        ctx.fillStyle = 'rgba(255, 217, 160, 0.9)';
+        ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-8, -8); ctx.lineTo(-4, 0); ctx.lineTo(-8, 8); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    }
+    // vignette + damage tint
+    var vg = ctx.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * 0.25, VW / 2, VH / 2, Math.max(VW, VH) * 0.7);
+    vg.addColorStop(0, 'rgba(3,6,12,0)'); vg.addColorStop(1, 'rgba(3,6,12,0.85)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, VW, VH);
+    if (diver.hurt > 0) { ctx.fillStyle = 'rgba(255, 30, 60,' + (diver.hurt * 0.5) + ')'; ctx.fillRect(0, 0, VW, VH); }
+    if (diver.air < 25) { ctx.fillStyle = 'rgba(255, 30, 60,' + (0.08 + 0.06 * Math.sin(now * 6)) + ')'; ctx.fillRect(0, 0, VW, VH); }
+  }
+
+  var menuPings = [];
+  function drawMenuBackdrop() {
+    var t = performance.now() / 1000;
+    if (!menuPings.length || t - menuPings[menuPings.length - 1].t > 2.4) menuPings.push({ t: t, x: VW * rand(0.2, 0.8), y: VH * rand(0.2, 0.8) });
+    menuPings = menuPings.filter(function (p) { return t - p.t < 3; });
+    menuPings.forEach(function (p) {
+      var k = (t - p.t) / 3;
+      ctx.strokeStyle = 'rgba(95, 243, 232,' + (0.35 * (1 - k)) + ')'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(p.x, p.y, k * Math.max(VW, VH) * 0.6, 0, Math.PI * 2); ctx.stroke();
+    });
+  }
+
+  // ============ loop ============
+  var lastT = performance.now();
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    var dt = Math.min(0.05, Math.max(0, (ts - lastT) / 1000));
+    lastT = ts;
+    if (state === 'play') {
+      now += dt;
+      updateDiver(dt);
+      if (state === 'play') updateLurkers(dt);
+      pings = pings.filter(function (p) { return (now - p.t) * PING_SPEED < PING_R + 1; });
+      echoes = echoes.filter(function (e) { return now - e.t < 2; });
+      for (var i = bubbles.length - 1; i >= 0; i--) {
+        var b = bubbles[i]; b.t += dt; b.x += b.vx * dt; b.y += b.vy * dt;
+        if (b.t > b.life || isWallF(b.x, b.y)) bubbles.splice(i, 1);
+      }
+      if (bubbles.length > 300) bubbles.splice(0, bubbles.length - 300);
+      // heartbeat when something is close
+      var nd = Infinity;
+      lurkers.forEach(function (L) { nd = Math.min(nd, Math.hypot(L.x - diver.x, L.y - diver.y)); });
+      if (nd < 7) { beatT -= dt; if (beatT <= 0) { sfx('beat'); beatT = 0.35 + (nd / 7) * 0.9; } }
+      updateHUD();
+    }
+    if (diver) {
+      cam.x += (diver.x - cam.x) * Math.min(1, dt * 6);
+      cam.y += (diver.y - cam.y) * Math.min(1, dt * 6);
+    }
+    render();
+  }
+
+  // ============ events ============
+  window.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === ' ' || k.indexOf('Arrow') === 0) e.preventDefault();
+    if (state === 'play') {
+      keys[k] = true;
+      if (k === ' ' && !e.repeat) ping();
+      if ((k === 'p' || k === 'P' || k === 'Escape') && !e.repeat) pause();
+    } else if (state === 'paused') {
+      if (k === 'p' || k === 'P' || k === 'Escape' || k === ' ' || k === 'Enter') resume();
+    } else if ((state === 'menu' || (state === 'over' && !document.getElementById('over').hidden)) && (k === 'Enter' || k === ' ')) {
+      e.preventDefault(); startGame();
+    }
+  });
+  window.addEventListener('keyup', function (e) {
+    keys[e.key] = false;
+    if (e.key === 'Shift') { keys.Shift = false; }
+    // letter case can flip while Shift is held
+    if (e.key.length === 1) { keys[e.key.toLowerCase()] = false; keys[e.key.toUpperCase()] = false; }
+  });
+  window.addEventListener('blur', function () { keys = {}; pause(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
+
+  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  canvas.addEventListener('pointerdown', function (e) {
+    ensureAudio();
+    if (state !== 'play') return;
+    if (e.pointerType === 'mouse') { if (e.button === 0) ping(); return; }
+    if (e.clientX < VW * 0.6 && !joy.active) {
+      joy.active = true; joy.id = e.pointerId; joy.ox = e.clientX; joy.oy = e.clientY; joy.dx = 0; joy.dy = 0;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    } else if (!coarse) ping();
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!joy.active || e.pointerId !== joy.id) return;
+    var dx = e.clientX - joy.ox, dy = e.clientY - joy.oy, d = Math.hypot(dx, dy), max = 56;
+    if (d > max) { joy.ox += dx / d * (d - max); joy.oy += dy / d * (d - max); dx = e.clientX - joy.ox; dy = e.clientY - joy.oy; d = max; }
+    joy.dx = d > 6 ? dx / max : 0; joy.dy = d > 6 ? dy / max : 0;
+  });
+  function endJoy(e) { if (e.pointerId === joy.id) { joy.active = false; joy.dx = joy.dy = 0; } }
+  canvas.addEventListener('pointerup', endJoy);
+  canvas.addEventListener('pointercancel', endJoy);
+
+  var pingBtn = document.getElementById('pingBtn'), boostBtn = document.getElementById('boostBtn');
+  pingBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); ensureAudio(); ping(); });
+  boostBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); boostHeld = true; boostBtn.classList.add('held'); try { boostBtn.setPointerCapture(e.pointerId); } catch (err) {} });
+  function boostOff() { boostHeld = false; boostBtn.classList.remove('held'); }
+  boostBtn.addEventListener('pointerup', boostOff);
+  boostBtn.addEventListener('pointercancel', boostOff);
+
+  document.getElementById('startBtn').addEventListener('click', startGame);
+  document.getElementById('againBtn').addEventListener('click', startGame);
+  document.getElementById('keepBtn').addEventListener('click', keepDiving);
+  document.getElementById('restartBtn').addEventListener('click', startGame);
+  document.getElementById('resumeBtn').addEventListener('click', resume);
+  document.getElementById('pauseBtn').addEventListener('click', function () { if (state === 'play') pause(); else resume(); });
+
+  requestAnimationFrame(frame);
+  window.__ed = { get state() { return state; }, get diver() { return diver; }, get lurkers() { return lurkers; }, get pearls() { return pearls; }, get exitH() { return exitH; }, get level() { return level; }, get grid() { return grid; }, get GW() { return GW; }, get GH() { return GH; }, startGame: startGame, ping: ping, keys: function () { return keys; }, bfs: bfs, buildLevel: buildLevel };
+})();
+</script>
+</body>
+</html>
