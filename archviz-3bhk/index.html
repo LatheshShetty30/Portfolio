@@ -10,138 +10,52 @@
 <meta property="og:description" content="One floor-plan image in, a furnished, baked-lit house you can walk through in VR out.">
 <meta property="og:url" content="https://latheshshetty30.github.io/Portfolio/archviz-3bhk/">
 <meta property="og:image" content="https://latheshshetty30.github.io/Portfolio/archviz-3bhk/media/thumb.jpg">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0D14" media="(prefers-color-scheme: dark)">
-<script>/* apply the saved or system theme before the page paints */
-(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
-if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.setAttribute('data-theme',t)})();</script>
+<meta name="theme-color" content="#121019">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/case-study.css">
 <style>
-  /* 3BHK case study only. Shared case-study layout lives in css/case-study.css. */
+  /* 3BHK case study only: segmented buttons, before/after slider and time-of-day viewer. */
 
-  /* Project details */
-  .meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 24px; margin: 0; border-top: 1px solid var(--ink); font-size: 15px; }
-  .meta dt, .meta dd { padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .meta dt { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 17px; }
-  .meta dd { margin: 0; color: var(--body); }
-
-  /* Pipeline */
-  .pipe { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
-  .pipe li { padding: 20px 16px 0 0; }
-  .pipe li + li { padding-left: 16px; border-left: 1px solid var(--rule); }
-  .pipe i { display: block; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--accent); }
-  .pipe b { display: block; margin-top: 6px; font-weight: 500; font-size: 15px; line-height: 1.35; }
-  .pipe span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.45; }
-
-  /* Process stages */
-  .stage { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; padding: 48px 0 56px; border-top: 1px solid var(--rule); }
-  .stage:first-of-type { border-top-color: var(--ink); }
-  .stage h3 { font-size: 24px; letter-spacing: -0.015em; }
-  .stage p { margin-top: 12px; color: var(--body); font-size: 15px; }
-  .stage .kicker { margin: 0 0 10px; font-size: 13px; color: var(--accent); }
-  .stage .small { font-size: 14px; color: var(--muted); }
-  .tick { list-style: none; margin: 16px 0 0; padding: 0; font-size: 15px; color: var(--body); }
-  .tick li { position: relative; padding-left: 20px; }
-  .tick li + li { margin-top: 8px; }
-  .tick li::before { content: ''; position: absolute; left: 2px; top: 0.66em; width: 6px; height: 6px; background: var(--accent); }
-  .tick b { font-weight: 500; color: var(--ink); }
-  .stage .callout { margin-top: 20px; padding: 14px 18px; border-left: 2px solid var(--accent); background: var(--band); font-size: 15px; color: var(--ink); }
-
-  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; align-content: start; }
-  .shots .wide { grid-column: 1 / -1; }
-  .shots figure, .uses figure { margin: 0; }
-  .zoom { width: 100%; cursor: zoom-in; background: var(--still); border: 1px solid var(--rule); }
-  .shots figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
-
-  /* Segmented buttons */
-  .seg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .seg button {
-    min-height: 40px; padding: 0 16px; cursor: pointer;
-    font: 500 14px var(--sans); color: var(--ink);
-    background: transparent; border: 1px solid var(--control); border-radius: 4px;
+    min-height: 44px; padding: 0 16px; cursor: pointer;
+    font: 400 13px var(--mono); color: inherit;
+    background: transparent; border: 2px solid var(--line); border-radius: 999px;
   }
-  .seg button:hover { border-color: var(--ink); }
-  .seg button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-  .seg-label { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .lt .seg button { border-color: var(--ink); }
+  .seg button:hover { border-color: var(--lime); }
+  .lt .seg button:hover { background: #FFFFFF; }
+  .seg button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+  .lt .seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+  .seg-label { margin-bottom: 8px; }
 
   /* Before / after slider */
   .cmp { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; user-select: none; }
   .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .cmp .top { clip-path: inset(0 0 0 var(--x, 50%)); }
-  .cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); }
+  .cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 4px; margin-left: -2px; background: var(--lime); pointer-events: none; }
   .cmp .bar::after {
     content: '⟷'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0F1B2D;
-    display: grid; place-items: center; font-size: 18px;
+    width: 48px; height: 48px; border-radius: 50%; background: var(--lime); color: var(--ink);
+    border: 3px solid var(--ink); display: grid; place-items: center; font-size: 18px; font-weight: 700;
   }
   .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-  .cmp input:focus-visible + .bar { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .cmp .lab { position: absolute; top: 12px; padding: 4px 10px; background: rgba(10, 13, 20, 0.7); color: #fff; font-family: var(--mono); font-size: 12px; pointer-events: none; }
-  .stage .cmp-hint { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .cmp input:focus-visible + .bar { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .cmp .lab {
+    position: absolute; top: 12px; padding: 3px 9px; border-radius: 6px; pointer-events: none;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--ink); color: var(--lime);
+  }
+  .cmp-hint { margin-top: 16px; font-size: 14px; color: var(--paper-soft); }
 
   /* Time of day viewer */
   .tod { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
-  .tod img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.5s; }
-
-  /* Use cases */
-  .uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
-  .uses img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--still); }
-  .uses h3 { margin-top: 18px; font-size: 18px; }
-  .uses p { margin-top: 8px; font-size: 15px; color: var(--body); }
-
-  .credits-text { margin-top: 16px; font-size: 15px; color: var(--muted); }
-
-  /* Lightbox */
-  .lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; }
-  .lb::backdrop { background: rgba(10, 13, 20, 0.92); }
-  .lb img { max-width: 96vw; max-height: 86vh; }
-  .lb p { margin-top: 10px; text-align: center; font-size: 14px; color: #C3C9D6; }
-  .lb button {
-    position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; cursor: pointer;
-    font: 400 22px/1 var(--sans); color: #fff; background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 4px;
-  }
-  .lb button:hover { border-color: #fff; }
-
+  .tod img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
   @media (prefers-reduced-motion: reduce) { .tod img { transition: none; } }
-  @media (max-width: 1080px) {
-    .pipe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .pipe li:nth-child(5) { padding-left: 0; border-left: 0; }
-    .pipe li:nth-child(n+5) { margin-top: 24px; }
-  }
-  /* hero: title left, intro right, showreel below at near full width */
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 56px; align-items: end; }
-  .hero-grid h1 { font-size: clamp(48px, 5vw, 76px); }
-  .hero-grid .cs-lede { max-width: none; }
-  .hero-grid .cs-sub { max-width: none; margin-top: 16px; }
-  .reel { width: min(100vw - 48px, 1600px, (100vh - 120px) * 16 / 9); margin: 48px 0 0 50%; transform: translateX(-50%); }
-  .reel .cap { text-align: center; }
-
-  @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr); }
-    .stage { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 720px) {
-    .reel { width: calc(100vw - 2 * var(--gutter)); margin-top: 32px; }
-    .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; }
-    .pipe li:nth-child(odd) { padding-left: 0; border-left: 0; }
-    .pipe li:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--rule); }
-    .pipe li:nth-child(n+3) { margin-top: 24px; }
-    .stage { padding: 36px 0 40px; }
-    .stage h3 { font-size: 21px; }
-    .shots { grid-template-columns: minmax(0, 1fr); }
-    .uses { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .meta { grid-template-columns: minmax(0, 1fr); }
-    .meta dt { padding: 14px 0 0; border-bottom: 0; }
-    .meta dd { padding-top: 4px; }
-  }
 </style>
 </head>
 <body class="cs">
@@ -150,58 +64,70 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
   <div class="wrap">
     <a href="../" class="brand">
       <span class="brand-name">Lathesh Shetty</span>
-      <span class="brand-tag d-only">Simulation &amp; XR</span>
+      <span class="brand-tag">Simulation &amp; XR</span>
     </a>
     <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
     </button>
     <nav id="primary-nav" class="nav" aria-label="Primary">
       <a href="../#work" aria-current="page">Work</a>
       <a href="../#experience">Experience</a>
       <a href="../#capabilities">Capabilities</a>
       <a href="#contact">Contact</a>
-      <a href="../resume.pdf" class="btn-outline-ink" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a href="../resume.pdf" class="nav-cv" target="_blank" rel="noopener">Résumé (PDF)</a>
     </nav>
-    <button type="button" class="theme-btn" aria-label="Switch to dark mode">
-      <svg class="i-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.6A6.5 6.5 0 0 1 7.4 3a6.5 6.5 0 1 0 7.6 7.6z"/></svg>
-      <svg class="i-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4"/></svg>
-    </button>
   </div>
 </header>
 
 <main>
-  <section class="cs-hero wrap">
-    <a href="../#work" class="crumb">← Selected work</a>
-    <div class="hero-grid">
-      <div>
-        <p class="kicker">Case study · Architectural visualisation · Real-time VR · 2026</p>
-        <h1>3BHK house in VR</h1>
-      </div>
-      <div>
-        <p class="cs-lede">One floor-plan image in. A furnished, baked-lit house you can walk through in a VR headset out: doors that open, three times of day, swappable floors and wall colours, empty or furnished at the press of a wrist button.</p>
-        <p class="cs-sub mono" style="font-size:14px">Blender · Unreal Engine 5.6 · C++ · Python · OpenXR</p>
-      </div>
-    </div>
-    <figure class="hero-media reel">
-      <video controls muted playsinline preload="metadata" poster="media/showreel_poster.jpg" aria-label="3BHK house in VR showreel">
-        <source src="showreel.mp4" type="video/mp4">
-      </video>
-      <figcaption class="cap">Showreel, 2 min: the development process, plan to packaged VR build.</figcaption>
-    </figure>
-  </section>
-
-  <section class="facts" aria-label="Project facts">
+  <!-- HERO -->
+  <section class="band dk cs-hero">
     <div class="wrap">
-      <div class="fact"><p class="label">Role</p><p class="fact-value">Solo: plan, modelling, Unreal, lighting, C++ VR, packaging</p></div>
-      <div class="fact"><p class="label">Timeline</p><p class="fact-value">28 November – 2 December 2026</p></div>
-      <div class="fact"><p class="label">Platform</p><p class="fact-value">PC VR through OpenXR, plus desktop review mode</p></div>
-      <div class="fact"><p class="label">Stack</p><p class="fact-value">Blender · Unreal Engine 5.6 · C++ · Python</p></div>
+      <a href="../#work" class="crumb">← Selected work</a>
+      <div class="split" style="align-items: end">
+        <div>
+          <div class="chips">
+            <span class="chip chip-fill">Case study</span>
+            <span class="chip">Architectural visualisation</span>
+            <span class="chip">Real-time VR</span>
+            <span class="chip">Nov–Dec 2026</span>
+          </div>
+          <h1 class="h1">3BHK house in <span class="hl">VR</span></h1>
+        </div>
+        <div>
+          <p class="lede">One floor-plan image in. A furnished, baked-lit house you can walk through in a VR headset out: doors that open, three times of day, swappable floors and wall colours, empty or furnished at the press of a wrist button.</p>
+          <p class="meta-line" style="margin-top: 18px">Blender · Unreal Engine 5.6 · C++ · Python · OpenXR</p>
+        </div>
+      </div>
+      <div class="stickers">
+        <div class="sticker s-lime"><b>1,666</b><span>sq ft, a 34' × 49' south-facing plan</span></div>
+        <div class="sticker s-opink"><b>16</b><span>rooms, 22 doors and windows</span></div>
+        <div class="sticker s-pink"><b>6</b><span>baked lighting scenarios</span></div>
+        <div class="sticker s-olime"><b>7,000+</b><span>lines of Python and C++</span></div>
+        <div class="sticker s-lime" style="transform: rotate(1.5deg)"><b>5 days</b><span>plan to packaged PCVR build</span></div>
+      </div>
+      <figure class="pic reel">
+        <video controls muted playsinline preload="metadata" poster="media/showreel_poster.jpg" aria-label="3BHK house in VR showreel">
+          <source src="showreel.mp4" type="video/mp4">
+        </video>
+        <figcaption>Showreel, 2 min: the development process, plan to packaged VR build.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <nav class="cs-nav" aria-label="Sections">
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marq">
+      <span>FLOOR PLAN ✦ HOUSE.JSON ✦ BLENDER ✦ FURNITURE MANIFEST ✦ UNREAL ✦ SIX BAKES ✦ C++ VR ✦ SHIPPING BUILD ✦</span>
+      <span>FLOOR PLAN ✦ HOUSE.JSON ✦ BLENDER ✦ FURNITURE MANIFEST ✦ UNREAL ✦ SIX BAKES ✦ C++ VR ✦ SHIPPING BUILD ✦</span>
+    </div>
+  </div>
+
+  <!-- SECTION NAV -->
+  <nav class="cs-nav pills" aria-label="Sections" style="margin-top: 36px">
     <div class="wrap">
       <a href="#overview">Overview</a>
+      <a href="#pipeline">Pipeline</a>
       <a href="#why">Why</a>
       <a href="#process">Process</a>
       <a href="#lighting">Lighting</a>
@@ -210,201 +136,217 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
       <a href="#challenges">Challenges</a>
       <a href="#uses">Uses</a>
       <a href="#stack">Tools</a>
+      <a href="#next">Next</a>
     </div>
   </nav>
 
-  <!-- Overview -->
-  <section id="overview" class="cs-section wrap">
-    <div class="stats">
-      <div><b>1,666</b><span>sq ft, a 34' × 49' south-facing plan</span></div>
-      <div><b>16</b><span>rooms, 22 doors and windows</span></div>
-      <div><b>6</b><span>baked lighting scenarios</span></div>
-      <div><b>7,000+</b><span>lines of Python and C++</span></div>
-      <div><b>5 days</b><span>plan to packaged PCVR build</span></div>
-    </div>
-    <div class="two">
-      <div class="prose">
-        <h2 class="section-title">A floor plan nobody can picture, turned into a home you can stand in</h2>
-        <p>Most buyers can't read a floor plan. They see lines and labels, not how wide the hall feels, where the afternoon sun falls or whether the bed blocks the toilet door.</p>
-        <p>This project takes a typical Indian 3BHK plan, the kind sold as a JPEG with nothing but room sizes on it, and turns it into a real-time VR walkthrough at true scale. The whole pipeline is scripted, so the same steps can be re-run on the next plan.</p>
+  <!-- 01 OVERVIEW -->
+  <section id="overview" class="band dk">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="tag">01 / Overview</p>
+        <h2 class="h2">A floor plan nobody can picture, turned into a home you can stand in</h2>
+        <p class="p" style="margin-top: 28px">Most buyers can't read a floor plan. They see lines and labels, not how wide the hall feels, where the afternoon sun falls or whether the bed blocks the toilet door.</p>
+        <p class="p">This project takes a typical Indian 3BHK plan, the kind sold as a JPEG with nothing but room sizes on it, and turns it into a real-time VR walkthrough at true scale. <b>The whole pipeline is scripted,</b> so the same steps can be re-run on the next plan.</p>
       </div>
-      <dl class="meta">
-        <dt>Role</dt><dd>Everything: plan interpretation, 3D modelling, Unreal setup, lighting, materials, C++ VR interaction, testing and packaging</dd>
-        <dt>Input</dt><dd>One 367 × 482 px floor-plan image, overall dimensions and room sizes only</dd>
-        <dt>Output</dt><dd>A Windows PCVR build (OpenXR, Shipping configuration) with six switchable scenarios</dd>
-        <dt>Pipeline</dt><dd>Floor plan → <code>house.json</code> → Blender (Python) → FBX → Unreal (Python + C++) → baked lighting → packaged build</dd>
-      </dl>
-    </div>
-    <ol class="pipe" aria-label="Pipeline">
-      <li><i>Plan</i><b>Read the drawing</b><span>scale, rooms, openings</span></li>
-      <li><i>Data</i><b>house.json</b><span>single source of truth</span></li>
-      <li><i>Blender</i><b>Procedural build</b><span>walls, doors, UVs, FBX</span></li>
-      <li><i>Layout</i><b>Furniture manifest</b><span>64 placements, clearances</span></li>
-      <li><i>Unreal</i><b>VR renderer</b><span>forward, MSAA, stereo</span></li>
-      <li><i>Lighting</i><b>Six bakes</b><span>3 times × empty/furnished</span></li>
-      <li><i>VR</i><b>C++ interaction</b><span>walk, doors, wrist menu</span></li>
-      <li><i>Release</i><b>Tests + package</b><span>automated, Shipping</span></li>
-    </ol>
-  </section>
-
-  <!-- Why -->
-  <section id="why" class="cs-section wrap">
-    <div class="cs-head">
-      <h2 class="section-title">Why it was built this way</h2>
-      <p class="section-lede">Every big decision came from one question: what does a home buyer need to feel inside a headset, and what does it take to keep that smooth at VR frame rates?</p>
-    </div>
-    <div class="items first">
-      <div class="item"><h3>VR instead of renders</h3><p>A render shows one chosen angle. In VR the buyer chooses: they feel the ceiling height, the width of the passage and the walk from kitchen to dining at true 1:1 scale. Scale problems that renders hide show up in seconds.</p></div>
-      <div class="item"><h3>Baked lighting, not Lumen</h3><p>VR draws every frame twice at 72–90 fps. Real-time global illumination costs too much for that, so light is baked into lightmaps with GPU Lightmass: soft, realistic bounce light at almost no runtime cost.</p></div>
-      <div class="item"><h3>Forward shading + MSAA</h3><p>Temporal anti-aliasing smears in a headset. Forward shading allows 4× MSAA, which keeps door frames, tile joints and furniture edges sharp. Instanced stereo draws both eyes in one pass.</p></div>
-      <div class="item"><h3>Six separate maps</h3><p>Unreal's lighting-scenario flag can't be set from Python, and two bakes of one level overwrite each other. So each scenario is its own self-contained map with its own lightmaps, streamed in and out without moving the player.</p></div>
-      <div class="item"><h3>Scripts, not clicks</h3><p>Blender and the Unreal editor are driven only by Python, and the VR logic is C++. Any step can be re-run after a change (or a power cut), every result is reproducible, and the next plan reuses the pipeline.</p></div>
-      <div class="item"><h3>Data first</h3><p>Rooms, walls, openings and furniture live in JSON files. Blender, Unreal and the checking tools all read the same data, so a door moved in one place moves everywhere.</p></div>
+      <div>
+        <dl class="meta">
+          <dt>Role</dt><dd>Solo. Everything: plan interpretation, 3D modelling, Unreal setup, lighting, materials, C++ VR interaction, testing and packaging</dd>
+          <dt>Timeline</dt><dd>28 November – 2 December 2026</dd>
+          <dt>Input</dt><dd>One 367 × 482 px floor-plan image, overall dimensions and room sizes only</dd>
+          <dt>Output</dt><dd>A Windows PCVR build (OpenXR, Shipping configuration) with six switchable scenarios, plus a desktop review mode</dd>
+          <dt>Pipeline</dt><dd>Floor plan → <code>house.json</code> → Blender (Python) → FBX → Unreal (Python + C++) → baked lighting → packaged build</dd>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <!-- Process -->
-  <section id="process" class="cs-section wrap">
-    <div class="cs-head">
-      <h2 class="section-title">Development process</h2>
-      <p class="section-lede">Eight stages, each checked with rendered previews before moving on. Click any image to enlarge it.</p>
+  <!-- 02 PIPELINE -->
+  <section id="pipeline" class="band lt">
+    <div class="wrap">
+      <p class="tag">02 / Pipeline</p>
+      <h2 class="h2">Eight scripted stages, one source of truth</h2>
+      <ol class="grid" style="--min: 250px; --gap: 18px; list-style: none; padding: 0; margin-top: 40px">
+        <li class="card"><span class="big-num">01</span><p class="meta-line">Plan</p><h3 class="h3" style="margin: 6px 0; font-size: 17px">Read the drawing</h3><p>Scale, rooms, openings.</p></li>
+        <li class="card"><span class="big-num">02</span><p class="meta-line">Data</p><h3 class="h3" style="margin: 6px 0; font-size: 17px">house.json</h3><p>The single source of truth.</p></li>
+        <li class="card"><span class="big-num">03</span><p class="meta-line">Blender</p><h3 class="h3" style="margin: 6px 0; font-size: 17px">Procedural build</h3><p>Walls, doors, UVs, FBX.</p></li>
+        <li class="card"><span class="big-num">04</span><p class="meta-line">Layout</p><h3 class="h3" style="margin: 6px 0; font-size: 17px">Furniture manifest</h3><p>64 placements, clearances.</p></li>
+        <li class="card"><span class="big-num">05</span><p class="meta-line">Unreal</p><h3 class="h3" style="margin: 6px 0; font-size: 17px">VR renderer</h3><p>Forward, MSAA, stereo.</p></li>
+        <li class="card"><span class="big-num">06</span><p class="meta-line">Lighting</p><h3 class="h3" style="margin: 6px 0; font-size: 17px">Six bakes</h3><p>3 times × empty/furnished.</p></li>
+        <li class="card"><span class="big-num">07</span><p class="meta-line">VR</p><h3 class="h3" style="margin: 6px 0; font-size: 17px">C++ interaction</h3><p>Walk, doors, wrist menu.</p></li>
+        <li class="card"><span class="big-num">08</span><p class="meta-line">Release</p><h3 class="h3" style="margin: 6px 0; font-size: 17px">Tests + package</h3><p>Automated, Shipping.</p></li>
+      </ol>
     </div>
+  </section>
 
-    <article class="stage">
-      <div>
-        <p class="kicker">Stage 1 · Plan → data</p>
-        <h3>Reading a plan that has almost no information</h3>
-        <p>The source was a low-resolution plan image with overall sizes (34' × 49') and room labels, and no scale bar, heights or opening schedule. I measured the raster (7.96 px per foot), worked on a feet grid and converted to metres.</p>
-        <ul class="tick">
-          <li>16 rooms as polygons, including the L-shaped living hall with its foyer</li>
-          <li>9" external and 6" internal walls, chosen so room sizes add up to 34' and 49' within an inch</li>
-          <li>22 openings with widths read from pixel gaps (±3"), hinge sides from the drawn arcs</li>
-          <li>Unknowns (storey height 3.0 m, doors 2.1 m, sills 0.9 m, kitchen sills 1.05 m) written into an assumptions log</li>
-          <li>A top-down check drawing is generated from the JSON and compared against the source</li>
-        </ul>
-      </div>
-      <div class="shots">
-        <figure><img class="zoom" src="media/plan_reference.jpg" alt="The source ground floor plan, 34 by 49 feet, with room labels" loading="lazy"><figcaption>The only input: a stock floor-plan image</figcaption></figure>
-        <figure><img class="zoom" src="media/plan_traced.jpg" alt="Top-down drawing generated from house.json with room areas and finishes" loading="lazy"><figcaption>Generated from house.json to verify every wall and opening</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="stage">
-      <div>
-        <p class="kicker">Stage 2 · Blender</p>
-        <h3>A house generated from data, not modelled by hand</h3>
-        <p><code>build_house.py</code> runs Blender in the background and builds the house straight from the JSON, then renders checking views and exports one FBX.</p>
-        <ul class="tick">
-          <li>Walls with real openings, floor slabs per room with their finish (vitrified tile, laminate, marble, granite, anti-skid ceramic)</li>
-          <li>Doors and windows as separate objects with the pivot on the hinge, so they can swing in Unreal</li>
-          <li>Two UV sets on every mesh: UV0 for materials, UV1 non-overlapping for lightmaps</li>
-          <li><code>SM_</code> naming and metre units throughout; FBX scaled ×100 for Unreal's centimetres</li>
-          <li>Cutaway, plan and eye-level previews rendered after every build</li>
-        </ul>
-      </div>
-      <div class="shots">
-        <figure class="wide"><img class="zoom" src="media/blender_cutaway_se.jpg" alt="Cutaway 3D view of the house from the south-east" loading="lazy"><figcaption>Cutaway from the south-east</figcaption></figure>
-        <figure><img class="zoom" src="media/blender_plan_top.jpg" alt="Top-down render of the generated house" loading="lazy"><figcaption>Top-down render of the build</figcaption></figure>
-        <figure><img class="zoom" src="media/blender_doors_open.jpg" alt="Plan slice with every door swung open" loading="lazy"><figcaption>Plan slice with every door open: hinge pivots checked</figcaption></figure>
-        <figure><img class="zoom" src="media/blender_exterior.jpg" alt="Exterior view showing the open porch" loading="lazy"><figcaption>Exterior and open porch</figcaption></figure>
-        <figure><img class="zoom" src="media/blender_foyer.jpg" alt="Eye-level view of the foyer and doors" loading="lazy"><figcaption>Eye-level foyer check at 2.1 m doors</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="stage">
-      <div>
-        <p class="kicker">Stage 3 · Custom pieces</p>
-        <h3>The things a marketplace doesn't sell in Indian sizes</h3>
-        <p>An Indian kitchen, a puja mandir or a geyser are hard to find as ready assets, so they were scripted in Blender to standard residential dimensions.</p>
-        <ul class="tick">
-          <li><code>build_kitchen.py</code>: modular L-shaped kitchen, 29 meshes: base units, drawers, wall cabinets, granite counter, sink, hob, chimney, fridge</li>
-          <li><code>build_fixtures.py</code>: ceiling LED panel and ceiling fan</li>
-          <li>Mandir, dress-room wardrobes, basins, mirrors, geyser and bath fittings</li>
-          <li>Kitchen windows raised to a 1.05 m sill to clear the counter</li>
-        </ul>
-      </div>
-      <div class="shots">
-        <figure class="wide"><img class="zoom" src="media/kitchen_from_hall.jpg" alt="Modular L-shaped kitchen seen from the hall" loading="lazy"><figcaption>Modular kitchen seen from the hall</figcaption></figure>
-        <figure><img class="zoom" src="media/kitchen_hob.jpg" alt="Kitchen hob, chimney and fridge" loading="lazy"><figcaption>Hob, chimney, fridge</figcaption></figure>
-        <figure><img class="zoom" src="media/kitchen_sink.jpg" alt="Kitchen sink under the window" loading="lazy"><figcaption>Sink run under the raised window</figcaption></figure>
-        <figure><img class="zoom" src="media/fixtures.jpg" alt="LED panel and ceiling fan models" loading="lazy"><figcaption>LED panel and ceiling fan</figcaption></figure>
-        <figure><img class="zoom" src="media/bath_mandir_wardrobe.jpg" alt="Mandir, wardrobe and bath fittings models" loading="lazy"><figcaption>Mandir, wardrobe, bath fittings</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="stage">
-      <div>
-        <p class="kicker">Stage 4 · Space planning</p>
-        <h3>Furniture as a manifest you can check</h3>
-        <p>Every piece of furniture is one entry in <code>asset_placement.json</code>: which mesh, where, facing which way, at what scale, and whether it hangs from the ceiling. A plotting script draws the plan with door swings in red.</p>
-        <ul class="tick">
-          <li>64 placements across bedrooms, hall, kitchen, puja, store, toilets and porch</li>
-          <li>Automated check of furniture against door-swing arcs</li>
-          <li>Caught a real design problem: in bedrooms 1 and 2 the beds stood in front of the attached toilet and dress doors. Both rooms were re-planned (headboard on the south wall in bedroom 1, east wall in bedroom 2) and the wardrobes moved</li>
-        </ul>
-        <p class="callout">This is the kind of mistake that costs money on site. Here it was found and fixed before anyone put on a headset.</p>
-      </div>
-      <div class="shots">
-        <figure class="wide"><img class="zoom" src="media/furniture_plan.jpg" alt="Furniture plan plotted from the manifest with door swings" loading="lazy"><figcaption>Placement plan from the manifest: arrows show which way each piece faces, red arcs are door swings</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="stage">
-      <div>
-        <p class="kicker">Stage 5 · Unreal Engine</p>
-        <h3>An engine set up for VR, and changed only by script</h3>
-        <p>24 Python scripts drive the Unreal editor: import, materials, texture sets, lights, bakes, preview cameras, audits and tests. No asset is edited by hand.</p>
-        <ul class="tick">
-          <li>Forward shading, 4× MSAA, instanced stereo, static lighting on, Lumen and screen-space reflections off</li>
-          <li>Marketplace furniture measured automatically, then rendered at 0°, 90°, 180° and 270° on a test sheet to find which way each mesh faces</li>
-          <li>Real textures on every surface: marble and vitrified tile with joints, herringbone wood in bedrooms, veneer doors, plaster walls, granite counter</li>
-          <li>An audit script found 42 materials missing the "used with static lighting" flag (they showed as a grey grid in the build) and fixed them</li>
-          <li>When sample packs overwrote the project's render settings on import, the config was restored from git and is now checked after every pack</li>
-        </ul>
-      </div>
-      <div class="shots">
-        <figure class="wide"><img class="zoom" src="media/orient_commode.jpg" alt="Orientation test sheet with a commode shown at four rotations" loading="lazy"><figcaption>Orientation sheet: the same mesh at 0/90/180/270° to find its front</figcaption></figure>
-        <figure class="wide"><img class="zoom" src="media/orient_bedtable.jpg" alt="Orientation test sheet with bedside tables" loading="lazy"><figcaption>Every asset gets the same check before it's placed</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="stage">
-      <div>
-        <p class="kicker">Stage 6 · Interiors</p>
-        <h3>Empty or furnished, in every room</h3>
-        <p>Buyers want two things: the bare space, to imagine their own furniture, and a styled version that shows how it can live. Both are built from the same house and lit separately, because furniture changes how light bounces.</p>
-        <ul class="tick">
-          <li>34 interior items placed from the manifest, with materials tuned (less gloss on non-metals, whiter wall paint)</li>
-          <li>Broken material links in the packs repaired with overrides</li>
-          <li>Room lux set per room: hall 250, toilets 400, bedrooms and passage 200, dress room 300, store and puja 250</li>
-        </ul>
-      </div>
-      <div>
-        <div class="seg" role="group" aria-label="Room for comparison" id="cmpRooms">
-          <button type="button" data-k="hall_seating" aria-pressed="true">Living hall</button>
-          <button type="button" data-k="kitchen" aria-pressed="false">Kitchen</button>
-          <button type="button" data-k="bedroom1" aria-pressed="false">Bedroom 1</button>
-          <button type="button" data-k="hall_dining" aria-pressed="false">Dining</button>
+  <!-- 03 WHY -->
+  <section id="why" class="band dk">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag">03 / Why it was built this way</p>
+          <h2 class="h2">What a buyer needs to feel, at VR frame rates</h2>
         </div>
-        <div class="cmp" id="cmp">
-          <img id="cmpA" alt="Living hall, empty" src="media/empty_noon_hall_seating.jpg">
-          <img id="cmpB" class="top" alt="Living hall, furnished" src="media/furnished_noon_hall_seating.jpg">
-          <input type="range" min="0" max="100" value="50" id="cmpX" aria-label="Compare empty and furnished">
-          <div class="bar"></div>
-          <span class="lab" style="left:12px">Empty</span><span class="lab" style="right:12px">Furnished</span>
-        </div>
-        <p class="cmp-hint">Drag the slider to compare.</p>
+        <p class="lede">Every big decision came from one question: what does a home buyer need to feel inside a headset, and what does it take to keep that smooth at VR frame rates?</p>
       </div>
-    </article>
+      <div class="grid" style="--min: 300px">
+        <div class="card card-lime"><h3 class="h3">VR instead of renders</h3><p>A render shows one chosen angle. In VR the buyer chooses: they feel the ceiling height, the width of the passage and the walk from kitchen to dining at true 1:1 scale. Scale problems that renders hide show up in seconds.</p></div>
+        <div class="card card-pink"><h3 class="h3">Baked lighting, not Lumen</h3><p>VR draws every frame twice at 72–90 fps. Real-time global illumination costs too much for that, so light is baked into lightmaps with GPU Lightmass: soft, realistic bounce light at almost no runtime cost.</p></div>
+        <div class="card card-lime"><h3 class="h3">Forward shading + MSAA</h3><p>Temporal anti-aliasing smears in a headset. Forward shading allows 4× MSAA, which keeps door frames, tile joints and furniture edges sharp. Instanced stereo draws both eyes in one pass.</p></div>
+        <div class="card card-pink"><h3 class="h3">Six separate maps</h3><p>Unreal's lighting-scenario flag can't be set from Python, and two bakes of one level overwrite each other. So each scenario is its own self-contained map with its own lightmaps, streamed in and out without moving the player.</p></div>
+        <div class="card card-lime"><h3 class="h3">Scripts, not clicks</h3><p>Blender and the Unreal editor are driven only by Python, and the VR logic is C++. Any step can be re-run after a change (or a power cut), every result is reproducible, and the next plan reuses the pipeline.</p></div>
+        <div class="card card-pink"><h3 class="h3">Data first</h3><p>Rooms, walls, openings and furniture live in JSON files. Blender, Unreal and the checking tools all read the same data, so a door moved in one place moves everywhere.</p></div>
+      </div>
+    </div>
   </section>
 
-  <!-- Lighting -->
-  <section id="lighting" class="cs-section cs-band">
-    <div class="wrap two" style="align-items:center">
-      <div class="prose">
-        <p class="kicker">Stage 7 · Lighting</p>
-        <h2 class="section-title">Morning, noon and golden hour, all baked</h2>
-        <p>Six self-contained maps: empty and furnished, each at three times of day. Each has its own GPU Lightmass bake at production quality; a batch script bakes all six in 33 minutes and restarts a stuck Swarm agent on its own.</p>
+  <!-- 04 PROCESS -->
+  <section id="process" class="band lt">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag">04 / Development process</p>
+          <h2 class="h2">Six stages from drawing to furnished rooms</h2>
+        </div>
+        <p class="lede">Each stage was checked with rendered previews before moving on. Click any image to enlarge it.</p>
+      </div>
+
+      <article class="stage">
+        <div>
+          <p class="tag">Stage 1 · Plan → data</p>
+          <h3 class="h3">Reading a plan that has almost no information</h3>
+          <p>The source was a low-resolution plan image with overall sizes (34' × 49') and room labels, and no scale bar, heights or opening schedule. I measured the raster (7.96 px per foot), worked on a feet grid and converted to metres.</p>
+          <ul class="tick">
+            <li>16 rooms as polygons, including the L-shaped living hall with its foyer</li>
+            <li>9" external and 6" internal walls, chosen so room sizes add up to 34' and 49' within an inch</li>
+            <li>22 openings with widths read from pixel gaps (±3"), hinge sides from the drawn arcs</li>
+            <li>Unknowns (storey height 3.0 m, doors 2.1 m, sills 0.9 m, kitchen sills 1.05 m) written into an assumptions log</li>
+            <li>A top-down check drawing is generated from the JSON and compared against the source</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="pic"><img class="zoom" src="media/plan_reference.jpg" alt="The source ground floor plan, 34 by 49 feet, with room labels" loading="lazy"><figcaption>The only input: a stock floor-plan image</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/plan_traced.jpg" alt="Top-down drawing generated from house.json with room areas and finishes" loading="lazy"><figcaption>Generated from house.json to verify every wall and opening</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div>
+          <p class="tag">Stage 2 · Blender</p>
+          <h3 class="h3">A house generated from data, not modelled by hand</h3>
+          <p><code>build_house.py</code> runs Blender in the background and builds the house straight from the JSON, then renders checking views and exports one FBX.</p>
+          <ul class="tick">
+            <li>Walls with real openings, floor slabs per room with their finish (vitrified tile, laminate, marble, granite, anti-skid ceramic)</li>
+            <li>Doors and windows as separate objects with the pivot on the hinge, so they can swing in Unreal</li>
+            <li>Two UV sets on every mesh: UV0 for materials, UV1 non-overlapping for lightmaps</li>
+            <li><code>SM_</code> naming and metre units throughout; FBX scaled ×100 for Unreal's centimetres</li>
+            <li>Cutaway, plan and eye-level previews rendered after every build</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="pic wide"><img class="zoom" src="media/blender_cutaway_se.jpg" alt="Cutaway 3D view of the house from the south-east" loading="lazy"><figcaption>Cutaway from the south-east</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/blender_plan_top.jpg" alt="Top-down render of the generated house" loading="lazy"><figcaption>Top-down render of the build</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/blender_doors_open.jpg" alt="Plan slice with every door swung open" loading="lazy"><figcaption>Plan slice with every door open: hinge pivots checked</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/blender_exterior.jpg" alt="Exterior view showing the open porch" loading="lazy"><figcaption>Exterior and open porch</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/blender_foyer.jpg" alt="Eye-level view of the foyer and doors" loading="lazy"><figcaption>Eye-level foyer check at 2.1 m doors</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div>
+          <p class="tag">Stage 3 · Custom pieces</p>
+          <h3 class="h3">The things a marketplace doesn't sell in Indian sizes</h3>
+          <p>An Indian kitchen, a puja mandir or a geyser are hard to find as ready assets, so they were scripted in Blender to standard residential dimensions.</p>
+          <ul class="tick">
+            <li><code>build_kitchen.py</code>: modular L-shaped kitchen, 29 meshes: base units, drawers, wall cabinets, granite counter, sink, hob, chimney, fridge</li>
+            <li><code>build_fixtures.py</code>: ceiling LED panel and ceiling fan</li>
+            <li>Mandir, dress-room wardrobes, basins, mirrors, geyser and bath fittings</li>
+            <li>Kitchen windows raised to a 1.05 m sill to clear the counter</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="pic wide"><img class="zoom" src="media/kitchen_from_hall.jpg" alt="Modular L-shaped kitchen seen from the hall" loading="lazy"><figcaption>Modular kitchen seen from the hall</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/kitchen_hob.jpg" alt="Kitchen hob, chimney and fridge" loading="lazy"><figcaption>Hob, chimney, fridge</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/kitchen_sink.jpg" alt="Kitchen sink under the window" loading="lazy"><figcaption>Sink run under the raised window</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/fixtures.jpg" alt="LED panel and ceiling fan models" loading="lazy"><figcaption>LED panel and ceiling fan</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/bath_mandir_wardrobe.jpg" alt="Mandir, wardrobe and bath fittings models" loading="lazy"><figcaption>Mandir, wardrobe, bath fittings</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div>
+          <p class="tag">Stage 4 · Space planning</p>
+          <h3 class="h3">Furniture as a manifest you can check</h3>
+          <p>Every piece of furniture is one entry in <code>asset_placement.json</code>: which mesh, where, facing which way, at what scale, and whether it hangs from the ceiling. A plotting script draws the plan with door swings in red.</p>
+          <ul class="tick">
+            <li>64 placements across bedrooms, hall, kitchen, puja, store, toilets and porch</li>
+            <li>Automated check of furniture against door-swing arcs</li>
+            <li>Caught a real design problem: in bedrooms 1 and 2 the beds stood in front of the attached toilet and dress doors. Both rooms were re-planned (headboard on the south wall in bedroom 1, east wall in bedroom 2) and the wardrobes moved</li>
+          </ul>
+          <p class="bubble">This is the kind of mistake that costs money on site. Here it was found and fixed before anyone put on a headset.</p>
+        </div>
+        <div class="shots">
+          <figure class="pic wide"><img class="zoom" src="media/furniture_plan.jpg" alt="Furniture plan plotted from the manifest with door swings" loading="lazy"><figcaption>Placement plan from the manifest: arrows show which way each piece faces, red arcs are door swings</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div>
+          <p class="tag">Stage 5 · Unreal Engine</p>
+          <h3 class="h3">An engine set up for VR, and changed only by script</h3>
+          <p>24 Python scripts drive the Unreal editor: import, materials, texture sets, lights, bakes, preview cameras, audits and tests. No asset is edited by hand.</p>
+          <ul class="tick">
+            <li>Forward shading, 4× MSAA, instanced stereo, static lighting on, Lumen and screen-space reflections off</li>
+            <li>Marketplace furniture measured automatically, then rendered at 0°, 90°, 180° and 270° on a test sheet to find which way each mesh faces</li>
+            <li>Real textures on every surface: marble and vitrified tile with joints, herringbone wood in bedrooms, veneer doors, plaster walls, granite counter</li>
+            <li>An audit script found 42 materials missing the "used with static lighting" flag (they showed as a grey grid in the build) and fixed them</li>
+            <li>When sample packs overwrote the project's render settings on import, the config was restored from git and is now checked after every pack</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="pic wide"><img class="zoom" src="media/orient_commode.jpg" alt="Orientation test sheet with a commode shown at four rotations" loading="lazy"><figcaption>Orientation sheet: the same mesh at 0/90/180/270° to find its front</figcaption></figure>
+          <figure class="pic wide"><img class="zoom" src="media/orient_bedtable.jpg" alt="Orientation test sheet with bedside tables" loading="lazy"><figcaption>Every asset gets the same check before it's placed</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div>
+          <p class="tag">Stage 6 · Interiors</p>
+          <h3 class="h3">Empty or furnished, in every room</h3>
+          <p>Buyers want two things: the bare space, to imagine their own furniture, and a styled version that shows how it can live. Both are built from the same house and lit separately, because furniture changes how light bounces.</p>
+          <ul class="tick">
+            <li>34 interior items placed from the manifest, with materials tuned (less gloss on non-metals, whiter wall paint)</li>
+            <li>Broken material links in the packs repaired with overrides</li>
+            <li>Room lux set per room: hall 250, toilets 400, bedrooms and passage 200, dress room 300, store and puja 250</li>
+          </ul>
+        </div>
+        <div>
+          <div class="seg" role="group" aria-label="Room for comparison" id="cmpRooms">
+            <button type="button" data-k="hall_seating" aria-pressed="true">Living hall</button>
+            <button type="button" data-k="kitchen" aria-pressed="false">Kitchen</button>
+            <button type="button" data-k="bedroom1" aria-pressed="false">Bedroom 1</button>
+            <button type="button" data-k="hall_dining" aria-pressed="false">Dining</button>
+          </div>
+          <div class="cmp frame" id="cmp">
+            <img id="cmpA" alt="Living hall, empty" src="media/empty_noon_hall_seating.jpg">
+            <img id="cmpB" class="top" alt="Living hall, furnished" src="media/furnished_noon_hall_seating.jpg">
+            <input type="range" min="0" max="100" value="50" id="cmpX" aria-label="Compare empty and furnished">
+            <div class="bar"></div>
+            <span class="lab" style="left: 12px">Empty</span><span class="lab" style="right: 12px">Furnished</span>
+          </div>
+          <p class="cmp-hint">Drag the slider to compare.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 LIGHTING -->
+  <section id="lighting" class="band dk">
+    <div class="wrap split">
+      <div>
+        <p class="tag">05 / Stage 7 · Lighting</p>
+        <h2 class="h2">Morning, noon and golden hour, all baked</h2>
+        <p class="p" style="margin-top: 24px">Six self-contained maps: empty and furnished, each at three times of day. Each has its own GPU Lightmass bake at production quality; a batch script bakes all six in 33 minutes and restarts a stuck Swarm agent on its own.</p>
         <ul class="tick">
           <li>Sun angle, sky and white balance per time of day: 5000 K morning, 5200 K noon, warm golden hour</li>
           <li>Separate exposure inside and outside the house, so windows don't blow out and the sky isn't washed white</li>
@@ -414,14 +356,14 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
         </ul>
       </div>
       <div>
-        <p class="seg-label">Time of day</p>
+        <p class="tag seg-label">Time of day</p>
         <div class="seg" role="group" aria-label="Time of day" id="todTimes">
           <button type="button" data-k="morning" aria-pressed="false">Morning</button>
           <button type="button" data-k="noon" aria-pressed="false">Noon</button>
           <button type="button" data-k="goldenhour" aria-pressed="true">Golden hour</button>
         </div>
-        <div class="tod" id="tod"></div>
-        <p class="seg-label" style="margin-top:16px">View</p>
+        <div class="tod frame" id="tod"></div>
+        <p class="tag seg-label" style="margin-top: 26px">View</p>
         <div class="seg" role="group" aria-label="View" id="todViews">
           <button type="button" data-k="bedroom1" aria-pressed="true">Bedroom 1</button>
           <button type="button" data-k="hall_seating" aria-pressed="false">Living hall</button>
@@ -432,168 +374,194 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
     </div>
   </section>
 
-  <!-- VR -->
-  <section id="vr" class="cs-section wrap">
-    <article class="stage">
-      <div>
-        <p class="kicker">Stage 8 · VR interaction</p>
-        <h3>Written in C++, tuned for comfort</h3>
-        <p>The project had no VR pawn to start from, so the interaction layer is a C++ module of its own. Settings live in <code>demo_interaction.json</code>, so the wrist menu, doors and variants can be tuned without recompiling.</p>
-        <ul class="tick">
-          <li><b>Hands:</b> tracked VR hands that grip and point, with a laser pointer for interacting</li>
-          <li><b>Moving:</b> parabolic teleport with a target ring, smooth walking that slides along walls and follows steps, snap turning</li>
-          <li><b>Wrist menu:</b> switch between the six scenarios in 0.4 s without losing your position</li>
-          <li><b>Variants:</b> hall floor (vitrified, marble, laminate, granite), wall colour (white, sage, sky, peach, grey), sofa fabric</li>
-          <li><b>Doors:</b> all ten open and close with sound; they start closed, so you walk in through the main door</li>
-          <li><b>Comfort:</b> a vignette that narrows the view only while walking; eye height calibrated to the player's height; adjustable player scale</li>
-        </ul>
-        <p class="small">Classes: <code>AArchVRPawn</code>, <code>UArchInteractorComponent</code>, <code>AWristPanel</code>, <code>AArchButton</code>, <code>AScenarioSwitcher</code>, <code>AArchDoor</code>, <code>AMaterialVariantSet</code>, <code>AArchDemoGameMode</code>.</p>
-      </div>
-      <div class="shots">
-        <figure class="wide"><img class="zoom" src="media/vr_wrist_panel.jpg" alt="Wrist menu with six scenario buttons plus hall floor and wall colour buttons" loading="lazy"><figcaption>Wrist menu: six scenarios, hall floor and wall colour</figcaption></figure>
-        <figure><img class="zoom" src="media/vr_hands.jpg" alt="VR hands with a laser pointer" loading="lazy"><figcaption>Tracked hands and laser pointer</figcaption></figure>
-        <figure><img class="zoom" src="media/vr_arc.jpg" alt="Parabolic teleport arc" loading="lazy"><figcaption>Parabolic teleport arc</figcaption></figure>
-        <figure><img class="zoom" src="media/vr_vignette.jpg" alt="Comfort vignette darkening the edges while walking down a passage" loading="lazy"><figcaption>Comfort vignette while walking</figcaption></figure>
-        <figure><img class="zoom" src="media/vr_ring.jpg" alt="Teleport target ring on the floor" loading="lazy"><figcaption>Teleport target ring</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="stage">
-      <div>
-        <p class="kicker">Testing and release</p>
-        <h3>Tested by script, shipped as a build</h3>
-        <ul class="tick">
-          <li><code>test_demo.py</code>: 12 automated checks in Play-in-Editor (start scenario, pawn, 8 wrist buttons, scenario switch, door toggle, every variant set)</li>
-          <li><code>test_walk.py</code>: 7 checks (doors closed at start, main door opens, walk in, walls stop you, floor followed, vignette on while walking and off after)</li>
-          <li><code>package_demo.bat</code>: Shipping PCVR build with all six maps cooked, 2.4 GB</li>
-          <li>Launch smoke test in desktop mode with no crash report</li>
-        </ul>
-      </div>
-      <div class="shots">
-        <figure><img class="zoom" src="media/vr_door.jpg" alt="Closed main door seen at the start of the demo" loading="lazy"><figcaption>Start position: on the porch, facing the closed main door</figcaption></figure>
-        <figure><img class="zoom" src="media/furnished_goldenhour_exterior_front.jpg" alt="The house exterior at golden hour" loading="lazy"><figcaption>The exterior at golden hour</figcaption></figure>
-      </div>
-    </article>
-  </section>
-
-  <!-- Gallery -->
-  <section id="gallery" class="cs-section wrap">
-    <div class="cs-head-row">
-      <div>
-        <h2 class="section-title">Room by room</h2>
-        <p class="section-lede">Eye-level views from the baked VR maps, straight from the engine.</p>
-      </div>
-      <div class="gal-ctrl">
-        <button type="button" data-gal-prev aria-label="Previous image">‹</button>
-        <button type="button" data-gal-next aria-label="Next image">›</button>
-      </div>
-    </div>
-    <div class="gal" tabindex="0" aria-label="Room gallery">
-      <figure><img class="zoom" src="media/tour_noon_hall_dining.jpg" alt="Living hall and dining, noon" loading="lazy"><figcaption>Living hall and dining, noon</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_goldenhour_hall_to_kitchen.jpg" alt="Hall towards the kitchen, golden hour" loading="lazy"><figcaption>Hall towards the kitchen, golden hour</figcaption></figure>
-      <figure><img class="zoom" src="media/furnished_goldenhour_kitchen.jpg" alt="Kitchen, golden hour" loading="lazy"><figcaption>Kitchen, golden hour</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_noon_kitchen_hob.jpg" alt="Kitchen hob and chimney" loading="lazy"><figcaption>Kitchen hob and chimney</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_noon_bedroom2.jpg" alt="Bedroom 2, noon" loading="lazy"><figcaption>Bedroom 2, noon</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_goldenhour_bedroom3.jpg" alt="Bedroom 3, golden hour" loading="lazy"><figcaption>Bedroom 3, golden hour</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_noon_hall_to_window.jpg" alt="Living hall" loading="lazy"><figcaption>Living hall</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_noon_puja.jpg" alt="Puja room" loading="lazy"><figcaption>Puja room</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_noon_store.jpg" alt="Store room" loading="lazy"><figcaption>Store room</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_morning_toilet1.jpg" alt="Toilet 1, morning" loading="lazy"><figcaption>Toilet 1, morning</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_noon_c_toilet.jpg" alt="Common toilet" loading="lazy"><figcaption>Common toilet</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_goldenhour_dress1.jpg" alt="Dress room, golden hour" loading="lazy"><figcaption>Dress room, golden hour</figcaption></figure>
-      <figure><img class="zoom" src="media/tour_noon_ots.jpg" alt="Open-to-sky shaft" loading="lazy"><figcaption>Open-to-sky shaft</figcaption></figure>
-      <figure><img class="zoom" src="media/furnished_morning_exterior_front.jpg" alt="Front elevation, morning" loading="lazy"><figcaption>Front elevation, morning</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- Challenges -->
-  <section id="challenges" class="cs-section cs-band">
+  <!-- 06 VR -->
+  <section id="vr" class="band lt">
     <div class="wrap">
-      <div class="cs-head">
-        <h2 class="section-title">Problems solved along the way</h2>
-        <p class="section-lede">The interesting part of a project is what went wrong. These were the real ones.</p>
+      <p class="tag">06 / Stage 8 · VR interaction and release</p>
+      <h2 class="h2" style="margin-bottom: 40px">Hands, doors and a wrist menu, shipped as a build</h2>
+
+      <article class="stage">
+        <div>
+          <p class="tag">VR interaction</p>
+          <h3 class="h3">Written in C++, tuned for comfort</h3>
+          <p>The project had no VR pawn to start from, so the interaction layer is a C++ module of its own. Settings live in <code>demo_interaction.json</code>, so the wrist menu, doors and variants can be tuned without recompiling.</p>
+          <ul class="tick">
+            <li><b>Hands:</b> tracked VR hands that grip and point, with a laser pointer for interacting</li>
+            <li><b>Moving:</b> parabolic teleport with a target ring, smooth walking that slides along walls and follows steps, snap turning</li>
+            <li><b>Wrist menu:</b> switch between the six scenarios in 0.4 s without losing your position</li>
+            <li><b>Variants:</b> hall floor (vitrified, marble, laminate, granite), wall colour (white, sage, sky, peach, grey), sofa fabric</li>
+            <li><b>Doors:</b> all ten open and close with sound; they start closed, so you walk in through the main door</li>
+            <li><b>Comfort:</b> a vignette that narrows the view only while walking; eye height calibrated to the player's height; adjustable player scale</li>
+          </ul>
+          <p class="small">Classes: <code>AArchVRPawn</code>, <code>UArchInteractorComponent</code>, <code>AWristPanel</code>, <code>AArchButton</code>, <code>AScenarioSwitcher</code>, <code>AArchDoor</code>, <code>AMaterialVariantSet</code>, <code>AArchDemoGameMode</code>.</p>
+        </div>
+        <div class="shots">
+          <figure class="pic wide"><img class="zoom" src="media/vr_wrist_panel.jpg" alt="Wrist menu with six scenario buttons plus hall floor and wall colour buttons" loading="lazy"><figcaption>Wrist menu: six scenarios, hall floor and wall colour</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/vr_hands.jpg" alt="VR hands with a laser pointer" loading="lazy"><figcaption>Tracked hands and laser pointer</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/vr_arc.jpg" alt="Parabolic teleport arc" loading="lazy"><figcaption>Parabolic teleport arc</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/vr_vignette.jpg" alt="Comfort vignette darkening the edges while walking down a passage" loading="lazy"><figcaption>Comfort vignette while walking</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/vr_ring.jpg" alt="Teleport target ring on the floor" loading="lazy"><figcaption>Teleport target ring</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div>
+          <p class="tag">Testing and release</p>
+          <h3 class="h3">Tested by script, shipped as a build</h3>
+          <ul class="tick">
+            <li><code>test_demo.py</code>: 12 automated checks in Play-in-Editor (start scenario, pawn, 8 wrist buttons, scenario switch, door toggle, every variant set)</li>
+            <li><code>test_walk.py</code>: 7 checks (doors closed at start, main door opens, walk in, walls stop you, floor followed, vignette on while walking and off after)</li>
+            <li><code>package_demo.bat</code>: Shipping PCVR build with all six maps cooked, 2.4 GB</li>
+            <li>Launch smoke test in desktop mode with no crash report</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="pic"><img class="zoom" src="media/vr_door.jpg" alt="Closed main door seen at the start of the demo" loading="lazy"><figcaption>Start position: on the porch, facing the closed main door</figcaption></figure>
+          <figure class="pic"><img class="zoom" src="media/furnished_goldenhour_exterior_front.jpg" alt="The house exterior at golden hour" loading="lazy"><figcaption>The exterior at golden hour</figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 07 GALLERY -->
+  <section id="gallery" class="band dk">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag">07 / Gallery</p>
+          <h2 class="h2">Room by room</h2>
+          <p class="lede" style="margin-top: 18px">Eye-level views from the baked VR maps, straight from the engine.</p>
+        </div>
+        <div class="gal-ctrl" style="justify-self: end">
+          <button type="button" data-gal-prev aria-label="Previous image">‹</button>
+          <button type="button" data-gal-next aria-label="Next image">›</button>
+        </div>
       </div>
-      <div class="items first">
-        <div class="item"><h3>Bakes overwrote each other</h3><p>Noon and golden-hour bakes of one level replaced each other's lightmaps. <b>Fix:</b> six self-contained maps, each with its own lighting data, streamed as sub-levels of a persistent demo level.</p></div>
-        <div class="item"><h3>The house felt too small in VR</h3><p>Doors measured 210 cm and the world scale was correct, yet it felt cramped. <b>Fix:</b> calibrate eye height to the player's height, then add an adjustable player scale (default 0.7) on the controller buttons.</p></div>
-        <div class="item"><h3>The view started 30–40 cm too high</h3><p>The headset's own floor estimate was off. <b>Fix:</b> a second after tracking starts, the pawn sets eye height to 163 cm for a 175 cm player; a stick click re-calibrates.</p></div>
-        <div class="item"><h3>Beds in front of doors</h3><p>The first furniture layout blocked attached toilet doors in two bedrooms. <b>Fix:</b> re-planned both rooms; the placement checker now flags door swings.</p></div>
-        <div class="item"><h3>Grey grid on the hall ceiling</h3><p>42 materials lacked the static-lighting usage flag and fell back to the default material in the build. <b>Fix:</b> an audit script sets and saves the flag after every import.</p></div>
-        <div class="item"><h3>Sample packs broke the renderer</h3><p>Importing two sample projects overwrote the config: forward shading, MSAA and instanced stereo were gone. <b>Fix:</b> restored from git, and config is diffed after every pack.</p></div>
-        <div class="item"><h3>Every second bake failed</h3><p>A leftover Swarm agent blocked the next bake. <b>Fix:</b> the batch bake closes it before each map and retries once.</p></div>
-        <div class="item"><h3>Washed-out sky, speckled horizon</h3><p>One indoor exposure for everything. <b>Fix:</b> an exposure volume around the house, separate outdoor exposure, distance haze and a far ground plane, all without a re-bake.</p></div>
-        <div class="item"><h3>Packaging ran out of memory</h3><p>Cooking SM5 and SM6 shaders on 13 workers nearly exhausted commit memory. <b>Fix:</b> close other apps, stage-only reruns after a finished cook, documented in the run notes.</p></div>
+      <div class="gal" tabindex="0" aria-label="Room gallery">
+        <figure class="pic"><img class="zoom" src="media/tour_noon_hall_dining.jpg" alt="Living hall and dining, noon" loading="lazy"><figcaption>Living hall and dining, noon</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_goldenhour_hall_to_kitchen.jpg" alt="Hall towards the kitchen, golden hour" loading="lazy"><figcaption>Hall towards the kitchen, golden hour</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/furnished_goldenhour_kitchen.jpg" alt="Kitchen, golden hour" loading="lazy"><figcaption>Kitchen, golden hour</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_noon_kitchen_hob.jpg" alt="Kitchen hob and chimney" loading="lazy"><figcaption>Kitchen hob and chimney</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_noon_bedroom2.jpg" alt="Bedroom 2, noon" loading="lazy"><figcaption>Bedroom 2, noon</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_goldenhour_bedroom3.jpg" alt="Bedroom 3, golden hour" loading="lazy"><figcaption>Bedroom 3, golden hour</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_noon_hall_to_window.jpg" alt="Living hall" loading="lazy"><figcaption>Living hall</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_noon_puja.jpg" alt="Puja room" loading="lazy"><figcaption>Puja room</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_noon_store.jpg" alt="Store room" loading="lazy"><figcaption>Store room</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_morning_toilet1.jpg" alt="Toilet 1, morning" loading="lazy"><figcaption>Toilet 1, morning</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_noon_c_toilet.jpg" alt="Common toilet" loading="lazy"><figcaption>Common toilet</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_goldenhour_dress1.jpg" alt="Dress room, golden hour" loading="lazy"><figcaption>Dress room, golden hour</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/tour_noon_ots.jpg" alt="Open-to-sky shaft" loading="lazy"><figcaption>Open-to-sky shaft</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/furnished_morning_exterior_front.jpg" alt="Front elevation, morning" loading="lazy"><figcaption>Front elevation, morning</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- Uses -->
-  <section id="uses" class="cs-section wrap">
-    <div class="cs-head">
-      <h2 class="section-title">Where it can be used</h2>
-      <p class="section-lede">The same pipeline works for any residential plan. These are the places it earns its keep.</p>
-    </div>
-    <div class="uses">
-      <figure><img src="media/furnished_noon_exterior_front.jpg" alt="House exterior at noon" loading="lazy"><h3>Real-estate pre-sales</h3><p>Sell flats and villas before they're built. A buyer walks the actual layout at true scale in a site office or sales gallery, instead of guessing from a brochure.</p></figure>
-      <figure><img src="media/tour_noon_bedroom2.jpg" alt="Furnished bedroom" loading="lazy"><h3>Client design reviews</h3><p>Architects and clients find blocked doors, tight passages and bad furniture fits in VR, when a fix is a script change and not a broken wall.</p></figure>
-      <figure><img src="media/furnished_goldenhour_hall_seating.jpg" alt="Living hall at golden hour" loading="lazy"><h3>Interior options</h3><p>Show floor finishes, wall colours and fabrics live, and switch between empty and furnished. A material and upgrade selection tool for builders and interior designers.</p></figure>
-      <figure><img src="media/furnished_morning_bedroom1.jpg" alt="Bedroom in morning light" loading="lazy"><h3>Daylight and orientation</h3><p>See how morning, noon and evening light enter each room of a south-facing home: useful for buyers, and for checking orientation and Vastu-minded layouts.</p></figure>
-      <figure><img src="media/tour_goldenhour_hall_to_kitchen.jpg" alt="View from the hall to the kitchen" loading="lazy"><h3>Property expos and marketing</h3><p>A headset station at an expo draws a crowd. The same scenes give eye-level stills and walkthrough clips for listings and social media.</p></figure>
-      <figure><img src="media/plan_traced.jpg" alt="Plan generated from the data" loading="lazy" style="object-position:top"><h3>Teaching and remote viewing</h3><p>Show architecture and interior students how a plan becomes space, or let NRI buyers and remote clients tour a home from another city.</p></figure>
+  <!-- 08 CHALLENGES -->
+  <section id="challenges" class="band lt">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag">08 / What broke</p>
+          <h2 class="h2">Problems solved along the way</h2>
+        </div>
+        <p class="lede">The interesting part of a project is what went wrong. These were the real ones.</p>
+      </div>
+      <div class="grid" style="--min: 300px; --gap: 26px">
+        <div class="card"><span class="big-num">01</span><h3 class="h3">Bakes overwrote each other</h3><p>Noon and golden-hour bakes of one level replaced each other's lightmaps. <span class="fix">Fix:</span> six self-contained maps, each with its own lighting data, streamed as sub-levels of a persistent demo level.</p></div>
+        <div class="card"><span class="big-num">02</span><h3 class="h3">The house felt too small in VR</h3><p>Doors measured 210 cm and the world scale was correct, yet it felt cramped. <span class="fix">Fix:</span> calibrate eye height to the player's height, then add an adjustable player scale (default 0.7) on the controller buttons.</p></div>
+        <div class="card"><span class="big-num">03</span><h3 class="h3">The view started 30–40 cm too high</h3><p>The headset's own floor estimate was off. <span class="fix">Fix:</span> a second after tracking starts, the pawn sets eye height to 163 cm for a 175 cm player; a stick click re-calibrates.</p></div>
+        <div class="card"><span class="big-num">04</span><h3 class="h3">Beds in front of doors</h3><p>The first furniture layout blocked attached toilet doors in two bedrooms. <span class="fix">Fix:</span> re-planned both rooms; the placement checker now flags door swings.</p></div>
+        <div class="card"><span class="big-num">05</span><h3 class="h3">Grey grid on the hall ceiling</h3><p>42 materials lacked the static-lighting usage flag and fell back to the default material in the build. <span class="fix">Fix:</span> an audit script sets and saves the flag after every import.</p></div>
+        <div class="card"><span class="big-num">06</span><h3 class="h3">Sample packs broke the renderer</h3><p>Importing two sample projects overwrote the config: forward shading, MSAA and instanced stereo were gone. <span class="fix">Fix:</span> restored from git, and config is diffed after every pack.</p></div>
+        <div class="card"><span class="big-num">07</span><h3 class="h3">Every second bake failed</h3><p>A leftover Swarm agent blocked the next bake. <span class="fix">Fix:</span> the batch bake closes it before each map and retries once.</p></div>
+        <div class="card"><span class="big-num">08</span><h3 class="h3">Washed-out sky, speckled horizon</h3><p>One indoor exposure for everything. <span class="fix">Fix:</span> an exposure volume around the house, separate outdoor exposure, distance haze and a far ground plane, all without a re-bake.</p></div>
+        <div class="card"><span class="big-num">09</span><h3 class="h3">Packaging ran out of memory</h3><p>Cooking SM5 and SM6 shaders on 13 workers nearly exhausted commit memory. <span class="fix">Fix:</span> close other apps, stage-only reruns after a finished cook, documented in the run notes.</p></div>
+      </div>
     </div>
   </section>
 
-  <!-- Tools -->
-  <section id="stack" class="cs-section wrap">
-    <div class="cs-head">
-      <h2 class="section-title">Tools and techniques</h2>
-    </div>
-    <div class="items first">
-      <div class="item"><h3>Blender 4.5</h3><p>Python (bpy) procedural modelling, UV unwrapping with lightmap channels, EEVEE preview renders, FBX export.</p></div>
-      <div class="item"><h3>Unreal Engine 5.6</h3><p>Forward renderer, GPU Lightmass baking, level streaming, editor Python automation, OpenXR, Shipping packaging.</p></div>
-      <div class="item"><h3>C++</h3><p>Custom VR pawn, interaction component and interface, wrist UI, door, scenario and material-variant actors.</p></div>
-      <div class="item"><h3>Python</h3><p>Plan measurement, JSON data model, placement checks and plots, synthesised UI sounds, automated tests.</p></div>
-      <div class="item"><h3>Assets</h3><p>Marketplace furniture and textures from Fab and the Epic launcher, plus custom Blender models for Indian fixtures.</p></div>
-      <div class="item"><h3>Workflow</h3><p>Git commit after each working stage, a running progress log, and AI-assisted coding with Claude Code for the pipeline scripts.</p></div>
+  <!-- 09 USES -->
+  <section id="uses" class="band dk">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag">09 / Where it can be used</p>
+          <h2 class="h2">One pipeline, any residential plan</h2>
+        </div>
+        <p class="lede">The same pipeline works for any residential plan. These are the places it earns its keep.</p>
+      </div>
+      <div class="grid grid-fill" style="--min: 300px; --gap: 28px">
+        <figure class="pcard"><div class="pcard-img"><span class="badge">01</span><img src="media/furnished_noon_exterior_front.jpg" alt="House exterior at noon" loading="lazy"></div><h3 class="h3">Real-estate pre-sales</h3><p>Sell flats and villas before they're built. A buyer walks the actual layout at true scale in a site office or sales gallery, instead of guessing from a brochure.</p></figure>
+        <figure class="pcard"><div class="pcard-img"><span class="badge">02</span><img src="media/tour_noon_bedroom2.jpg" alt="Furnished bedroom" loading="lazy"></div><h3 class="h3">Client design reviews</h3><p>Architects and clients find blocked doors, tight passages and bad furniture fits in VR, when a fix is a script change and not a broken wall.</p></figure>
+        <figure class="pcard"><div class="pcard-img"><span class="badge">03</span><img src="media/furnished_goldenhour_hall_seating.jpg" alt="Living hall at golden hour" loading="lazy"></div><h3 class="h3">Interior options</h3><p>Show floor finishes, wall colours and fabrics live, and switch between empty and furnished. A material and upgrade selection tool for builders and interior designers.</p></figure>
+        <figure class="pcard"><div class="pcard-img"><span class="badge">04</span><img src="media/furnished_morning_bedroom1.jpg" alt="Bedroom in morning light" loading="lazy"></div><h3 class="h3">Daylight and orientation</h3><p>See how morning, noon and evening light enter each room of a south-facing home: useful for buyers, and for checking orientation and Vastu-minded layouts.</p></figure>
+        <figure class="pcard"><div class="pcard-img"><span class="badge">05</span><img src="media/tour_goldenhour_hall_to_kitchen.jpg" alt="View from the hall to the kitchen" loading="lazy"></div><h3 class="h3">Property expos and marketing</h3><p>A headset station at an expo draws a crowd. The same scenes give eye-level stills and walkthrough clips for listings and social media.</p></figure>
+        <figure class="pcard"><div class="pcard-img"><span class="badge">06</span><img src="media/plan_traced.jpg" alt="Plan generated from the data" loading="lazy" style="object-position: top"></div><h3 class="h3">Teaching and remote viewing</h3><p>Show architecture and interior students how a plan becomes space, or let NRI buyers and remote clients tour a home from another city.</p></figure>
+      </div>
     </div>
   </section>
 
-  <!-- Next and credits -->
-  <section id="next" class="cs-section cs-end wrap">
-    <div class="two">
-      <div class="prose">
-        <h2 class="section-title">What's next</h2>
-        <p>The interior is furnished and lit; a few pieces are still placeholders, and these are planned:</p>
-        <ul class="tick">
-          <li>Scanned surfaces (tiles, marble, plaster) in place of the pack textures</li>
-          <li>Exterior landscaping and vegetation around the plot</li>
-          <li>Final kitchen and bath fixtures and ceiling fans</li>
-          <li>A headset play-test of the packaged build and a standalone-headset port</li>
-        </ul>
-      </div>
-      <div class="prose">
-        <h2 class="section-title">Credits</h2>
-        <p class="credits-text">Floor plan: a publicly sold stock house plan, used only as the reference drawing (watermark removed for display). Furniture, props and textures: Epic Games sample content (Realistic Rendering, ArchVis), Free Furniture Pack, LP Generic Props, Fab / Megascans, and the Unreal VR template hands. Everything else (modelling scripts, kitchen and fixtures, lighting, VR code) is my own work.</p>
+  <!-- 10 TOOLS -->
+  <section id="stack" class="band lt">
+    <div class="wrap">
+      <p class="tag">10 / Tools and techniques</p>
+      <h2 class="h2" style="margin-bottom: 40px">What it was built with</h2>
+      <div class="grid" style="--min: 300px; --gap: 26px">
+        <div class="card"><h3 class="h3">Blender 4.5</h3><p>Python (bpy) procedural modelling, UV unwrapping with lightmap channels, EEVEE preview renders, FBX export.</p></div>
+        <div class="card"><h3 class="h3">Unreal Engine 5.6</h3><p>Forward renderer, GPU Lightmass baking, level streaming, editor Python automation, OpenXR, Shipping packaging.</p></div>
+        <div class="card"><h3 class="h3">C++</h3><p>Custom VR pawn, interaction component and interface, wrist UI, door, scenario and material-variant actors.</p></div>
+        <div class="card"><h3 class="h3">Python</h3><p>Plan measurement, JSON data model, placement checks and plots, synthesised UI sounds, automated tests.</p></div>
+        <div class="card"><h3 class="h3">Assets</h3><p>Marketplace furniture and textures from Fab and the Epic launcher, plus custom Blender models for Indian fixtures.</p></div>
+        <div class="card"><h3 class="h3">Workflow</h3><p>Git commit after each working stage, a running progress log, and AI-assisted coding with Claude Code for the pipeline scripts.</p></div>
       </div>
     </div>
-    <a href="../#work" class="back">← Back to selected work</a>
+  </section>
+
+  <!-- 11 NEXT AND CREDITS -->
+  <section id="next" class="band dk">
+    <div class="wrap">
+      <p class="tag">11 / What's next</p>
+      <h2 class="h2">Furnished and lit, with a few placeholders left</h2>
+      <div class="grid" style="--min: 420px; --gap: 28px; margin-top: 40px">
+        <div class="end-card end-ink">
+          <h3 class="h3">Planned next</h3>
+          <p style="color: var(--soft)">The interior is furnished and lit; a few pieces are still placeholders, and these are planned:</p>
+          <ul class="tick">
+            <li>Scanned surfaces (tiles, marble, plaster) in place of the pack textures</li>
+            <li>Exterior landscaping and vegetation around the plot</li>
+            <li>Final kitchen and bath fixtures and ceiling fans</li>
+            <li>A headset play-test of the packaged build and a standalone-headset port</li>
+          </ul>
+        </div>
+        <div class="end-card end-paper">
+          <h3 class="h3">Credits</h3>
+          <p>Floor plan: a publicly sold stock house plan, used only as the reference drawing (watermark removed for display). Furniture, props and textures: Epic Games sample content (Realistic Rendering, ArchVis), Free Furniture Pack, LP Generic Props, Fab / Megascans, and the Unreal VR template hands. Everything else (modelling scripts, kitchen and fixtures, lighting, VR code) is my own work.</p>
+        </div>
+      </div>
+      <a href="../#work" class="btn btn-lime back">← Back to selected work</a>
+    </div>
   </section>
 </main>
 
-<footer id="contact" class="contact">
+<!-- CONTACT -->
+<section id="contact" class="band pk contact">
   <div class="wrap">
-    <p class="contact-kicker">Contact</p>
-    <h2>Building a simulator or XR system? Let's talk.</h2>
-    <a href="mailto:lathesh.s.shetty@gmail.com" class="contact-email">lathesh.s.shetty@gmail.com</a>
-    <div class="contact-foot">
+    <p class="tag">Contact</p>
+    <h2 class="h2">Building a simulator or XR system? Let's talk.</h2>
+    <div class="contact-row">
+      <a href="mailto:lathesh.s.shetty@gmail.com" class="email-bubble">lathesh.s.shetty@gmail.com<small>Email is quickest</small></a>
       <div class="contact-links">
         <a href="https://linkedin.com/in/lathesh-shetty-819ab6138" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/LatheshShetty30" target="_blank" rel="noopener">GitHub</a>
         <a href="tel:+916362005115">+91 63620 05115</a>
+        <a href="../resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
-      <span>© <span id="year">2026</span> Lathesh Shetty · Bengaluru, India</span>
     </div>
   </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap"><b>Lathesh Shetty</b><span>© <span id="year">2026</span> · 3BHK house in VR · Blender, Unreal Engine 5.6, C++ and Python</span></div>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Enlarged image">

@@ -9,147 +9,67 @@
 <meta property="og:title" content="Lathesh Shetty — Simulation and XR Engineer">
 <meta property="og:description" content="Training simulators and XR systems for defence, industry and research.">
 <meta property="og:url" content="https://latheshshetty30.github.io/Portfolio/">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0D14" media="(prefers-color-scheme: dark)">
-<script>/* apply the saved or system theme before the page paints */
-(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
-if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.setAttribute('data-theme',t)})();</script>
+<meta name="theme-color" content="#121019">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 <style>
-  /* Home page sections. Shared tokens, header and footer live in css/site.css. */
+  /* Home page only. Shared tokens, bands, cards, header and footer live in css/site.css. */
+  .hero { padding-bottom: 80px; }
+  .hero .chips { margin-bottom: 28px; }
+  .hero .lede { margin-top: 28px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 32px; }
+  .hero .stickers { margin-top: 44px; max-width: 600px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero .h1 { font-size: clamp(36px, 4.6vw, 64px); }
+  .hero .pic img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 40% 50%; }
+  @media (min-width: 1040px) { .hero .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
 
-  /* ── Hero ── */
-  .hero { padding-top: 112px; padding-bottom: 96px; }
-  .status {
-    margin-bottom: 28px;
-    font-family: var(--mono); font-size: 13px; color: var(--muted);
-    display: flex; align-items: center; gap: 10px;
-  }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); flex: none; }
-  .hero h1 {
-    font-size: clamp(40px, 5.6vw, 76px); line-height: 1.04;
-    font-weight: 500; letter-spacing: -0.03em; max-width: 1000px;
-  }
-  .hero-foot {
-    margin-top: 56px;
-    display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between;
-  }
-  .hero-intro { max-width: 560px; font-size: 19px; line-height: 1.6; color: var(--body); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  /* Featured case studies */
+  .feature { display: flex; flex-direction: column; gap: 14px; padding: 14px 14px 24px; border-width: 3px; }
+  .feature > :not(.feature-img) { margin-left: 8px; margin-right: 8px; }
+  .feature-img { position: relative; display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; background: var(--line); margin-bottom: 6px; }
+  .feature-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .feature-img:hover img { transform: scale(1.04); }
+  .feature .h3 { font-size: clamp(20px, 2vw, 25px); }
+  .feature .h3 a { color: #FFFFFF; text-decoration: none; }
+  .feature .h3 a:hover { color: var(--lime); }
+  .feature .btn { align-self: flex-start; margin-top: auto; }
+  .feature .chips { margin-bottom: 10px; }
+  .feature-pink .badge { background: var(--pink); }
+  .feature-pink .btn-lime { box-shadow: 5px 5px 0 var(--lime); }
+  .feature-pink .btn-lime:hover { box-shadow: 7px 7px 0 var(--lime); }
+  .work-note { margin-top: 18px; max-width: 46ch; font-size: 15px; color: var(--soft-2); }
 
-  /* ── At a glance ── */
-  .glance { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--band); }
-  .glance .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .glance-item { padding: 28px 24px; }
-  .glance-item:first-child { padding-left: 0; }
-  .glance-item:last-child { padding-right: 0; }
-  .glance-value { font-weight: 500; }
-
-  /* ── Selected work ── */
-  .work { padding-top: 120px; padding-bottom: 40px; }
-  .work-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-    gap: 16px; margin-bottom: 48px;
+  /* Client work */
+  @media (min-width: 980px) {
+    .clients { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .client-wide { grid-column: span 2; }
   }
-  .work-note { font-size: 14px; color: var(--muted); max-width: 420px; }
-
-  .project {
-    border-top: 1px solid var(--rule);
-    padding: 40px 0;
-    display: flex; flex-wrap: wrap; gap: 40px;
-  }
-  .project:first-of-type { border-top-color: var(--ink); }
-  .project:last-of-type { border-bottom: 1px solid var(--rule); }
-  .project-meta {
-    flex: 1 1 200px; max-width: 240px;
-    font-family: var(--mono); font-size: 13px; color: var(--muted);
-    display: flex; flex-direction: column; gap: 6px;
-  }
-  .project-meta-inline { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .project-body { flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-  .project-body h3 { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
-  .project-body .desc { color: var(--body); max-width: 560px; }
-  .stack { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .case-link { font-weight: 500; color: var(--accent); align-self: flex-start; }
-  .case-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .still {
-    flex: 1 1 340px; max-width: 420px; aspect-ratio: 16 / 10;
-    background: var(--still); color: var(--muted); font-size: 13px;
-    display: flex; align-items: center; justify-content: center; overflow: hidden;
-  }
-  .still img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
-  a.still:hover img { transform: scale(1.03); }
+  .client { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; }
+  .client .h3 { margin: 0; font-size: 19px; }
+  .client p { font-size: 15px; line-height: 1.55; }
+  .client .stack { font-family: var(--mono); font-size: 12px; color: var(--paper-soft); margin-top: auto; padding-top: 6px; }
   .nda {
     align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
-    padding: 5px 10px; border: 1px solid var(--rule); border-radius: 4px;
-    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    padding: 4px 10px; border-radius: 4px; background: var(--ink); color: var(--lime);
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
   }
 
-  /* ── Experience ── */
-  .experience { padding-top: 96px; padding-bottom: 40px; }
-  .experience .section-title, .capabilities .section-title { margin-bottom: 40px; }
-  .timeline { border-top: 1px solid var(--ink); }
-  .role {
-    padding: 24px 0; border-bottom: 1px solid var(--rule);
-    display: flex; flex-wrap: wrap; gap: 8px 40px;
-  }
-  .role-date {
-    flex: 1 1 200px; max-width: 240px; padding-top: 3px;
-    font-family: var(--mono); font-size: 13px; color: var(--muted);
-  }
-  .role-body { flex: 999 1 420px; min-width: 0; }
-  .role-title { font-size: 18px; font-weight: 500; }
-  .role-desc { margin-top: 6px; color: var(--body); }
+  /* Experience */
+  .timeline { list-style: none; padding: 0; border-top: 2px solid var(--line); }
+  .role { display: grid; gap: 6px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); padding: 24px 0; border-bottom: 2px solid var(--line); }
+  .role-date { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--pink); padding-top: 3px; }
+  .role-body { grid-column: span 2; }
+  .role .h3 { font-size: 19px; }
+  .role .h3 span { color: var(--lime); }
+  .role p { margin-top: 6px; color: var(--soft); max-width: 66ch; }
+  @media (max-width: 620px) { .role-body { grid-column: auto; } }
 
-  /* ── Capabilities ── */
-  .capabilities { padding-top: 96px; padding-bottom: 120px; }
-  .cap-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;
-    border-top: 1px solid var(--ink); padding-top: 28px;
-  }
-  .cap-label { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 14px; }
-  .cap-list { list-style: none; margin: 0; padding: 0; line-height: 1.9; }
-
-  /* ── Mobile ── */
-  @media (max-width: 720px) {
-    .hero { padding-top: 56px; padding-bottom: 56px; }
-    .status { margin-bottom: 20px; font-size: 12px; gap: 8px; }
-    .hero h1 { font-size: 40px; line-height: 1.08; letter-spacing: -0.025em; }
-    .hero-foot { margin-top: 28px; flex-direction: column; align-items: stretch; gap: 28px; }
-    .hero-intro { font-size: 17px; }
-    .actions { flex-direction: column; gap: 10px; }
-
-    .glance .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
-    .glance-item { padding: 20px 0; }
-    .glance-item:nth-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
-    .glance-value { font-size: 15px; line-height: 1.45; }
-
-    .work { padding-top: 72px; padding-bottom: 0; }
-    .work-head { flex-direction: column; gap: 12px; margin-bottom: 32px; }
-    .work-note { line-height: 1.5; }
-    .project { flex-direction: column; flex-wrap: nowrap; gap: 12px; padding: 28px 0; }
-    .project-meta { display: none; }
-    .project-body { display: contents; }
-    .project-body h3 { font-size: 22px; letter-spacing: 0; }
-    .still { order: -1; flex: none; width: 100%; max-width: none; margin-bottom: 8px; }
-
-    .experience { padding-top: 64px; padding-bottom: 0; }
-    .experience .section-title, .capabilities .section-title { margin-bottom: 28px; }
-    .role { display: block; padding: 20px 0; }
-    .role-date { display: block; max-width: none; padding-top: 0; font-size: 12px; }
-    .role-title { margin-top: 4px; font-size: 17px; line-height: 1.4; }
-    .role-desc { font-size: 15px; }
-
-    .capabilities { padding-top: 64px; padding-bottom: 72px; }
-    .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-top: 20px; }
-    .cap-label { font-size: 11px; margin-bottom: 10px; }
-    .cap-list { font-size: 15px; line-height: 1.85; }
-  }
+  /* Capabilities */
+  .capcard ul { list-style: none; padding: 0; line-height: 1.95; font-size: 16px; }
+  .capcard li::before { content: '✦ '; color: var(--pink-dot); }
 </style>
 </head>
 <body>
@@ -158,255 +78,232 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
   <div class="wrap">
     <a href="#top" class="brand">
       <span class="brand-name">Lathesh Shetty</span>
-      <span class="brand-tag d-only">Simulation &amp; XR</span>
+      <span class="brand-tag">Simulation &amp; XR</span>
     </a>
     <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
     </button>
     <nav id="primary-nav" class="nav" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#contact">Contact</a>
-      <a href="resume.pdf" class="btn-outline-ink" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a href="resume.pdf" class="nav-cv" target="_blank" rel="noopener">Résumé (PDF)</a>
     </nav>
-    <button type="button" class="theme-btn" aria-label="Switch to dark mode">
-      <svg class="i-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.6A6.5 6.5 0 0 1 7.4 3a6.5 6.5 0 1 0 7.6 7.6z"/></svg>
-      <svg class="i-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4"/></svg>
-    </button>
   </div>
 </header>
 
 <main>
-  <section id="top" class="hero wrap">
-    <p class="status">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>Open to new roles · Bengaluru<span class="d-only">, India</span> · Remote</span>
-    </p>
-    <h1>Training simulators and XR systems for <span class="accent">defence, industry and research.</span></h1>
-    <div class="hero-foot">
-      <p class="hero-intro">I'm a Simulation and XR Engineer at ModeliCon InfoTech. I build Unity and OpenXR training systems, from naval officer simulators to a microgravity research study for ISRO, and I lead the specs, proposals and team behind them.</p>
-      <div class="actions">
-        <a href="#work" class="btn btn-primary">View selected work</a>
-        <a href="mailto:lathesh.s.shetty@gmail.com" class="btn btn-outline d-only">lathesh.s.shetty@gmail.com</a>
-        <a href="resume.pdf" class="btn btn-outline m-only" target="_blank" rel="noopener">Résumé (PDF)</a>
+  <!-- HERO -->
+  <section id="top" class="band dk hero">
+    <div class="wrap split">
+      <div>
+        <div class="chips">
+          <span class="chip chip-fill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+          <span class="chip">Bengaluru, India</span>
+          <span class="chip">Remote</span>
+        </div>
+        <h1 class="h1">Training simulators and XR systems for <span class="hl">defence, industry and research</span></h1>
+        <p class="lede">I'm a Simulation and XR Engineer at ModeliCon InfoTech. I build Unity and OpenXR training systems, from naval officer simulators to a microgravity research study for ISRO, and I lead the specs, proposals and team behind them.</p>
+        <div class="actions">
+          <a href="#work" class="btn btn-lime">View selected work ↓</a>
+          <a href="mailto:lathesh.s.shetty@gmail.com" class="btn btn-ghost">lathesh.s.shetty@gmail.com</a>
+        </div>
+        <div class="stickers">
+          <div class="sticker s-lime"><b>2021</b><span>building in XR since, starting at NIT Karnataka</span></div>
+          <div class="sticker s-pink"><b>Unity</b><span>C# · OpenXR · XRI, plus Unreal Engine 5</span></div>
+          <div class="sticker s-olime"><b>Navy</b><span>officer training simulators at two Indian Navy establishments</span></div>
+          <div class="sticker s-opink"><b>ISRO</b><span>co-PI on a VR vestibular study for the Human Space Flight Centre</span></div>
+        </div>
       </div>
+      <figure class="pic tilt">
+        <img src="archviz-3bhk/media/furnished_goldenhour_hall_seating.jpg" alt="A furnished living hall lit by warm golden-hour sun, rendered in Unreal Engine from the 3BHK VR walkthrough.">
+        <figcaption>The 3BHK house in VR at golden hour: one floor-plan image turned into a baked-lit walkthrough in five days. Case study below.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="glance" aria-label="At a glance">
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marq">
+      <span>UNITY ✦ OPENXR ✦ UNREAL ENGINE 5 ✦ C# ✦ C++ ✦ PYTHON ✦ META QUEST ✦ PCVR ✦ PHOTON PUN ✦ WEBRTC ✦ DIGITAL TWINS ✦</span>
+      <span>UNITY ✦ OPENXR ✦ UNREAL ENGINE 5 ✦ C# ✦ C++ ✦ PYTHON ✦ META QUEST ✦ PCVR ✦ PHOTON PUN ✦ WEBRTC ✦ DIGITAL TWINS ✦</span>
+    </div>
+  </div>
+
+  <!-- SELECTED WORK -->
+  <section id="work" class="band dk">
     <div class="wrap">
-      <div class="glance-item">
-        <p class="label">Current role</p>
-        <p class="glance-value">Simulation &amp; XR Engineer<span class="d-only">, ModeliCon InfoTech</span></p>
+      <div class="head">
+        <div>
+          <p class="tag">01 / Selected work</p>
+          <h2 class="h2">Two case studies you can open up</h2>
+        </div>
+        <p class="work-note">Solo projects, shown end to end. Most client work is under NDA and listed further down.</p>
       </div>
-      <div class="glance-item">
-        <p class="label"><span class="d-only">Building in XR since</span><span class="m-only">In XR since</span></p>
-        <p class="glance-value">2021, NIT Karnataka</p>
-      </div>
-      <div class="glance-item">
-        <p class="label">Core stack</p>
-        <p class="glance-value">Unity · C# · OpenXR<span class="d-only"> · XRI</span></p>
-      </div>
-      <div class="glance-item">
-        <p class="label">Clients include</p>
-        <p class="glance-value">Indian Navy, ISRO<span class="d-only"> HSFC</span>, IISc<span class="d-only">, MoE</span></p>
+
+      <div class="grid" style="--min: 460px; --gap: 32px">
+        <article class="card card-lime feature">
+          <a href="echo-deep/" class="feature-img" tabindex="-1" aria-hidden="true"><span class="badge">01</span><img src="echo-deep/media/trailer.jpg" alt="" loading="lazy"></a>
+          <p class="meta-line">Low Tide Studio · Solo · 2026 · Mobile game</p>
+          <h3 class="h3"><a href="echo-deep/">Echo Deep: a stealth game played by sound</a></h3>
+          <p>A sonar stealth game for Android, taken from a browser prototype to 100 levels on Google Play. Every visual, sound and piece of store art is generated in code, and 123 automated tests run after every change.</p>
+          <div class="chips"><span class="chip">Unity 6</span><span class="chip">C#</span><span class="chip">URP 2D</span><span class="chip">Android</span></div>
+          <a href="echo-deep/" class="btn btn-lime">Read the case study →</a>
+        </article>
+
+        <article class="card card-pink feature feature-pink">
+          <a href="archviz-3bhk/" class="feature-img" tabindex="-1" aria-hidden="true"><span class="badge">02</span><img src="archviz-3bhk/media/tour_goldenhour_hall_to_kitchen.jpg" alt="" loading="lazy"></a>
+          <p class="meta-line">Architectural visualisation · Solo · 2026 · Real-time VR</p>
+          <h3 class="h3"><a href="archviz-3bhk/">3BHK house in VR: from floor plan to walkable home</a></h3>
+          <p>One floor-plan image turned into a furnished, baked-lit PCVR walkthrough in five days: doors that open, three times of day, swappable finishes and an empty or furnished house from a wrist menu. Every step is scripted.</p>
+          <div class="chips"><span class="chip">Blender</span><span class="chip">Unreal 5.6</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">OpenXR</span></div>
+          <a href="archviz-3bhk/" class="btn btn-lime">Read the case study →</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="work" class="work wrap">
-    <div class="work-head">
-      <h2 class="section-title">Selected work</h2>
-      <p class="work-note">Most client work is under NDA. Public context only; walkthroughs available on request.</p>
-    </div>
-
-    <article class="project">
-      <div class="project-meta">
-        <span class="accent">01</span>
-        <span>Low Tide Studio</span>
-        <span>Solo project · 2026</span>
-        <span>Mobile game</span>
-      </div>
-      <div class="project-body">
-        <p class="project-meta-inline m-only"><span class="accent">01</span> · Low Tide Studio · Mobile game</p>
-        <h3><a href="echo-deep/">Echo Deep: a stealth game played by sound</a></h3>
-        <p class="desc">A sonar stealth game for Android, taken from a browser prototype to 100 levels on Google Play. Every visual, sound and piece of store art is generated in code, and 123 automated tests run after every change.</p>
-        <p class="stack">Unity 6 · C# · URP 2D · Android</p>
-        <a href="echo-deep/" class="case-link">Read the case study →</a>
-      </div>
-      <a href="echo-deep/" class="still" tabindex="-1" aria-hidden="true"><img src="echo-deep/media/trailer.jpg" alt="" loading="lazy"></a>
-    </article>
-
-    <article class="project">
-      <div class="project-meta">
-        <span class="accent">02</span>
-        <span>Architectural visualisation</span>
-        <span>Solo project · 2026</span>
-        <span>Real-time VR</span>
-      </div>
-      <div class="project-body">
-        <p class="project-meta-inline m-only"><span class="accent">02</span> · Archviz · Real-time VR</p>
-        <h3><a href="archviz-3bhk/">3BHK house in VR: from floor plan to walkable home</a></h3>
-        <p class="desc">One floor-plan image turned into a furnished, baked-lit PCVR walkthrough in five days: doors that open, three times of day, swappable finishes and an empty or furnished house from a wrist menu. Every step is scripted.</p>
-        <p class="stack">Blender · Unreal Engine 5.6 · C++ · Python · OpenXR</p>
-        <a href="archviz-3bhk/" class="case-link">Read the case study →</a>
-      </div>
-      <a href="archviz-3bhk/" class="still" tabindex="-1" aria-hidden="true"><img src="archviz-3bhk/media/furnished_goldenhour_hall_seating.jpg" alt="" loading="lazy"></a>
-    </article>
-
-    <article class="project">
-      <div class="project-meta">
-        <span class="accent">03</span>
-        <span>Indian Navy</span>
-        <span>INS Shivaji · INS Anvesh</span>
-        <span>Defence training</span>
-      </div>
-      <div class="project-body">
-        <p class="project-meta-inline m-only"><span class="accent">03</span> · Indian Navy · Defence training</p>
-        <h3>Naval officer training simulators</h3>
-        <p class="desc">PCVR training modules built with naval subject-matter experts, plus the scope of work, requirements and bills of materials for XR simulator programmes at two Indian Navy establishments.</p>
-        <p class="stack">Unity · OpenXR · PCVR · SoW and BOM authoring</p>
-        <p class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA · walkthrough on request</p>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-meta">
-        <span class="accent">04</span>
-        <span>ISRO, Human Space Flight Centre</span>
-        <span>Co-PI</span>
-        <span>Space research</span>
-      </div>
-      <div class="project-body">
-        <p class="project-meta-inline m-only"><span class="accent">04</span> · ISRO HSFC · Co-PI</p>
-        <h3>OTOVR-2026: vestibular assessment for microgravity</h3>
-        <p class="desc">A Unity-based VR assessment of vestibular response for human spaceflight research, submitted to ISRO's Human Space Flight Centre. I'm co-principal investigator and lead the build.</p>
-        <p class="stack">Unity · C# · OpenXR · Research design</p>
-        <p class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA · walkthrough on request</p>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-meta">
-        <span class="accent">05</span>
-        <span>IISc · Ministry of Education</span>
-        <span>ModeliCon InfoTech</span>
-        <span>EdTech</span>
-      </div>
-      <div class="project-body">
-        <p class="project-meta-inline m-only"><span class="accent">05</span> · IISc · Ministry of Education</p>
-        <h3>Collaborative VR training platform</h3>
-        <p class="desc">Networked VR training for up to ten users in one session, with live streaming between participants for instructor-led sessions.</p>
-        <p class="stack">Unity · Photon PUN · WebRTC · Multi-user</p>
-        <p class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA · walkthrough on request</p>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-meta">
-        <span class="accent">06</span>
-        <span>BMSCE · TEQIP-III</span>
-        <span>Industrial training</span>
-        <span>Digital twin</span>
-      </div>
-      <div class="project-body">
-        <p class="project-meta-inline m-only"><span class="accent">06</span> · BMSCE · TEQIP-III</p>
-        <h3>Induction motor digital twin in mixed reality</h3>
-        <p class="desc">A mixed-reality twin of an induction motor rig, with an embedded browser-based HMI and spatial tooltips that explain each component in place.</p>
-        <p class="stack">Unity · MR · WebView HMI · XRI</p>
-        <p class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA · walkthrough on request</p>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-meta">
-        <span class="accent">07</span>
-        <span>Samriddhi</span>
-        <span>ModeliCon InfoTech</span>
-        <span>Accessible learning</span>
-      </div>
-      <div class="project-body">
-        <p class="project-meta-inline m-only"><span class="accent">07</span> · Samriddhi · Accessible learning</p>
-        <h3>Low-cost VR learning on Google Cardboard</h3>
-        <p class="desc">VR lessons designed to run on phones in a cardboard viewer, so schools can use immersive content without headsets.</p>
-        <p class="stack">Unity · Cardboard XR · Mobile optimisation</p>
-        <p class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA · walkthrough on request</p>
-      </div>
-    </article>
-  </section>
-
-  <section id="experience" class="experience wrap">
-    <h2 class="section-title">Experience</h2>
-    <div class="timeline">
-      <div class="role">
-        <span class="role-date">Jul 2023 — Present</span>
-        <div class="role-body">
-          <p class="role-title">Simulation &amp; XR Engineer · ModeliCon InfoTech LLP</p>
-          <p class="role-desc">Defence, EdTech and industrial XR simulators. Leads a small team and writes the proposals, SoWs and requirements documents.</p>
+  <!-- CLIENT WORK -->
+  <section class="band lt" aria-labelledby="client-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag">02 / Client work</p>
+          <h2 class="h2" id="client-title">Simulators for the Navy, ISRO and classrooms</h2>
         </div>
+        <p class="lede">Public context only. Walkthroughs of each are available on request.</p>
       </div>
-      <div class="role">
-        <span class="role-date">Feb 2023 — Jul 2023</span>
-        <div class="role-body">
-          <p class="role-title">Software Engineer · Sunlux Technovations</p>
-          <p class="role-desc">PCVR naval training modules in OpenXR, built alongside naval subject-matter experts.</p>
-        </div>
-      </div>
-      <div class="role">
-        <span class="role-date">Jan 2021 — Feb 2023</span>
-        <div class="role-body">
-          <p class="role-title">Junior Research Fellow · NIT Karnataka</p>
-          <p class="role-desc">Two Unreal Engine VR applications for education and science research.</p>
-        </div>
-      </div>
-      <div class="role">
-        <span class="role-date">2020</span>
-        <div class="role-body">
-          <p class="role-title">B.E. Mechanical Engineering · Sahyadri College of Engineering &amp; Management</p>
-          <p class="role-desc"><span class="d-only">Mangaluru. </span>Certifications: Unity, Harvard CS50x, GameDev.tv, Udemy.</p>
-        </div>
+
+      <div class="grid clients" style="--min: 270px; --gap: 26px">
+        <article class="card client client-wide">
+          <span class="big-num">03</span>
+          <p class="meta-line">Indian Navy · INS Shivaji · INS Anvesh</p>
+          <h3 class="h3">Naval officer training simulators</h3>
+          <p>PCVR training modules built with naval subject-matter experts, plus the scope of work, requirements and bills of materials for XR simulator programmes at two Indian Navy establishments.</p>
+          <p class="stack">Unity · OpenXR · PCVR · SoW and BOM authoring</p>
+          <span class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA</span>
+        </article>
+
+        <article class="card client">
+          <span class="big-num">04</span>
+          <p class="meta-line">ISRO, Human Space Flight Centre · Co-PI</p>
+          <h3 class="h3">OTOVR-2026: vestibular assessment for microgravity</h3>
+          <p>A Unity-based VR assessment of vestibular response for human spaceflight research, submitted to ISRO's Human Space Flight Centre. I'm co-principal investigator and lead the build.</p>
+          <p class="stack">Unity · C# · OpenXR · Research design</p>
+          <span class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA</span>
+        </article>
+
+        <article class="card client">
+          <span class="big-num">05</span>
+          <p class="meta-line">IISc · Ministry of Education · EdTech</p>
+          <h3 class="h3">Collaborative VR training platform</h3>
+          <p>Networked VR training for up to ten users in one session, with live streaming between participants for instructor-led sessions.</p>
+          <p class="stack">Unity · Photon PUN · WebRTC · Multi-user</p>
+          <span class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA</span>
+        </article>
+
+        <article class="card client">
+          <span class="big-num">06</span>
+          <p class="meta-line">BMSCE · TEQIP-III · Digital twin</p>
+          <h3 class="h3">Induction motor digital twin in mixed reality</h3>
+          <p>A mixed-reality twin of an induction motor rig, with an embedded browser-based HMI and spatial tooltips that explain each component in place.</p>
+          <p class="stack">Unity · MR · WebView HMI · XRI</p>
+          <span class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA</span>
+        </article>
+
+        <article class="card client">
+          <span class="big-num">07</span>
+          <p class="meta-line">Samriddhi · Accessible learning</p>
+          <h3 class="h3">Low-cost VR learning on Google Cardboard</h3>
+          <p>VR lessons designed to run on phones in a cardboard viewer, so schools can use immersive content without headsets.</p>
+          <p class="stack">Unity · Cardboard XR · Mobile optimisation</p>
+          <span class="nda"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Under NDA</span>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="capabilities" class="capabilities wrap">
-    <h2 class="section-title">Capabilities</h2>
-    <div class="cap-grid">
-      <div>
-        <p class="cap-label">Engines &amp; languages</p>
-        <ul class="cap-list"><li>Unity</li><li>Unreal Engine 4 / 5</li><li>C#, C++</li><li>Python</li></ul>
+  <!-- EXPERIENCE -->
+  <section id="experience" class="band dk">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag">03 / Experience</p>
+          <h2 class="h2">Building in XR since 2021</h2>
+        </div>
       </div>
-      <div>
-        <p class="cap-label">XR</p>
-        <ul class="cap-list"><li>OpenXR</li><li>XR Interaction Toolkit</li><li>Meta Quest, PCVR</li><li>Google Cardboard</li></ul>
+      <ol class="timeline">
+        <li class="role">
+          <span class="role-date">Jul 2023 — Present</span>
+          <div class="role-body">
+            <h3 class="h3">Simulation &amp; XR Engineer <span>· ModeliCon InfoTech LLP</span></h3>
+            <p>Defence, EdTech and industrial XR simulators. Leads a small team and writes the proposals, SoWs and requirements documents.</p>
+          </div>
+        </li>
+        <li class="role">
+          <span class="role-date">Feb 2023 — Jul 2023</span>
+          <div class="role-body">
+            <h3 class="h3">Software Engineer <span>· Sunlux Technovations</span></h3>
+            <p>PCVR naval training modules in OpenXR, built alongside naval subject-matter experts.</p>
+          </div>
+        </li>
+        <li class="role">
+          <span class="role-date">Jan 2021 — Feb 2023</span>
+          <div class="role-body">
+            <h3 class="h3">Junior Research Fellow <span>· NIT Karnataka</span></h3>
+            <p>Two Unreal Engine VR applications for education and science research.</p>
+          </div>
+        </li>
+        <li class="role">
+          <span class="role-date">2020</span>
+          <div class="role-body">
+            <h3 class="h3">B.E. Mechanical Engineering <span>· Sahyadri College of Engineering &amp; Management</span></h3>
+            <p>Mangaluru. Certifications: Unity, Harvard CS50x, GameDev.tv, Udemy.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities" class="band lt">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag">04 / Capabilities</p>
+          <h2 class="h2">From engine code to the bill of materials</h2>
+        </div>
       </div>
-      <div>
-        <p class="cap-label">Simulation &amp; networking</p>
-        <ul class="cap-list"><li>Multi-user (Photon PUN)</li><li>WebRTC streaming</li><li>MQTT, Python physics</li><li>Digital twins, HMIs</li></ul>
-      </div>
-      <div>
-        <p class="cap-label">Delivery</p>
-        <ul class="cap-list"><li>Proposals &amp; SoWs</li><li>Requirements docs</li><li>Hardware BOMs</li><li>Team leadership</li></ul>
+      <div class="grid" style="--min: 230px; --gap: 26px">
+        <div class="card capcard"><span class="big-num">01</span><h3 class="h3">Engines &amp; languages</h3><ul><li>Unity</li><li>Unreal Engine 4 / 5</li><li>C#, C++</li><li>Python</li></ul></div>
+        <div class="card capcard"><span class="big-num">02</span><h3 class="h3">XR</h3><ul><li>OpenXR</li><li>XR Interaction Toolkit</li><li>Meta Quest, PCVR</li><li>Google Cardboard</li></ul></div>
+        <div class="card capcard"><span class="big-num">03</span><h3 class="h3">Simulation &amp; networking</h3><ul><li>Multi-user (Photon PUN)</li><li>WebRTC streaming</li><li>MQTT, Python physics</li><li>Digital twins, HMIs</li></ul></div>
+        <div class="card capcard"><span class="big-num">04</span><h3 class="h3">Delivery</h3><ul><li>Proposals &amp; SoWs</li><li>Requirements docs</li><li>Hardware BOMs</li><li>Team leadership</li></ul></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer id="contact" class="contact">
+<!-- CONTACT -->
+<section id="contact" class="band pk contact">
   <div class="wrap">
-    <p class="contact-kicker">Contact</p>
-    <h2>Building a simulator or XR system? Let's talk.</h2>
-    <a href="mailto:lathesh.s.shetty@gmail.com" class="contact-email">lathesh.s.shetty@gmail.com</a>
-    <div class="contact-foot">
+    <p class="tag">05 / Contact</p>
+    <h2 class="h2">Building a simulator or XR system? Let's talk.</h2>
+    <div class="contact-row">
+      <a href="mailto:lathesh.s.shetty@gmail.com" class="email-bubble">lathesh.s.shetty@gmail.com<small>Email is quickest</small></a>
       <div class="contact-links">
         <a href="https://linkedin.com/in/lathesh-shetty-819ab6138" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/LatheshShetty30" target="_blank" rel="noopener">GitHub</a>
         <a href="tel:+916362005115">+91 63620 05115</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
-      <span>© <span id="year">2026</span> Lathesh Shetty · Bengaluru, India</span>
     </div>
   </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap"><b>Lathesh Shetty</b><span>© <span id="year">2026</span> · Simulation &amp; XR Engineer · Bengaluru, India</span></div>
 </footer>
 
 <script src="js/site.js"></script>
