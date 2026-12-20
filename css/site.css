@@ -91,17 +91,17 @@ b, strong { font-weight: 700; }
 .h1 {
   font-family: var(--display); font-weight: 400;
   font-size: clamp(38px, 5.4vw, 74px); line-height: 1.02;
-  color: var(--heading); text-shadow: 5px 5px 0 var(--navy);
+  color: var(--heading); text-shadow: 3px 3px 0 var(--navy);
 }
 .h1 .hl { color: var(--accent); }
 .h2 {
   max-width: 20ch;
   font-family: var(--display); font-weight: 400;
   font-size: clamp(30px, 4vw, 50px); line-height: 1.06;
-  color: var(--heading); text-shadow: 4px 4px 0 var(--navy);
+  color: var(--heading); text-shadow: 3px 3px 0 var(--navy);
 }
 .lt .h2 { color: var(--ink); }
-.pk .h2 { color: var(--on-navy); text-shadow: 4px 4px 0 var(--orange); max-width: 24ch; }
+.pk .h2 { color: var(--on-navy); text-shadow: 3px 3px 0 var(--orange); max-width: 24ch; }
 .h3 { font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.2; }
 .dk .h3 { color: var(--heading); }
 .lede { max-width: 62ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); }
@@ -228,7 +228,7 @@ b, strong { font-weight: 700; }
 .site-header { position: relative; z-index: 20; padding: 18px var(--pad); background: var(--ground); border-bottom: 3px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; margin-right: auto; align-items: center; gap: 12px; text-decoration: none; }
-.brand-name { font-family: var(--display); font-size: 20px; line-height: 1; color: var(--accent); text-shadow: 3px 3px 0 var(--navy); }
+.brand-name { font-family: var(--display); font-size: 20px; line-height: 1; color: var(--accent); text-shadow: 2px 2px 0 var(--navy); }
 .brand-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft-2); }
 .brand:hover .brand-name { color: var(--heading); }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
