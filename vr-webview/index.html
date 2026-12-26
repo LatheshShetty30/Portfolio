@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR web viewer case study — Lathesh Shetty</title>
+<meta name="description" content="Case study: an open-source Unity tool to view and use a web page inside VR, on PCVR and standalone Quest, with an in-VR keyboard.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A web page inside VR, on PCVR and Quest">
+<meta property="og:description" content="Open-source Unity web viewer with an in-VR keyboard and no paid web-view plugin.">
+<meta property="og:url" content="https://latheshshetty30.github.io/Portfolio/vr-webview/">
+<meta property="og:image" content="https://latheshshetty30.github.io/Portfolio/vr-webview/media/demo.jpg">
+<meta name="theme-color" content="#121019">
+<script>/* Apply the saved or system theme before first paint, so the page does not flash */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light")document.querySelector("meta[name=theme-color]").setAttribute("content","#FBFAF7");}catch(e){}})();</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/case-study.css">
+<style>
+  /* This case study only: action row, screenshots and tables. */
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 32px; }
+  .screens { display: grid; gap: 36px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; }
+  .screens img { height: auto; }
+  .tw { overflow-x: auto; }
+  .tw table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .tw th, .tw td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 2px solid var(--paper-rule); }
+  .tw th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="brand">
+      <span class="brand-name">Lathesh Shetty</span>
+      <span class="brand-tag">Simulation &amp; XR</span>
+    </a>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+    </button>
+    <nav id="primary-nav" class="nav" aria-label="Primary">
+      <a href="../#work" aria-current="page">Work</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" class="nav-cv" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+    <button type="button" class="theme-btn" aria-label="Switch to light mode">
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="band dk cs-hero">
+    <div class="wrap">
+      <a href="../#work" class="crumb">← Selected work</a>
+      <div class="chips">
+        <span class="chip chip-fill"><span class="dot" aria-hidden="true"></span>Open source · MIT</span>
+        <span class="chip">Early release 0.1.0</span>
+        <span class="chip">2026</span>
+      </div>
+      <h1 class="h1">A web page you can use, <span class="hl">inside VR</span></h1>
+      <p class="lede" style="margin-top: 28px">A Unity tool that puts a web page on a panel in the headset, with controller rays and an in-VR keyboard. It runs on PCVR and as a standalone Quest app, and needs no paid web-view plugin.</p>
+      <div class="actions">
+        <a href="https://github.com/LatheshShetty30/UnityWebviewer" class="btn btn-lime" target="_blank" rel="noopener">Project on GitHub →</a>
+        <a href="https://github.com/LatheshShetty30/UnityWebviewer/blob/main/docs/SETUP.md" class="btn btn-ghost" target="_blank" rel="noopener">Setup guide</a>
+      </div>
+      <div class="stickers">
+        <div class="sticker s-lime"><b>2</b><span>platforms: PCVR and standalone Quest</span></div>
+        <div class="sticker s-pink"><b>2</b><span>web backends behind one interface</span></div>
+        <div class="sticker s-olime"><b>0</b><span>paid web-view plugins</span></div>
+        <div class="sticker s-opink"><b>URL</b><span>editable in the headset, or fixed at build time</span></div>
+      </div>
+      <figure class="reel">
+        <video controls playsinline preload="none" poster="media/demo.jpg" src="media/demo.mp4"></video>
+        <figcaption>The PC build, first with an editable address and then with a fixed one. Recorded from the PC window with mouse and keyboard, no sound.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="cs-nav pills" aria-label="Sections">
+    <div class="wrap">
+      <a href="#overview">Overview</a><a href="#how">How it works</a><a href="#tool">The tool</a><a href="#challenges">Problems solved</a><a href="#testing">Testing</a><a href="#next">What's next</a>
+    </div>
+  </nav>
+
+  <section id="overview" class="band dk">
+    <div class="wrap split">
+      <div>
+        <p class="tag">01 / Overview</p>
+        <h2 class="h2">Give it a link, open it in the headset</h2>
+        <p class="p" style="margin-top: 24px">The panel behaves like a small browser window: back, forward, reload, home, an address bar, resize and a bar to drag it by. A full keyboard sits under it.</p>
+        <p class="p">A second build locks the address, for cases where the headset should show one particular site. The address bar is read-only there, though links inside the page still work.</p>
+      </div>
+      <dl class="meta">
+        <dt>Role</dt><dd>Solo project, with AI-assisted coding in Claude Code</dd>
+        <dt>Platforms</dt><dd>PCVR on Windows; standalone Quest</dd>
+        <dt>Stack</dt><dd>Unity 6.3, C#, Java, C++, OpenXR, XR Interaction Toolkit</dd>
+        <dt>Delivered</dt><dd>Unity package, one-step project setup, build script, example scenes and setup guide</dd>
+        <dt>Licence</dt><dd>MIT (Unity packages and Unity plugin headers keep their own)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="how" class="band lt">
+    <div class="wrap">
+      <p class="tag">02 / How it works</p>
+      <h2 class="h2" style="margin-bottom: 40px">One panel, two browser engines</h2>
+      <div class="grid" style="--min: 260px; --gap: 26px">
+        <div class="card"><span class="big-num">01</span><h3 class="h3">On the PC</h3><p>The installed Microsoft Edge or Chrome runs headless and is driven over the DevTools Protocol. Nothing extra is downloaded.</p></div>
+        <div class="card"><span class="big-num">02</span><h3 class="h3">On the Quest</h3><p>The Android system WebView draws on a virtual display, and a native plugin brings the picture into Unity.</p></div>
+        <div class="card"><span class="big-num">03</span><h3 class="h3">In common</h3><p>Both implement the same C# interface, so the panel and keyboard do not know which one they are talking to.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tool" class="band dk">
+    <div class="wrap">
+      <p class="tag">03 / The tool</p>
+      <h2 class="h2" style="margin-bottom: 40px">Configure once, then build</h2>
+      <div class="screens">
+        <figure class="pic"><img class="zoom" src="media/quest.jpg" alt="The panel and keyboard as seen by one eye of a Quest 3S, showing the YouTube home page"><figcaption>Standalone on a Quest 3S, captured from the headset (one eye).</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/pc-window.jpg" alt="The example scene showing Wikipedia on the panel with the keyboard below" loading="lazy"><figcaption>The example scene in the PC window.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenges" class="band lt">
+    <div class="wrap">
+      <p class="tag">04 / Problems solved</p>
+      <h2 class="h2" style="margin-bottom: 40px">Found by running it</h2>
+      <div class="grid" style="--min: 320px; --gap: 26px">
+        <div class="card"><h3 class="h3">A panel on the floor</h3><p>Launched with the headset off, the panel placed itself in front of a head that was not tracked yet, which is at floor level.</p><p class="fix">Fix: keep re-placing it until the head pose is real.</p></div>
+        <div class="card"><h3 class="h3">One app replacing the other</h3><p>The editable and fixed-address Quest builds shared an application ID, so installing one removed the other.</p><p class="fix">Fix: the fixed build gets its own ID and name.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testing" class="band dk">
+    <div class="wrap">
+      <p class="tag">05 / Testing</p>
+      <h2 class="h2" style="margin-bottom: 40px">What has been run, and what has not</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Standalone, Quest 3S</td><td>Tested in the headset with both the editable and the fixed address</td></tr>
+            <tr><td>PCVR, Quest 3S over Link</td><td>Page shown in the headset with head tracking and controller ray</td></tr>
+            <tr><td>Not confirmed yet</td><td>Hand tracking, WebGL pages, long sessions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="band dk">
+    <div class="wrap">
+      <p class="tag">06 / What's next</p>
+      <h2 class="h2">Early, and open to reports</h2>
+      <div class="grid" style="--min: 420px; --gap: 28px; margin-top: 40px">
+        <div class="end-card end-ink">
+          <h3 class="h3">Current limits</h3>
+          <ul class="tick">
+            <li>Dropdown menus in pages may not appear</li>
+            <li>On PC, sign-in popups that report back to the page do not work</li>
+            <li>The fixed address does not stop links leading to other sites</li>
+            <li>The PC backend opens a local debugging port while running</li>
+          </ul>
+        </div>
+        <div class="end-card end-paper">
+          <h3 class="h3">Try it</h3>
+          <p>The repository has a setup guide for both platforms, example scenes and a build script.</p>
+          <p style="margin-top: 14px"><a href="https://github.com/LatheshShetty30/UnityWebviewer" target="_blank" rel="noopener">github.com/LatheshShetty30/UnityWebviewer</a></p>
+        </div>
+      </div>
+      <a href="../#work" class="btn btn-lime back">← Back to selected work</a>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<section id="contact" class="band pk contact">
+  <div class="wrap">
+    <p class="tag">Contact</p>
+    <h2 class="h2">Building a simulator or XR system? Let's talk.</h2>
+    <div class="contact-row">
+      <a href="mailto:lathesh.s.shetty@gmail.com" class="email-bubble">lathesh.s.shetty@gmail.com<small>Email is quickest</small></a>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/lathesh-shetty-819ab6138" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/LatheshShetty30" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+916362005115">+91 63620 05115</a>
+        <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap"><b>Lathesh Shetty</b><span>© <span id="year">2026</span> · VR web viewer · Unity, C#, Java, C++ and OpenXR</span></div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <button type="button" id="lbX" aria-label="Close">×</button>
+  <img id="lbI" alt="">
+  <p id="lbC"></p>
+</dialog>
+
+<script src="../js/site.js"></script>
+<script src="../js/case-study.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lb = $('lb');
+  document.addEventListener('click', function (e) {
+    var im = e.target.closest('img.zoom'); if (!im || !lb.showModal) return;
+    $('lbI').src = im.src; $('lbI').alt = im.alt;
+    $('lbC').textContent = im.closest('figure').querySelector('figcaption').textContent;
+    lb.showModal();
+  });
+  $('lbX').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+})();
+</script>
+
+</body>
+</html>
