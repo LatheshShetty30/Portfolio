@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Observer case study — Lathesh Shetty</title>
+<meta name="description" content="Case study: an open-source tool that shows what VR headsets on the local network are seeing on one PC, with screenshots and recording, built with Unity and WebRTC.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VR Observer: see what every headset sees, from one PC">
+<meta property="og:description" content="Open-source Unity and WebRTC tool for watching and recording VR headsets on the local network.">
+<meta property="og:url" content="https://latheshshetty30.github.io/Portfolio/vr-observer/">
+<meta property="og:image" content="https://latheshshetty30.github.io/Portfolio/vr-observer/media/thumb.jpg">
+<meta name="theme-color" content="#121019">
+<script>/* Apply the saved or system theme before first paint, so the page does not flash */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light")document.querySelector("meta[name=theme-color]").setAttribute("content","#FBFAF7");}catch(e){}})();</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/case-study.css">
+<style>
+  /* This case study only: action row, connection diagram, screenshots and tables. */
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 32px; }
+  .flow { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; margin-bottom: 48px; }
+  .flow .card { display: flex; flex-direction: column; justify-content: center; }
+  .wires { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; align-content: center; }
+  .wires li { border-bottom: 3px solid var(--orange); padding: 0 0 8px; text-align: center; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+  .wires b { display: block; color: var(--accent); }
+  .screens { display: grid; gap: 36px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; }
+  .screens img { height: auto; }
+  .tw { overflow-x: auto; }
+  .tw table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .tw th, .tw td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 2px solid var(--paper-rule); }
+  .tw th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  @media (max-width: 760px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="brand">
+      <span class="brand-name">Lathesh Shetty</span>
+      <span class="brand-tag">Simulation &amp; XR</span>
+    </a>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+    </button>
+    <nav id="primary-nav" class="nav" aria-label="Primary">
+      <a href="../#work" aria-current="page">Work</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" class="nav-cv" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+    <button type="button" class="theme-btn" aria-label="Switch to light mode">
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="band dk cs-hero">
+    <div class="wrap">
+      <a href="../#work" class="crumb">← Selected work</a>
+      <div class="chips">
+        <span class="chip chip-fill"><span class="dot" aria-hidden="true"></span>Open source · MIT</span>
+        <span class="chip">Early release 0.1.0</span>
+        <span class="chip">2026</span>
+      </div>
+      <h1 class="h1">See what every headset sees, <span class="hl">from one PC</span></h1>
+      <p class="lede" style="margin-top: 28px">VR Observer is for whoever is running a VR session: an instructor, a tester, a demo host. It shows the point of view of the headsets on the local network in a grid, opens any one of them large or fullscreen, and saves screenshots and recordings.</p>
+      <div class="actions">
+        <a href="https://github.com/LatheshShetty30/VRObserver" class="btn btn-lime" target="_blank" rel="noopener">Project on GitHub →</a>
+        <a href="https://github.com/LatheshShetty30/VRObserver/tree/main/docs" class="btn btn-ghost" target="_blank" rel="noopener">Read the manuals</a>
+      </div>
+      <div class="stickers">
+        <div class="sticker s-lime"><b>720p</b><span>at 30 fps from a Quest 3S over Wi-Fi</span></div>
+        <div class="sticker s-pink"><b>3</b><span>headsets live at once in testing, all simulated</span></div>
+        <div class="sticker s-olime"><b>2</b><span>observers: a Unity app and a Python one</span></div>
+        <div class="sticker s-opink"><b>0</b><span>internet services between headset and PC</span></div>
+      </div>
+      <figure class="pic reel"><img class="zoom" src="media/grid.jpg" alt="The observer showing three headsets live in a grid"><figcaption>Three simulated headsets on one PC, each at preview quality.</figcaption></figure>
+    </div>
+  </section>
+
+  <nav class="cs-nav pills" aria-label="Sections">
+    <div class="wrap">
+      <a href="#overview">Overview</a><a href="#how">How it works</a><a href="#tool">The tool</a><a href="#decisions">Decisions</a><a href="#security">Security</a><a href="#testing">Testing</a><a href="#next">What's next</a>
+    </div>
+  </nav>
+
+  <section id="overview" class="band dk">
+    <div class="wrap split">
+      <div>
+        <p class="tag">01 / Overview</p>
+        <h2 class="h2">A package for the game, an app for the desk</h2>
+        <p class="p" style="margin-top: 24px">A Unity game gets the streamer as a <b>package</b>. An editor window picks the camera, takes the pairing key and checks the build settings.</p>
+        <p class="p">On the PC, the observer finds those games by itself. A second, smaller observer written in Python does the same job without Unity, and the protocol is documented so others can write their own.</p>
+      </div>
+      <dl class="meta">
+        <dt>Role</dt><dd>Solo project, with AI-assisted coding in Claude Code</dd>
+        <dt>Platforms</dt><dd>Windows observer; PCVR and standalone Quest games</dd>
+        <dt>Stack</dt><dd>Unity 6.3, C#, com.unity.webrtc, OpenXR, UI Toolkit, Python</dd>
+        <dt>Delivered</dt><dd>Unity package and setup window, desktop observer, Python observer, test game, manuals</dd>
+        <dt>Licence</dt><dd>MIT (Unity and Python dependencies keep their own)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="how" class="band lt">
+    <div class="wrap">
+      <p class="tag">02 / How it works</p>
+      <h2 class="h2" style="margin-bottom: 40px">Three channels on the local network</h2>
+      <div class="flow">
+        <div class="card"><h3 class="h3">Headsets</h3><p>Your game plus the streamer: answers discovery, accepts one observer and makes the WebRTC offer.</p></div>
+        <ul class="wires">
+          <li><b>Discovery · UDP</b>observer asks, headsets reply</li>
+          <li><b>Signaling · TCP</b>authenticated offer, answer, ICE</li>
+          <li><b>Video · WebRTC</b>encrypted, peer to peer</li>
+        </ul>
+        <div class="card"><h3 class="h3">Observer PC</h3><p>Finds headsets, shows their video, records it and reconnects when one drops.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tool" class="band dk">
+    <div class="wrap">
+      <p class="tag">03 / The tool</p>
+      <h2 class="h2" style="margin-bottom: 40px">Grid, focus and capture</h2>
+      <div class="screens">
+        <figure class="pic"><img class="zoom" src="media/focus.jpg" alt="One headset shown large while recording" loading="lazy"><figcaption>One headset from a Quest 3S, recording at full quality.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/quest.jpg" alt="A screenshot taken from a Quest 3S by the Python observer" loading="lazy"><figcaption>A screenshot saved by the Python observer from a standalone Quest 3S.</figcaption></figure>
+      </div>
+      <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/quest.jpg" src="media/quest.mp4"></video><figcaption>Twelve seconds recorded from a Quest 3S over Wi-Fi. The headset was resting still.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="decisions" class="band lt">
+    <div class="wrap">
+      <p class="tag">04 / Decisions</p>
+      <h2 class="h2" style="margin-bottom: 40px">Watching must not spoil the session</h2>
+      <div class="grid" style="--min: 320px; --gap: 26px">
+        <div class="card"><h3 class="h3">A second camera</h3><p>The stream comes from a flat camera that follows the head, so the game camera and the headset display are left as they are.</p><p class="fix">It renders only while someone is watching.</p></div>
+        <div class="card"><h3 class="h3">Two quality levels</h3><p>Grid tiles receive a small 15 fps preview. Full quality goes only to the headset being viewed or recorded.</p><p class="fix">This keeps network and headset load down.</p></div>
+        <div class="card"><h3 class="h3">A second implementation</h3><p>A Python checker written against the protocol verifies discovery and every signature, separately from the C# code.</p><p class="fix">The Python observer grew from it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="band dk">
+    <div class="wrap">
+      <p class="tag">05 / Security and consent</p>
+      <h2 class="h2" style="margin-bottom: 40px">Someone is watching, so it needs a lock</h2>
+      <div class="grid" style="--min: 420px; --gap: 28px">
+        <div class="end-card end-ink">
+          <h3 class="h3">What is protected</h3>
+          <ul class="tick">
+            <li>Video is encrypted in transit by WebRTC</li>
+            <li>A device without the pairing key cannot join</li>
+            <li>Signaling messages are signed against alteration and replay</li>
+          </ul>
+        </div>
+        <div class="end-card end-ink">
+          <h3 class="h3">What is not</h3>
+          <ul class="tick">
+            <li>Signaling is authenticated but not encrypted</li>
+            <li>The key is inside every game build, so builds should not be shared</li>
+            <li>The code has not had an independent security review</li>
+            <li>Telling wearers they are watched is up to the person running the session</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testing" class="band lt">
+    <div class="wrap">
+      <p class="tag">06 / Testing</p>
+      <h2 class="h2" style="margin-bottom: 40px">What has been run, and what has not</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Standalone APK, Quest 3S over Wi-Fi, Unity observer</td><td>Found automatically; 640×360 preview, then 1280×720 at about 31 fps; screenshot and recording saved</td></tr>
+            <tr><td>Standalone APK, Quest 3S over Wi-Fi, Python observer</td><td>1280×720; 30 fps after the first five seconds of a 45 second recording</td></tr>
+            <tr><td>PCVR, Quest 3S over Quest Link, same PC</td><td>Head tracking visible in the stream; 1280×720 at about 31 fps</td></tr>
+            <tr><td>Three simulated headsets, one PC</td><td>All found and shown live; all recorded together</td></tr>
+            <tr><td>Not tested yet</td><td>Several real headsets at once, long sessions, headset heat and frame rate while streaming, weak Wi-Fi, URP</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="band dk">
+    <div class="wrap">
+      <p class="tag">07 / What's next</p>
+      <h2 class="h2" style="margin-bottom: 40px">Early, and open to reports</h2>
+      <div class="grid" style="--min: 420px; --gap: 28px">
+        <div class="end-card end-ink">
+          <h3 class="h3">Current limits</h3>
+          <ul class="tick">
+            <li>A flat mono view, not the lens image; no passthrough</li>
+            <li>Video only, no audio</li>
+            <li>One observer per headset, local network only</li>
+            <li>Screen Space - Overlay UI is not captured</li>
+          </ul>
+        </div>
+        <div class="end-card end-paper">
+          <h3 class="h3">Try it</h3>
+          <p>The repository has manuals for setting up a game, building either observer, recording, and writing your own.</p>
+          <p style="margin-top: 14px"><a href="https://github.com/LatheshShetty30/VRObserver" target="_blank" rel="noopener">github.com/LatheshShetty30/VRObserver</a></p>
+        </div>
+      </div>
+      <a href="../#work" class="btn btn-lime back">← Back to selected work</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACT -->
+<section id="contact" class="band pk contact">
+  <div class="wrap">
+    <p class="tag">Contact</p>
+    <h2 class="h2">Building a simulator or XR system? Let's talk.</h2>
+    <div class="contact-row">
+      <a href="mailto:lathesh.s.shetty@gmail.com" class="email-bubble">lathesh.s.shetty@gmail.com<small>Email is quickest</small></a>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/lathesh-shetty-819ab6138" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/LatheshShetty30" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+916362005115">+91 63620 05115</a>
+        <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap"><b>Lathesh Shetty</b><span>© <span id="year">2026</span> · VR Observer · Unity, C#, WebRTC, OpenXR and Python</span></div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <button type="button" id="lbX" aria-label="Close">×</button>
+  <img id="lbI" alt="">
+  <p id="lbC"></p>
+</dialog>
+
+<script src="../js/site.js"></script>
+<script src="../js/case-study.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lb = $('lb');
+  document.addEventListener('click', function (e) {
+    var im = e.target.closest('img.zoom'); if (!im || !lb.showModal) return;
+    $('lbI').src = im.src; $('lbI').alt = im.alt;
+    $('lbC').textContent = im.closest('figure').querySelector('figcaption').textContent;
+    lb.showModal();
+  });
+  $('lbX').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+})();
+</script>
+
+</body>
+</html>
