@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#1D1A27"/>
+  <g fill="none" stroke="#3A5BB8" stroke-width="10">
+    <path d="M700 500a100 100 0 0 1 200 0" transform="translate(0 -20)"/>
+    <path d="M640 480a160 160 0 0 1 320 0"/>
+  </g>
+  <path d="M540 560H1030" stroke="#FF9A3D" stroke-width="14" stroke-dasharray="36 24"/>
+  <path d="M1020 525l60 35-60 35z" fill="#FF9A3D"/>
+  <!-- PC with webcam -->
+  <g stroke="#EEE9F7" stroke-width="14" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="150" y="420" width="340" height="230" rx="18"/>
+    <path d="M320 650v70M230 725h180"/>
+    <rect x="270" y="350" width="100" height="70" rx="30"/>
+  </g>
+  <circle cx="320" cy="385" r="16" fill="#FF9A3D"/>
+  <!-- headset -->
+  <g stroke="#EEE9F7" stroke-width="14" fill="#121019" stroke-linejoin="round">
+    <path d="M1130 450h300q40 0 40 45v140q0 45-40 45h-80q-30 0-45-30t-25-30-25 30-45 30h-80q-40 0-40-45V495q0-45 40-45z"/>
+  </g>
+  <rect x="1150" y="485" width="260" height="90" rx="14" fill="#3A5BB8"/>
+  <path d="M1260 505l48 25-48 25z" fill="#fff"/>
+  <text x="800" y="180" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="92" fill="#fff">WEBCAM → VR</text>
+  <text x="800" y="870" text-anchor="middle" font-family="Consolas, monospace" font-size="44" fill="#C9C3D8">WebRTC · local network · PCVR and Quest</text>
+</svg>

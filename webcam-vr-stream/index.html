@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebCam Stream to VR case study — Lathesh Shetty</title>
+<meta name="description" content="Case study: an open-source Unity tool that streams a PC webcam into a VR headset over the local network with WebRTC, on PCVR and standalone Quest.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WebCam Stream to VR: a webcam on your PC, live in the headset">
+<meta property="og:description" content="Open-source Unity tool using WebRTC, with automatic discovery and pairing on the local network.">
+<meta property="og:url" content="https://latheshshetty30.github.io/Portfolio/webcam-vr-stream/">
+<meta property="og:image" content="https://latheshshetty30.github.io/Portfolio/webcam-vr-stream/media/thumb.png">
+<meta name="theme-color" content="#121019">
+<script>/* Apply the saved or system theme before first paint, so the page does not flash */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light")document.querySelector("meta[name=theme-color]").setAttribute("content","#FBFAF7");}catch(e){}})();</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/case-study.css">
+<style>
+  /* This case study only: action row, connection diagram, screenshots and tables. */
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 32px; }
+  .flow { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; margin-bottom: 48px; }
+  .flow .card { display: flex; flex-direction: column; justify-content: center; }
+  .wires { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; align-content: center; }
+  .wires li { border-bottom: 3px solid var(--orange); padding: 0 0 8px; text-align: center; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+  .wires b { display: block; color: var(--accent); }
+  .screens { display: grid; gap: 36px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; }
+  .screens img { height: auto; }
+  .tw { overflow-x: auto; }
+  .tw table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .tw th, .tw td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 2px solid var(--paper-rule); }
+  .tw th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  @media (max-width: 760px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="brand">
+      <span class="brand-name">Lathesh Shetty</span>
+      <span class="brand-tag">Simulation &amp; XR</span>
+    </a>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+    </button>
+    <nav id="primary-nav" class="nav" aria-label="Primary">
+      <a href="../#work" aria-current="page">Work</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" class="nav-cv" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+    <button type="button" class="theme-btn" aria-label="Switch to light mode">
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="band dk cs-hero">
+    <div class="wrap">
+      <a href="../#work" class="crumb">← Selected work</a>
+      <div class="chips">
+        <span class="chip chip-fill"><span class="dot" aria-hidden="true"></span>Open source · MIT</span>
+        <span class="chip">Early release 0.1.0</span>
+        <span class="chip">2026</span>
+      </div>
+      <h1 class="h1">A webcam on your PC, <span class="hl">live inside the headset</span></h1>
+      <p class="lede" style="margin-top: 28px">WebCam Stream to VR is a Unity tool that sends a PC webcam to a VR headset over the local network with WebRTC. The viewer runs on PCVR or as a standalone Quest app, finds the sender by itself, and asks for nothing to be typed inside the headset.</p>
+      <div class="actions">
+        <a href="https://github.com/LatheshShetty30/WebCamFeed_WebRTC" class="btn btn-lime" target="_blank" rel="noopener">Unity project on GitHub →</a>
+        <a href="https://github.com/LatheshShetty30/WebCamStream-Sender" class="btn btn-ghost" target="_blank" rel="noopener">Python sender on GitHub</a>
+      </div>
+      <div class="stickers">
+        <div class="sticker s-lime"><b>720p</b><span>at 30 fps, up to about 8 Mbps in testing</span></div>
+        <div class="sticker s-pink"><b>73</b><span>fps in the standalone app on a Quest 3S</span></div>
+        <div class="sticker s-olime"><b>0</b><span>frames dropped in the logged Wi-Fi and USB Link runs</span></div>
+        <div class="sticker s-opink"><b>2</b><span>senders: a Unity app and a Python app</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="cs-nav pills" aria-label="Sections">
+    <div class="wrap">
+      <a href="#overview">Overview</a><a href="#how">How it works</a><a href="#tool">The tool</a><a href="#challenges">Problems solved</a><a href="#security">Security</a><a href="#testing">Testing</a><a href="#next">What's next</a>
+    </div>
+  </nav>
+
+  <section id="overview" class="band dk">
+    <div class="wrap split">
+      <div>
+        <p class="tag">01 / Overview</p>
+        <h2 class="h2">One project, both ends of the stream</h2>
+        <p class="p" style="margin-top: 24px">The sender is a Windows app that captures the camera. The viewer puts the picture on a screen in front of you. Both are built from the <b>same Unity project</b> with one button each, which gives them a shared pairing key.</p>
+        <p class="p">It can be cloned as a project or added to an existing one as a Unity package from a git URL. Developers can swap in their own viewer scene, or write their own sender against the documented protocol.</p>
+      </div>
+      <dl class="meta">
+        <dt>Role</dt><dd>Solo project, with AI-assisted coding in Claude Code</dd>
+        <dt>Platforms</dt><dd>Windows sender; PCVR and standalone Quest viewer</dd>
+        <dt>Stack</dt><dd>Unity 6.3, C#, com.unity.webrtc, OpenXR, Python</dd>
+        <dt>Delivered</dt><dd>Unity package, editor window, example scene, Python sender, setup guide and protocol docs</dd>
+        <dt>Licence</dt><dd>MIT (Unity and Python dependencies keep their own)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="how" class="band lt">
+    <div class="wrap">
+      <p class="tag">02 / How it works</p>
+      <h2 class="h2" style="margin-bottom: 40px">Three channels on the local network</h2>
+      <div class="flow">
+        <div class="card"><h3 class="h3">PC with webcam</h3><p>Sender: captures frames, answers discovery, accepts one viewer and makes the WebRTC offer.</p></div>
+        <ul class="wires">
+          <li><b>Discovery · UDP 47801</b>viewer asks, sender replies</li>
+          <li><b>Signaling · TCP 47800</b>authenticated offer, answer, ICE</li>
+          <li><b>Video · WebRTC</b>encrypted, peer to peer</li>
+        </ul>
+        <div class="card"><h3 class="h3">Headset or PCVR</h3><p>Viewer: finds the sender, answers the offer, shows the video and reconnects if it drops.</p></div>
+      </div>
+      <div class="grid" style="--min: 260px; --gap: 26px">
+        <div class="card"><span class="big-num">01</span><h3 class="h3">Find</h3><p>The viewer broadcasts a query and the sender replies directly, so the headset never has to receive broadcasts and Android needs no multicast lock.</p></div>
+        <div class="card"><span class="big-num">02</span><h3 class="h3">Prove</h3><p>Both sides trade random nonces. Every later signaling message carries an HMAC-SHA256 over the nonces, direction, sequence number and fields.</p></div>
+        <div class="card"><span class="big-num">03</span><h3 class="h3">Stream</h3><p>Video flows directly between the two machines, with no STUN or TURN servers and no internet service in between.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tool" class="band dk">
+    <div class="wrap">
+      <p class="tag">03 / The tool</p>
+      <h2 class="h2" style="margin-bottom: 40px">Configure once, press a build button</h2>
+      <div class="screens">
+        <figure class="pic"><img class="zoom" src="media/tool-window.png" alt="The WebCam Stream editor window with camera, network, viewer screen and build sections"><figcaption>The editor window: camera and network settings, pairing key, and builds for the sender, PCVR viewer and Quest APK.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/sender-window.png" alt="The Unity sender window showing Waiting for a headset and a camera button" loading="lazy"><figcaption>The Unity sender, with its camera switcher. The live preview is hidden in this screenshot.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/viewer-searching.png" alt="The viewer showing Waiting for the sender on a black background" loading="lazy"><figcaption>The viewer says what it is doing while it searches or reconnects. Captured without a headset.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/python-sender.png" alt="The Python sender app streaming a test pattern" loading="lazy"><figcaption>The Python sender, for PCs without Unity. Shown with its built-in test pattern.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenges" class="band lt">
+    <div class="wrap">
+      <p class="tag">04 / Problems solved</p>
+      <h2 class="h2" style="margin-bottom: 40px">“Receiving video” did not mean seeing it</h2>
+      <div class="grid" style="--min: 320px; --gap: 26px">
+        <div class="card"><h3 class="h3">A black PCVR screen</h3><p>Video arrived and the texture held a picture, yet the viewer was black under Direct3D 12 in four controlled launches.</p><p class="fix">Fix: build the PCVR viewer with Direct3D 11. The underlying cause is still unknown.</p></div>
+        <div class="card"><h3 class="h3">Tests that passed anyway</h3><p>Earlier checks looked for a “Receiving video” log line, not a visible picture.</p><p class="fix">Fix: the viewer now logs picture brightness, frame rate, losses and where the screen is every five seconds.</p></div>
+        <div class="card"><h3 class="h3">Cameras that ignore the request</h3><p>A webcam may not deliver the resolution it was asked for.</p><p class="fix">Fix: the video track is created from the first real camera frame.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="band dk">
+    <div class="wrap">
+      <p class="tag">05 / Security</p>
+      <h2 class="h2" style="margin-bottom: 40px">A camera feed needs a lock on it</h2>
+      <div class="grid" style="--min: 420px; --gap: 28px">
+        <div class="end-card end-ink">
+          <h3 class="h3">What is protected</h3>
+          <ul class="tick">
+            <li>Video is encrypted in transit by WebRTC (DTLS-SRTP)</li>
+            <li>A device without the pairing key cannot join</li>
+            <li>Signaling messages cannot be altered or replayed</li>
+            <li>The viewer ignores discovery replies that are not signed with the key</li>
+          </ul>
+        </div>
+        <div class="end-card end-ink">
+          <h3 class="h3">What is not</h3>
+          <ul class="tick">
+            <li>Signaling is authenticated but not encrypted</li>
+            <li>The key is inside every build, so builds should not be shared</li>
+            <li>It is meant for trusted local networks, not the internet</li>
+            <li>The code has not had an independent security review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testing" class="band lt">
+    <div class="wrap">
+      <p class="tag">06 / Testing</p>
+      <h2 class="h2" style="margin-bottom: 40px">What has been run, and what has not</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>PCVR, Quest 3S over USB Link</td><td>Camera picture confirmed in the headset; 70–73 fps app, 30 fps video, no frames dropped</td></tr>
+            <tr><td>Standalone APK, Quest 3S over Wi-Fi</td><td>Paired without a typed address and reconnected after a sender restart; 73 fps, 720p30. Figures come from the app's log, and the picture is not yet confirmed by eye</td></tr>
+            <tr><td>Python sender to PCVR viewer, one PC</td><td>Webcam and test pattern work; the webcam ran at about 15 fps, reason not confirmed</td></tr>
+            <tr><td>Not tested yet</td><td>Latency, long sessions, weak Wi-Fi, two separate PCs, and the Quest viewer with the Python sender</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="band dk">
+    <div class="wrap">
+      <p class="tag">07 / What's next</p>
+      <h2 class="h2">Early, and open to reports</h2>
+      <div class="grid" style="--min: 420px; --gap: 28px; margin-top: 40px">
+        <div class="end-card end-ink">
+          <h3 class="h3">Current limits</h3>
+          <ul class="tick">
+            <li>One mono camera on a flat screen</li>
+            <li>Video only, no audio</li>
+            <li>Local network only</li>
+            <li>Sender tested on Windows only</li>
+          </ul>
+        </div>
+        <div class="end-card end-paper">
+          <h3 class="h3">Try it</h3>
+          <p>The repository has a step-by-step setup guide, troubleshooting, the test log and the protocol for writing another sender.</p>
+          <p style="margin-top: 14px"><a href="https://github.com/LatheshShetty30/WebCamFeed_WebRTC" target="_blank" rel="noopener">github.com/LatheshShetty30/WebCamFeed_WebRTC</a></p>
+        </div>
+      </div>
+      <a href="../#work" class="btn btn-lime back">← Back to selected work</a>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<section id="contact" class="band pk contact">
+  <div class="wrap">
+    <p class="tag">Contact</p>
+    <h2 class="h2">Building a simulator or XR system? Let's talk.</h2>
+    <div class="contact-row">
+      <a href="mailto:lathesh.s.shetty@gmail.com" class="email-bubble">lathesh.s.shetty@gmail.com<small>Email is quickest</small></a>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/lathesh-shetty-819ab6138" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/LatheshShetty30" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+916362005115">+91 63620 05115</a>
+        <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap"><b>Lathesh Shetty</b><span>© <span id="year">2026</span> · WebCam Stream to VR · Unity, C#, WebRTC, OpenXR and Python</span></div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <button type="button" id="lbX" aria-label="Close">×</button>
+  <img id="lbI" alt="">
+  <p id="lbC"></p>
+</dialog>
+
+<script src="../js/site.js"></script>
+<script src="../js/case-study.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lb = $('lb');
+  document.addEventListener('click', function (e) {
+    var im = e.target.closest('img.zoom'); if (!im || !lb.showModal) return;
+    $('lbI').src = im.src; $('lbI').alt = im.alt;
+    $('lbC').textContent = im.closest('figure').querySelector('figcaption').textContent;
+    lb.showModal();
+  });
+  $('lbX').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+})();
+</script>
+
+</body>
+</html>
