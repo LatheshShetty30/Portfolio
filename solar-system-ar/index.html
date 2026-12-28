@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar System AR case study — Lathesh Shetty</title>
+<meta name="description" content="Case study: an augmented reality app that places the solar system on a table or floor, with NASA-sourced facts, lessons and quizzes, built with Unity and ARCore.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solar System AR: the planets on your floor">
+<meta property="og:description" content="Educational AR app built with Unity, AR Foundation and ARCore.">
+<meta property="og:url" content="https://latheshshetty30.github.io/Portfolio/solar-system-ar/">
+<meta property="og:image" content="https://latheshshetty30.github.io/Portfolio/solar-system-ar/media/thumb.jpg">
+<meta name="theme-color" content="#121019">
+<script>/* Apply the saved or system theme before first paint, so the page does not flash */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light")document.querySelector("meta[name=theme-color]").setAttribute("content","#FBFAF7");}catch(e){}})();</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/case-study.css">
+<style>
+  /* This case study only: portrait phone media and the test table. */
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 32px; }
+  .phones { display: grid; gap: 36px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); align-items: start; }
+  .phones img { height: auto; }
+  .reel { max-width: 380px; margin-left: auto; margin-right: auto; }
+  .reel video { aspect-ratio: 720 / 1720; width: 100%; }
+  .tw { overflow-x: auto; }
+  .tw table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .tw th, .tw td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 2px solid var(--paper-rule); }
+  .tw th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="brand">
+      <span class="brand-name">Lathesh Shetty</span>
+      <span class="brand-tag">Simulation &amp; XR</span>
+    </a>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+    </button>
+    <nav id="primary-nav" class="nav" aria-label="Primary">
+      <a href="../#services">Services</a>
+      <a href="../#work" aria-current="page">Work</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" class="nav-cv" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+    <button type="button" class="theme-btn" aria-label="Switch to light mode">
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="band dk cs-hero">
+    <div class="wrap">
+      <a href="../#work" class="crumb">← Selected work</a>
+      <div class="chips">
+        <span class="chip chip-fill"><span class="dot" aria-hidden="true"></span>Development build</span>
+        <span class="chip">Android · ARCore</span>
+        <span class="chip">2026</span>
+      </div>
+      <h1 class="h1">The solar system, <span class="hl">on your own floor</span></h1>
+      <p class="lede" style="margin-top: 28px">Solar System AR is an educational app for students. Point a phone at a table or the floor, tap, and the Sun and planets appear in orbit. Walk around them, tap one for its facts, then take a short lesson and quiz.</p>
+      <div class="actions">
+        <a href="https://github.com/LatheshShetty30/Portfolio/releases/download/solar-system-ar-v0.1.0/SolarSystemAR.apk" class="btn btn-lime">Download the Android APK (36 MB) ↓</a>
+      </div>
+      <p style="margin-top: 16px; font-size: 14px; max-width: 60ch">For 64-bit Android phones that support ARCore. It is a test build outside Google Play, so Android will ask you to allow installing from your browser.</p>
+      <div class="stickers">
+        <div class="sticker s-lime"><b>9</b><span>bodies: the Sun and eight planets</span></div>
+        <div class="sticker s-pink"><b>4</b><span>views, each saying what is not to scale</span></div>
+        <div class="sticker s-olime"><b>3</b><span>lessons with guided steps and quizzes</span></div>
+        <div class="sticker s-opink"><b>34</b><span>automated tests passing</span></div>
+      </div>
+      <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/overview.jpg" src="media/showreel.mp4"></video><figcaption>Recorded on a Google Pixel 9a. No sound.</figcaption></figure>
+    </div>
+  </section>
+
+  <nav class="cs-nav pills" aria-label="Sections">
+    <div class="wrap">
+      <a href="#overview">Overview</a><a href="#app">The app</a><a href="#decisions">Decisions</a><a href="#testing">Testing</a><a href="#next">What's next</a>
+    </div>
+  </nav>
+
+  <section id="overview" class="band dk">
+    <div class="wrap split">
+      <div>
+        <p class="tag">01 / Overview</p>
+        <h2 class="h2">A model you can walk around</h2>
+        <p class="p" style="margin-top: 24px">The app finds a flat surface, anchors the model to it and lets the student <b>drag to move</b> and <b>pinch to resize</b>.</p>
+        <p class="p">Planet values come from NASA fact sheets and are kept apart from how large things are drawn, so each view can exaggerate openly.</p>
+      </div>
+      <dl class="meta">
+        <dt>Role</dt><dd>Solo project, with AI-assisted coding in Claude Code</dd>
+        <dt>Platform</dt><dd>Android with ARCore</dd>
+        <dt>Stack</dt><dd>Unity 6.3, C#, URP, AR Foundation, ARCore, custom HLSL shaders</dd>
+        <dt>Built</dt><dd>AR placement, orbit and scale simulation, planet shaders, information panels, lessons and quizzes</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="app" class="band lt">
+    <div class="wrap">
+      <p class="tag">02 / The app</p>
+      <h2 class="h2" style="margin-bottom: 40px">Place, explore, learn</h2>
+      <div class="phones">
+        <figure class="pic"><img class="zoom" src="media/placement.jpg" alt="A highlighted floor surface with a placement marker" loading="lazy"><figcaption>A detected surface, ready for a tap.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/overview.jpg" alt="The Sun, planets and orbit lines over a floor" loading="lazy"><figcaption>The planets in orbit around the Sun.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/saturn_info.jpg" alt="Information panel about Saturn" loading="lazy"><figcaption>Facts for the tapped body, with the source.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/jupiter_info.jpg" alt="Information panel about Jupiter in the true sizes view" loading="lazy"><figcaption>True sizes view.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/true_distances.jpg" alt="Inner planets close to a tiny Sun" loading="lazy"><figcaption>True distances view: the inner planets crowd the Sun.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/classroom.jpg" alt="Enlarged planets in the classroom view" loading="lazy"><figcaption>Classroom view, with larger planets.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/lessons.jpg" alt="Lesson panel describing the Sun" loading="lazy"><figcaption>A guided lesson step.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/quiz.jpg" alt="Quiz panel showing a correct answer" loading="lazy"><figcaption>Quiz feedback in words, not only colour.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions" class="band dk">
+    <div class="wrap">
+      <p class="tag">03 / Decisions</p>
+      <h2 class="h2" style="margin-bottom: 40px">Honest about scale</h2>
+      <div class="grid" style="--min: 320px; --gap: 26px">
+        <div class="card"><h3 class="h3">Four views</h3><p>Planet sizes and distances cannot both be true to scale on a tabletop.</p><p class="fix">Each view states what it exaggerates.</p></div>
+        <div class="card"><h3 class="h3">Drawn in code</h3><p>Planet surfaces, rings, clouds and the Sun's glow are shaders, with no downloaded textures.</p><p class="fix">Continents and storms are illustrative, not maps.</p></div>
+        <div class="card"><h3 class="h3">Scene built by script</h3><p>An editor script generates the scene and prefabs.</p><p class="fix">The wiring can be reviewed as code.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testing" class="band lt">
+    <div class="wrap">
+      <p class="tag">04 / Testing</p>
+      <h2 class="h2" style="margin-bottom: 40px">What has been run, and what has not</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Automated tests in the Unity editor</td><td>33 edit-mode tests and 1 play-mode flow test passing</td></tr>
+            <tr><td>Google Pixel 9a</td><td>Placement, planet facts, the four views, a lesson and a quiz used by hand. It exposed two layout and surface-highlight bugs, both fixed</td></tr>
+            <tr><td>Not tested yet</td><td>Other phones, frame rate and heat, long sessions, use with students, iOS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="band dk">
+    <div class="wrap">
+      <p class="tag">05 / What's next</p>
+      <h2 class="h2" style="margin-bottom: 40px">Still in development</h2>
+      <div class="grid" style="--min: 420px; --gap: 28px">
+        <div class="end-card end-ink">
+          <h3 class="h3">Current limits</h3>
+          <ul class="tick">
+            <li>No audio or narration</li>
+            <li>No moons, star field or shadows</li>
+            <li>Orbits are simplified, and positions are not today's</li>
+          </ul>
+        </div>
+        <div class="end-card end-paper">
+          <h3 class="h3">Planned</h3>
+          <p>Performance profiling and quality levels, then testing on more devices before a release.</p>
+        </div>
+      </div>
+      <a href="../#work" class="btn btn-lime back">← Back to selected work</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACT -->
+<section id="contact" class="band pk contact">
+  <div class="wrap">
+    <p class="tag">Contact</p>
+    <h2 class="h2">Building a simulator or XR system? Let's talk.</h2>
+    <div class="contact-row">
+      <a href="mailto:lathesh.s.shetty@gmail.com" class="email-bubble">lathesh.s.shetty@gmail.com<small>Email is quickest</small></a>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/lathesh-shetty-819ab6138" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/LatheshShetty30" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+916362005115">+91 63620 05115</a>
+        <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap"><b>Lathesh Shetty</b><span>© <span id="year">2026</span> · Solar System AR · Unity, C#, URP and ARCore</span></div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <button type="button" id="lbX" aria-label="Close">×</button>
+  <img id="lbI" alt="">
+  <p id="lbC"></p>
+</dialog>
+
+<script src="../js/site.js"></script>
+<script src="../js/case-study.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lb = $('lb');
+  document.addEventListener('click', function (e) {
+    var im = e.target.closest('img.zoom'); if (!im || !lb.showModal) return;
+    $('lbI').src = im.src; $('lbI').alt = im.alt;
+    $('lbC').textContent = im.closest('figure').querySelector('figcaption').textContent;
+    lb.showModal();
+  });
+  $('lbX').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+})();
+</script>
+
+</body>
+</html>
