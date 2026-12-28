@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solar System AR case study — Lathesh Shetty</title>
-<meta name="description" content="Case study: an augmented reality app that places the solar system on a table or floor, with NASA-sourced facts, lessons and quizzes, built with Unity and ARCore.">
+<meta name="description" content="Case study: an augmented reality app that places the solar system on a table or floor, with moons, narration, planet positions for today, lessons and quizzes, built with Unity and ARCore.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Solar System AR: the planets on your floor">
 <meta property="og:description" content="Educational AR app built with Unity, AR Foundation and ARCore.">
@@ -19,12 +19,14 @@
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/case-study.css">
 <style>
-  /* This case study only: portrait phone media and the test table. */
+  /* This case study only: phone media and the test table. */
   .actions { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 32px; }
   .phones { display: grid; gap: 36px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); align-items: start; }
   .phones img { height: auto; }
-  .reel { max-width: 380px; margin-left: auto; margin-right: auto; }
-  .reel video { aspect-ratio: 720 / 1720; width: 100%; }
+  .reel { max-width: 960px; margin-left: auto; margin-right: auto; }
+  .reel video { aspect-ratio: 16 / 9; width: 100%; }
+  .wide { display: grid; gap: 36px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-bottom: 40px; }
+  .wide img { width: 100%; height: auto; }
   .tw { overflow-x: auto; }
   .tw table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
   .tw th, .tw td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 2px solid var(--paper-rule); }
@@ -67,18 +69,18 @@
         <span class="chip">2026</span>
       </div>
       <h1 class="h1">The solar system, <span class="hl">on your own floor</span></h1>
-      <p class="lede" style="margin-top: 28px">Solar System AR is an educational app for students. Point a phone at a table or the floor, tap, and the Sun and planets appear in orbit. Walk around them, tap one for its facts, then take a short lesson and quiz.</p>
+      <p class="lede" style="margin-top: 28px">Solar System AR is an educational app for students. Point a phone at a table or the floor, tap, and the Sun and planets appear in orbit. Walk around them, tap one to read and hear its facts, then take a short lesson and quiz.</p>
       <div class="actions">
-        <a href="https://github.com/LatheshShetty30/Portfolio/releases/download/solar-system-ar-v0.1.0/SolarSystemAR.apk" class="btn btn-lime">Download the Android APK (36 MB) ↓</a>
+        <a href="https://github.com/LatheshShetty30/Portfolio/releases/download/solar-system-ar-v0.2.0/SolarSystemAR.apk" class="btn btn-lime">Download the Android APK (37 MB) ↓</a>
       </div>
       <p style="margin-top: 16px; font-size: 14px; max-width: 60ch">For 64-bit Android phones that support ARCore. It is a test build outside Google Play, so Android will ask you to allow installing from your browser.</p>
       <div class="stickers">
-        <div class="sticker s-lime"><b>9</b><span>bodies: the Sun and eight planets</span></div>
+        <div class="sticker s-lime"><b>21</b><span>bodies: the Sun, eight planets and twelve moons</span></div>
         <div class="sticker s-pink"><b>4</b><span>views, each saying what is not to scale</span></div>
         <div class="sticker s-olime"><b>3</b><span>lessons with guided steps and quizzes</span></div>
-        <div class="sticker s-opink"><b>34</b><span>automated tests passing</span></div>
+        <div class="sticker s-opink"><b>55</b><span>automated tests passing</span></div>
       </div>
-      <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/overview.jpg" src="media/showreel.mp4"></video><figcaption>Recorded on a Google Pixel 9a. No sound.</figcaption></figure>
+      <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/demo_poster.jpg" src="media/demo.mp4"></video><figcaption>Recorded on a Google Pixel 9a, in portrait and landscape. Unmute to hear the narration, which was added in editing: the app's own clips, timed to each tap.</figcaption></figure>
     </div>
   </section>
 
@@ -94,13 +96,13 @@
         <p class="tag">01 / Overview</p>
         <h2 class="h2">A model you can walk around</h2>
         <p class="p" style="margin-top: 24px">The app finds a flat surface, anchors the model to it and lets the student <b>drag to move</b> and <b>pinch to resize</b>.</p>
-        <p class="p">Planet values come from NASA fact sheets and are kept apart from how large things are drawn, so each view can exaggerate openly.</p>
+        <p class="p">Planet values come from NASA fact sheets and are kept apart from how large things are drawn, so each view can exaggerate openly. Orbit shapes and positions for today's date are calculated from NASA JPL's approximate orbital elements.</p>
       </div>
       <dl class="meta">
         <dt>Role</dt><dd>Solo project, with AI-assisted coding in Claude Code</dd>
         <dt>Platform</dt><dd>Android with ARCore</dd>
         <dt>Stack</dt><dd>Unity 6.3, C#, URP, AR Foundation, ARCore, custom HLSL shaders</dd>
-        <dt>Built</dt><dd>AR placement, orbit and scale simulation, planet shaders, information panels, lessons and quizzes</dd>
+        <dt>Built</dt><dd>AR placement, orbits from JPL elements, moons, planet shaders, narration, information panels, lessons and quizzes, quality levels, portrait and landscape layouts</dd>
       </dl>
     </div>
   </section>
@@ -109,15 +111,17 @@
     <div class="wrap">
       <p class="tag">02 / The app</p>
       <h2 class="h2" style="margin-bottom: 40px">Place, explore, learn</h2>
+      <div class="wide">
+        <figure class="pic"><img class="zoom" src="media/wide_earth.jpg" alt="Landscape view with an information panel about Earth" loading="lazy"><figcaption>Landscape: facts on the right, the model in view.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/wide_jupiter.jpg" alt="Landscape view with an information panel about Jupiter" loading="lazy"><figcaption>Facts for the tapped body, with the source.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/wide_system.jpg" alt="Landscape view of the Sun, planets and Saturn with its rings" loading="lazy"><figcaption>Classroom view, with larger planets.</figcaption></figure>
+      </div>
       <div class="phones">
         <figure class="pic"><img class="zoom" src="media/placement.jpg" alt="A highlighted floor surface with a placement marker" loading="lazy"><figcaption>A detected surface, ready for a tap.</figcaption></figure>
-        <figure class="pic"><img class="zoom" src="media/overview.jpg" alt="The Sun, planets and orbit lines over a floor" loading="lazy"><figcaption>The planets in orbit around the Sun.</figcaption></figure>
-        <figure class="pic"><img class="zoom" src="media/saturn_info.jpg" alt="Information panel about Saturn" loading="lazy"><figcaption>Facts for the tapped body, with the source.</figcaption></figure>
-        <figure class="pic"><img class="zoom" src="media/jupiter_info.jpg" alt="Information panel about Jupiter in the true sizes view" loading="lazy"><figcaption>True sizes view.</figcaption></figure>
-        <figure class="pic"><img class="zoom" src="media/true_distances.jpg" alt="Inner planets close to a tiny Sun" loading="lazy"><figcaption>True distances view: the inner planets crowd the Sun.</figcaption></figure>
-        <figure class="pic"><img class="zoom" src="media/classroom.jpg" alt="Enlarged planets in the classroom view" loading="lazy"><figcaption>Classroom view, with larger planets.</figcaption></figure>
-        <figure class="pic"><img class="zoom" src="media/lessons.jpg" alt="Lesson panel describing the Sun" loading="lazy"><figcaption>A guided lesson step.</figcaption></figure>
-        <figure class="pic"><img class="zoom" src="media/quiz.jpg" alt="Quiz panel showing a correct answer" loading="lazy"><figcaption>Quiz feedback in words, not only colour.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/overview.jpg" alt="The Sun, planets and orbit lines over a floor" loading="lazy"><figcaption>Orbits for the date shown.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/classroom.jpg" alt="The Sun, inner planets and the Moon beside Earth" loading="lazy"><figcaption>Moons circle their planets.</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/lessons.jpg" alt="Lesson panel describing the Sun" loading="lazy"><figcaption>A guided lesson step (earlier build).</figcaption></figure>
+        <figure class="pic"><img class="zoom" src="media/quiz.jpg" alt="Quiz panel showing a correct answer" loading="lazy"><figcaption>Quiz feedback in words, not only colour (earlier build).</figcaption></figure>
       </div>
     </div>
   </section>
@@ -142,9 +146,11 @@
         <table>
           <thead><tr><th scope="col">Setup</th><th scope="col">Result</th></tr></thead>
           <tbody>
-            <tr><td>Automated tests in the Unity editor</td><td>33 edit-mode tests and 1 play-mode flow test passing</td></tr>
-            <tr><td>Google Pixel 9a</td><td>Placement, planet facts, the four views, a lesson and a quiz used by hand. It exposed two layout and surface-highlight bugs, both fixed</td></tr>
-            <tr><td>Not tested yet</td><td>Other phones, frame rate and heat, long sessions, use with students, iOS</td></tr>
+            <tr><td>Automated tests in the Unity editor</td><td>54 edit-mode tests and 1 play-mode flow test passing</td></tr>
+            <tr><td>Planet positions</td><td>Compared with NASA JPL Horizons for 28 December 2026: the largest angle difference was 0.074°</td></tr>
+            <tr><td>Google Pixel 9a</td><td>Placement, planet facts, the views, and portrait and landscape used by hand. Lessons and quizzes used on an earlier build</td></tr>
+            <tr><td>Frame rate on the Pixel 9a</td><td>30 fps, the app's cap, at high quality over the last 85 seconds of a 3-minute session. The phone reported moderate thermal status while plugged in</td></tr>
+            <tr><td>Not tested yet</td><td>Other phones, long sessions on battery, use with students, iOS</td></tr>
           </tbody>
         </table>
       </div>
@@ -159,14 +165,14 @@
         <div class="end-card end-ink">
           <h3 class="h3">Current limits</h3>
           <ul class="tick">
-            <li>No audio or narration</li>
-            <li>No moons, star field or shadows</li>
-            <li>Orbits are simplified, and positions are not today's</li>
+            <li>Moon distances are compressed, and moons cannot be tapped</li>
+            <li>No eclipses, and the stars are decoration, not real constellations</li>
+            <li>Positions are approximate, and valid for 1800 to 2050</li>
           </ul>
         </div>
         <div class="end-card end-paper">
           <h3 class="h3">Planned</h3>
-          <p>Performance profiling and quality levels, then testing on more devices before a release.</p>
+          <p>Longer performance runs, testing on more phones and with students, then a release.</p>
         </div>
       </div>
       <a href="../#work" class="btn btn-lime back">← Back to selected work</a>
