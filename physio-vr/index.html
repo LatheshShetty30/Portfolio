@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysioVR case study — Lathesh Shetty</title>
+<meta name="description" content="Case study: an open-source PCVR prototype for seated physio exercises under supervision, where the therapist runs each session from the PC. Built with Unity and OpenXR. Not a medical device.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PhysioVR: seated physio exercises in VR, run by the therapist">
+<meta property="og:description" content="Open-source Unity and OpenXR prototype for supervised seated exercises. Not a medical device.">
+<meta property="og:url" content="https://latheshshetty30.github.io/Portfolio/physio-vr/">
+<meta property="og:image" content="https://latheshshetty30.github.io/Portfolio/physio-vr/media/thumb.jpg">
+<meta name="theme-color" content="#121019">
+<script>/* Apply the saved or system theme before first paint, so the page does not flash */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light")document.querySelector("meta[name=theme-color]").setAttribute("content","#FBFAF7");}catch(e){}})();</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/case-study.css">
+<style>
+  /* This case study only: action row, exercise videos and the testing table. */
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 32px; }
+  .screens { display: grid; gap: 36px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; }
+  .screens .reel { margin-top: 0; }
+  .screens video { width: 100%; height: auto; }
+  .tw { overflow-x: auto; }
+  .tw table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .tw th, .tw td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 2px solid var(--paper-rule); }
+  .tw th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="brand">
+      <span class="brand-name">Lathesh Shetty</span>
+      <span class="brand-tag">Simulation &amp; XR</span>
+    </a>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+    </button>
+    <nav id="primary-nav" class="nav" aria-label="Primary">
+      <a href="../#services">Services</a>
+      <a href="../#work" aria-current="page">Work</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" class="nav-cv" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+    <button type="button" class="theme-btn" aria-label="Switch to light mode">
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="band dk cs-hero">
+    <div class="wrap">
+      <a href="../#work" class="crumb">← Selected work</a>
+      <div class="chips">
+        <span class="chip chip-fill"><span class="dot" aria-hidden="true"></span>Open source · MIT</span>
+        <span class="chip">Prototype 0.2.0</span>
+        <span class="chip">Not a medical device</span>
+        <span class="chip">2026</span>
+      </div>
+      <h1 class="h1">Seated physio exercises in VR, <span class="hl">run by the therapist</span></h1>
+      <p class="lede" style="margin-top: 28px">PhysioVR is a PCVR prototype for supervised clinic use. The therapist chooses and starts one of five seated exercises on the PC. The patient wears a Meta Quest over Link and can stop at any moment, but never start.</p>
+      <div class="actions">
+        <a href="https://github.com/LatheshShetty30/VR_Suit_for_Physio" class="btn btn-lime" target="_blank" rel="noopener">Project on GitHub →</a>
+        <a href="https://github.com/LatheshShetty30/VR_Suit_for_Physio/releases/latest" class="btn btn-ghost" target="_blank" rel="noopener">Download the installer</a>
+      </div>
+      <div class="stickers">
+        <div class="sticker s-lime"><b>5</b><span>seated exercises, each a module of its own</span></div>
+        <div class="sticker s-pink"><b>1</b><span>person who can start or resume: the therapist</span></div>
+        <div class="sticker s-olime"><b>B / Y</b><span>held for one second, and the patient stops the session</span></div>
+        <div class="sticker s-opink"><b>172</b><span>automated tests, in edit and play mode</span></div>
+      </div>
+      <figure class="pic reel"><img class="zoom" src="media/therapist.jpg" alt="The therapist screen during a seated balance session, with the patient's view, session state and exercise settings"><figcaption>The therapist screen during a session: the patient's view, the session state and the settings for the exercise. The patient shown is made up.</figcaption></figure>
+    </div>
+  </section>
+
+  <nav class="cs-nav pills" aria-label="Sections">
+    <div class="wrap">
+      <a href="#overview">Overview</a><a href="#session">A session</a><a href="#exercises">Exercises</a><a href="#decisions">Decisions</a><a href="#testing">Testing</a><a href="#next">What's next</a>
+    </div>
+  </nav>
+
+  <section id="overview" class="band dk">
+    <div class="wrap split">
+      <div>
+        <p class="tag">01 / Overview</p>
+        <h2 class="h2">A therapist at the desk, a patient in a chair</h2>
+        <p class="p" style="margin-top: 24px">The therapist keeps the patient records, picks an exercise, adjusts its settings and watches the patient's view. The patient sits, follows the instructions in the headset and holds a controller.</p>
+        <p class="p">Every clinical value is an editable placeholder marked <b>NEEDS CLINICIAN REVIEW</b>. They are starting points for a physiotherapist to check, not recommendations.</p>
+      </div>
+      <dl class="meta">
+        <dt>Role</dt><dd>Solo project, with AI-assisted coding in Claude Code</dd>
+        <dt>Platforms</dt><dd>Windows PC with a Meta Quest over Link; tested on Quest 3S</dd>
+        <dt>Stack</dt><dd>Unity 6.7, C#, URP, OpenXR, UGUI, Inno Setup</dd>
+        <dt>Delivered</dt><dd>Windows installer, five exercises, patient records, session reports and CSV export, therapist and exercise guides</dd>
+        <dt>Licence</dt><dd>MIT (Unity and other dependencies keep their own)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="session" class="band lt">
+    <div class="wrap">
+      <p class="tag">02 / A session</p>
+      <h2 class="h2" style="margin-bottom: 40px">From records to report</h2>
+      <div class="grid" style="--min: 230px; --gap: 26px">
+        <div class="card"><h3 class="h3">1. Records</h3><p>The therapist unlocks the records with a passphrase and chooses the patient and the affected side.</p></div>
+        <div class="card"><h3 class="h3">2. Prepare</h3><p>Choose the exercise, check its settings, capture the patient's comfortable range where needed, and note pain and dizziness.</p></div>
+        <div class="card"><h3 class="h3">3. Run</h3><p>A countdown sets "straight ahead". The therapist watches, and can pause or stop. Short sounds tell the patient what counted.</p></div>
+        <div class="card"><h3 class="h3">4. Afterwards</h3><p>Rate again, add a note, and open a one-page report. Sessions can be exported as CSV.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercises" class="band dk">
+    <div class="wrap">
+      <p class="tag">03 / Exercises</p>
+      <h2 class="h2">Five exercises, as the headset showed them</h2>
+      <p class="p" style="margin: 20px 0 40px">Recorded from a Quest 3S with a made-up patient. The videos are silent.</p>
+      <div class="screens">
+        <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/neck.jpg" src="media/neck.mp4"></video><figcaption><b>Neck mobility.</b> Turn, tip and tilt the head to targets. Records range, speed and smoothness.</figcaption></figure>
+        <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/reach.jpg" src="media/reach.mp4"></video><figcaption><b>Shoulder and arm reach.</b> Pick fruit at three heights. Arm angles are estimates.</figcaption></figure>
+        <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/balance.jpg" src="media/balance.mp4"></video><figcaption><b>Seated balance.</b> Sit still, then steer a dot with the upper body. Head movement stands in for body sway.</figcaption></figure>
+        <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/mirror.jpg" src="media/mirror.mp4"></video><figcaption><b>Virtual mirror.</b> The healthy hand, mirrored onto the affected side.</figcaption></figure>
+        <figure class="pic reel"><video data-auto muted loop playsinline controls preload="none" poster="media/gaze.jpg" src="media/gaze.mp4"></video><figcaption><b>Gaze stabilisation.</b> Follow a moving ball with head and eyes. Eye movement is not measured.</figcaption></figure>
+        <div class="end-card end-ink">
+          <h3 class="h3">In every exercise</h3>
+          <ul class="tick">
+            <li>The therapist starts it; the patient can stop it</li>
+            <li>A seated boundary warns when the patient leaves their place</li>
+            <li>A time limit and a pain or dizziness limit end the session</li>
+            <li>Settings are saved for each patient</li>
+          </ul>
+          <p style="margin-top: 18px"><a href="https://github.com/LatheshShetty30/VR_Suit_for_Physio/blob/main/docs/exercise-steps.md" target="_blank" rel="noopener">Step-by-step instructions →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions" class="band lt">
+    <div class="wrap">
+      <p class="tag">04 / Decisions</p>
+      <h2 class="h2" style="margin-bottom: 40px">The person at the PC stays in charge</h2>
+      <div class="grid" style="--min: 320px; --gap: 26px">
+        <div class="card"><h3 class="h3">Only the therapist starts</h3><p>A patient can stop by holding B or Y, but nothing in the headset starts or resumes. The therapist screen is mouse-only, so a trigger pull cannot press Start.</p><p class="fix">A play mode test holds this.</p></div>
+        <div class="card"><h3 class="h3">Pause when something is wrong</h3><p>No tracked controller, lost headset tracking or a recentred view pauses the session and hides the exercise, so the patient can read why.</p><p class="fix">Resuming is always a person's decision.</p></div>
+        <div class="card"><h3 class="h3">A countdown sets neutral</h3><p>"Straight ahead" is the averaged head pose at the end of a countdown, never a single unannounced frame.</p><p class="fix">Angles are measured from it.</p></div>
+        <div class="card"><h3 class="h3">Identity kept apart</h3><p>Names and dates of birth are encrypted and stored apart from session data. The research export contains neither.</p><p class="fix">Session data and notes are not encrypted.</p></div>
+        <div class="card"><h3 class="h3">Exercises as modules</h3><p>Each exercise is a folder with its own scene and definition, built against a small interface.</p><p class="fix">The core and the build pick up a new one unchanged.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testing" class="band lt" style="border-top: 3px solid var(--paper-rule)">
+    <div class="wrap">
+      <p class="tag">05 / Testing</p>
+      <h2 class="h2" style="margin-bottom: 40px">What has been run, and what has not</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Therapist screen and session control, Quest 3S over Link</td><td>Confirmed on the headset</td></tr>
+            <tr><td>All five exercises</td><td>Each run to the end on the headset</td></tr>
+            <tr><td>Patient stop, pause on lost controllers, countdown, boundary events</td><td>Confirmed on the headset</td></tr>
+            <tr><td>Moving ball in gaze; exercise hidden while paused</td><td>Seen in the recorded headset view</td></tr>
+            <tr><td>Automated tests</td><td>167 edit mode and 5 play mode, all passing</td></tr>
+            <tr><td>Installer</td><td>Silent per-user install and uninstall on the development PC</td></tr>
+            <tr><td>Not tried on a headset</td><td>Neck range capture countdown, recentre, opening files from the Records tab</td></tr>
+            <tr><td>Not tested yet</td><td>A clean PC, the installer wizard, long sessions, comfort, other headsets</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="band dk">
+    <div class="wrap">
+      <p class="tag">06 / What's next</p>
+      <h2 class="h2" style="margin-bottom: 40px">A prototype that needs clinicians</h2>
+      <div class="grid" style="--min: 420px; --gap: 28px">
+        <div class="end-card end-ink">
+          <h3 class="h3">Current limits</h3>
+          <ul class="tick">
+            <li>Not clinically validated, and not a certified medical device</li>
+            <li>Balance and mirror ran below 68 fps for much of some sessions; cause not yet found</li>
+            <li>A very short loss of controller tracking can pause gaze stabilisation</li>
+            <li>A hand resting towards the knee is not always seen as lowered</li>
+            <li>Arm angles and body sway are estimates from the headset and controllers</li>
+          </ul>
+        </div>
+        <div class="end-card end-paper">
+          <h3 class="h3">Try it</h3>
+          <p>The repository has the installer, a therapist guide and instructions for each exercise. Feedback from physiotherapists is the most useful kind.</p>
+          <p style="margin-top: 14px"><a href="https://github.com/LatheshShetty30/VR_Suit_for_Physio" target="_blank" rel="noopener">github.com/LatheshShetty30/VR_Suit_for_Physio</a></p>
+        </div>
+      </div>
+      <a href="../#work" class="btn btn-lime back">← Back to selected work</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACT -->
+<section id="contact" class="band pk contact">
+  <div class="wrap">
+    <p class="tag">Contact</p>
+    <h2 class="h2">Building a simulator or XR system? Let's talk.</h2>
+    <div class="contact-row">
+      <a href="mailto:lathesh.s.shetty@gmail.com" class="email-bubble">lathesh.s.shetty@gmail.com<small>Email is quickest</small></a>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/lathesh-shetty-819ab6138" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/LatheshShetty30" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+916362005115">+91 63620 05115</a>
+        <a href="https://www.linkedin.com/in/lathesh-shetty-819ab6138/overlay/1721895065621/single-media-viewer/?profileId=ACoAACGfYBUBvm-hhT1h2W7N8Tm_auP580YYcHE" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap"><b>Lathesh Shetty</b><span>© <span id="year">2026</span> · PhysioVR · Unity, C#, URP and OpenXR · Not a medical device</span></div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <button type="button" id="lbX" aria-label="Close">×</button>
+  <img id="lbI" alt="">
+  <p id="lbC"></p>
+</dialog>
+
+<script src="../js/site.js"></script>
+<script src="../js/case-study.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lb = $('lb');
+  document.addEventListener('click', function (e) {
+    var im = e.target.closest('img.zoom'); if (!im || !lb.showModal) return;
+    $('lbI').src = im.src; $('lbI').alt = im.alt;
+    $('lbC').textContent = im.closest('figure').querySelector('figcaption').textContent;
+    lb.showModal();
+  });
+  $('lbX').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+})();
+</script>
+
+</body>
+</html>
